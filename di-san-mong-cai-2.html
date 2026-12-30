@@ -55,11 +55,11 @@
     body[data-lang="both"] .sep-both::before { content: " • "; opacity: 0.65; }
     body[data-lang="both"] .sep-slash::before { content: " / "; opacity: 0.65; }
 
-    :where(a, button, video, [tabindex="0"]):focus-visible {
+    :where(a, button, video, iframe, [tabindex="0"]):focus-visible {
       outline: 2.5px solid var(--gold);
       outline-offset: 2px;
     }
-    .poster :where(a, button, video, [tabindex="0"]):focus-visible {
+    .poster :where(a, button, video, iframe, [tabindex="0"]):focus-visible {
       outline-color: var(--teal);
     }
 
@@ -670,57 +670,14 @@
       background: #0d2229;
       overflow: hidden;
     }
-    .video-player-box video {
+    .video-player-box video,
+    .video-player-box iframe {
       width: 100%;
       height: 100%;
+      border: 0;
       display: block;
       object-fit: contain;
       background: #0d2229;
-    }
-
-    .video-err-msg {
-      display: none;
-      position: absolute;
-      inset: 0;
-      padding: 16px;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      text-align: center;
-      font-size: 0.82rem;
-      color: #f1f5f9;
-      background: rgba(15, 47, 56, 0.95);
-      line-height: 1.5;
-    }
-    .video-err-msg.show { display: flex; }
-    .video-err-actions {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 8px;
-    }
-    .vid-action-btn {
-      touch-action: manipulation;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 36px;
-      padding: 6px 14px;
-      border-radius: 999px;
-      border: 1px solid rgba(255, 255, 255, 0.35);
-      background: rgba(255, 255, 255, 0.14);
-      color: #ffffff;
-      font-family: inherit;
-      font-size: 0.78rem;
-      font-weight: 700;
-      text-decoration: none;
-      cursor: pointer;
-    }
-    .vid-action-btn.primary {
-      background: linear-gradient(135deg, #ffd147 0%, #efa014 100%);
-      border-color: transparent;
-      color: #16222c;
     }
 
     .video-feature-foot {
@@ -1958,29 +1915,15 @@
                   </div>
                   <div class="video-stage">
                     <div class="video-player-box">
-                      <video id="xt-video" controls preload="metadata" playsinline src="./le-hoi-den-xa-tac.mp4" poster="./den-xa-tac.jpg" aria-label="Video Lễ hội Đền Xã Tắc song ngữ Việt – Trung"></video>
-                      <div class="video-err-msg" id="xt-vid-err">
-                        <div>
-                          <span class="lang-vi">Không tải được video (<code>./le-hoi-den-xa-tac.mp4</code>). Có thể do trình duyệt lưu bản cũ hoặc mạng chậm.</span>
-                          <span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>无法加载视频（<code>./le-hoi-den-xa-tac.mp4</code>），可能是缓存或网络波动。</span>
-                        </div>
-                        <div class="video-err-actions">
-                          <button type="button" class="vid-action-btn primary" id="xt-vid-retry">
-                            ↻ <span class="lang-vi">Thử tải lại</span><span class="lang-zh" lang="zh-CN"><span class="sep-slash"></span>重试</span>
-                          </button>
-                          <a class="vid-action-btn" href="./le-hoi-den-xa-tac.mp4" target="_blank" rel="noopener noreferrer">
-                            ↗ <span class="lang-vi">Mở video trực tiếp</span><span class="lang-zh" lang="zh-CN"><span class="sep-slash"></span>直接打开</span>
-                          </a>
-                        </div>
-                      </div>
+                      <iframe id="xt-video" data-src="https://drive.google.com/file/d/152JMZ3z4RqMXSneBk1vTSRdOW82geAOG/preview" src="about:blank" title="Video Lễ hội Đền Xã Tắc song ngữ Việt – Trung" allow="autoplay; fullscreen" allowfullscreen loading="lazy"></iframe>
                     </div>
                   </div>
                   <div class="video-feature-foot">
                     <span>
                       <span class="lang-vi">Nguồn ảnh trong video: Cổng TTĐT phường Móng Cái 1</span><span class="lang-zh" lang="zh-CN"><span class="sep-slash"></span>视频图源：芒街1坊电子门户网站</span>
                     </span>
-                    <a class="video-direct-link" href="./le-hoi-den-xa-tac.mp4" target="_blank" rel="noopener noreferrer">
-                      ↗ <span class="lang-vi">Mở trực tiếp</span><span class="lang-zh" lang="zh-CN"><span class="sep-slash"></span>直链观看</span>
+                    <a class="video-direct-link" href="https://drive.google.com/file/d/152JMZ3z4RqMXSneBk1vTSRdOW82geAOG/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">
+                      ↗ <span class="lang-vi">Mở trên Google Drive</span><span class="lang-zh" lang="zh-CN"><span class="sep-slash"></span>打开云盘原片</span>
                     </a>
                   </div>
                 </div>
@@ -2220,29 +2163,15 @@
                   </div>
                   <div class="video-stage">
                     <div class="video-player-box">
-                      <video id="dvn-video" controls preload="metadata" playsinline src="./le-hoi-dinh-van-ninh.mp4" poster="./dinh-van-ninh-cong.jpg" aria-label="Video Lễ hội Đình Vạn Ninh song ngữ Việt – Trung"></video>
-                      <div class="video-err-msg" id="dvn-vid-err">
-                        <div>
-                          <span class="lang-vi">Không tải được video (<code>./le-hoi-dinh-van-ninh.mp4</code>). Có thể do trình duyệt lưu bản cũ hoặc mạng chậm.</span>
-                          <span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>无法加载视频（<code>./le-hoi-dinh-van-ninh.mp4</code>），可能是缓存或网络波动。</span>
-                        </div>
-                        <div class="video-err-actions">
-                          <button type="button" class="vid-action-btn primary" id="dvn-vid-retry">
-                            ↻ <span class="lang-vi">Thử tải lại</span><span class="lang-zh" lang="zh-CN"><span class="sep-slash"></span>重试</span>
-                          </button>
-                          <a class="vid-action-btn" href="./le-hoi-dinh-van-ninh.mp4" target="_blank" rel="noopener noreferrer">
-                            ↗ <span class="lang-vi">Mở video trực tiếp</span><span class="lang-zh" lang="zh-CN"><span class="sep-slash"></span>直接打开</span>
-                          </a>
-                        </div>
-                      </div>
+                      <iframe id="dvn-video" data-src="https://drive.google.com/file/d/1-VjuG4jEhdZ9zbz7S_XvO4s1wPE-aPTx/preview" src="about:blank" title="Video Lễ hội Đình Vạn Ninh song ngữ Việt – Trung" allow="autoplay; fullscreen" allowfullscreen loading="lazy"></iframe>
                     </div>
                   </div>
                   <div class="video-feature-foot">
                     <span>
-                      <span class="lang-vi">Video: 10A11 sưu tầm &amp; biên tập • Ảnh bìa: </span><span class="lang-zh" lang="zh-CN">视频：10A11班整理 • 封面图源：</span><a class="src-link" href="https://mongcai.gov.vn/vi-vn/tin/le-hoi-dinh-van-ninh--p0-c58053-n702042" target="_blank" rel="noopener noreferrer"><span class="lang-vi">Cổng TTĐT Móng Cái</span><span class="lang-zh" lang="zh-CN">芒街电子门户网</span> ↗</a>
+                      <span class="lang-vi">Tư liệu video: Lớp 10A11 sưu tầm &amp; biên tập</span><span class="lang-zh" lang="zh-CN">视频资料：10A11班收集整理</span>
                     </span>
-                    <a class="video-direct-link" href="./le-hoi-dinh-van-ninh.mp4" target="_blank" rel="noopener noreferrer">
-                      ↗ <span class="lang-vi">Mở trực tiếp</span><span class="lang-zh" lang="zh-CN"><span class="sep-slash"></span>直链观看</span>
+                    <a class="video-direct-link" href="https://drive.google.com/file/d/1-VjuG4jEhdZ9zbz7S_XvO4s1wPE-aPTx/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">
+                      ↗ <span class="lang-vi">Mở trên Google Drive</span><span class="lang-zh" lang="zh-CN"><span class="sep-slash"></span>打开云盘原片</span>
                     </a>
                   </div>
                 </div>
@@ -2862,22 +2791,13 @@
     document.getElementById("xt-msg-vi").textContent = XATAC_DATA.messageVi;
     document.getElementById("xt-msg-zh").textContent = XATAC_DATA.messageZh;
 
-    // Xử lý trình phát video Đền Xã Tắc (nút thử lại bỏ cache, ẩn lỗi khi video tải xong)
+    // Trình phát nhúng Google Drive (chỉ nạp khi mở đúng mục, gỡ về about:blank khi rời mục để tắt tiếng nền)
     const xtVideo = document.getElementById("xt-video");
-    const xtVidErr = document.getElementById("xt-vid-err");
-    const xtVidRetry = document.getElementById("xt-vid-retry");
-    if (xtVideo && xtVidErr) {
-      const showVidErr = () => xtVidErr.classList.add("show");
-      const hideVidErr = () => xtVidErr.classList.remove("show");
-      xtVideo.addEventListener("error", showVidErr);
-      xtVideo.addEventListener("loadedmetadata", hideVidErr);
-      xtVideo.addEventListener("canplay", hideVidErr);
-      if (xtVidRetry) {
-        xtVidRetry.addEventListener("click", () => {
-          hideVidErr();
-          xtVideo.src = "./le-hoi-den-xa-tac.mp4?v=" + Date.now();
-          xtVideo.load();
-        });
+    function syncDriveFrame(frame, shouldLoad) {
+      if (!frame) return;
+      const targetSrc = shouldLoad ? (frame.dataset.src || "about:blank") : "about:blank";
+      if (frame.getAttribute("src") !== targetSrc) {
+        frame.setAttribute("src", targetSrc);
       }
     }
 
@@ -2996,32 +2916,7 @@
       `<span class="lang-vi">Cổng TTĐT Móng Cái (mongcai.gov.vn) — Lễ hội Đình Vạn Ninh</span>` +
       `<span class="lang-zh" lang="zh-CN"><span class="sep-slash"></span>芒街电子门户网——万宁亭庙会</span> ↗</a>`;
 
-    // Xử lý trình phát video Đình Vạn Ninh
     const dvnVideo = document.getElementById("dvn-video");
-    const dvnVidErr = document.getElementById("dvn-vid-err");
-    const dvnVidRetry = document.getElementById("dvn-vid-retry");
-    if (dvnVideo && dvnVidErr) {
-      const showDvnErr = () => dvnVidErr.classList.add("show");
-      const hideDvnErr = () => dvnVidErr.classList.remove("show");
-      dvnVideo.addEventListener("error", showDvnErr);
-      dvnVideo.addEventListener("loadedmetadata", hideDvnErr);
-      dvnVideo.addEventListener("canplay", hideDvnErr);
-      dvnVideo.addEventListener("play", () => {
-        if (xtVideo && !xtVideo.paused) xtVideo.pause();
-      });
-      if (dvnVidRetry) {
-        dvnVidRetry.addEventListener("click", () => {
-          hideDvnErr();
-          dvnVideo.src = "./le-hoi-dinh-van-ninh.mp4?v=" + Date.now();
-          dvnVideo.load();
-        });
-      }
-    }
-    if (xtVideo) {
-      xtVideo.addEventListener("play", () => {
-        if (dvnVideo && !dvnVideo.paused) dvnVideo.pause();
-      });
-    }
 
     document.getElementById("h-msg-vi").textContent = HERITAGE_DATA.messageVi;
     document.getElementById("h-msg-zh").textContent = HERITAGE_DATA.messageZh;
@@ -3037,13 +2932,9 @@
 
     function showView(viewKey, shouldScroll) {
       const target = VIEW_MAP[viewKey] ? viewKey : "hub";
-      // Tạm dừng video khi rời màn hình tương ứng để không phát tiếng nền
-      if (target !== "den-xa-tac" && xtVideo && !xtVideo.paused) {
-        xtVideo.pause();
-      }
-      if (target !== "dinh-van-ninh" && dvnVideo && !dvnVideo.paused) {
-        dvnVideo.pause();
-      }
+      // Nạp iframe Drive khi mở mục và tắt hẳn khi rời mục để tiết kiệm dữ liệu, tránh phát tiếng nền
+      syncDriveFrame(xtVideo, target === "den-xa-tac");
+      syncDriveFrame(dvnVideo, target === "dinh-van-ninh");
       Object.keys(VIEW_MAP).forEach((k) => {
         VIEW_MAP[k].classList.toggle("is-active", k === target);
       });

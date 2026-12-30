@@ -64,14 +64,14 @@
     body[data-lang="both"] .sep-both::before { content: " • "; opacity: 0.65; }
     body[data-lang="both"] .sep-slash::before { content: " / "; opacity: 0.65; }
 
-    :where(a, button, video, [tabindex="0"]):focus-visible {
+    :where(a, button, video, iframe, [tabindex="0"]):focus-visible {
       outline: 2.5px solid var(--gold);
       outline-offset: 2px;
     }
     .panel :where(a, button, [tabindex="0"]):focus-visible {
       outline-color: var(--teal);
     }
-    .hero :where(a, button, video, [tabindex="0"]):focus-visible {
+    .hero :where(a, button, video, iframe, [tabindex="0"]):focus-visible {
       outline-color: var(--gold-soft);
     }
 
@@ -318,10 +318,36 @@
 
     .video-badge-bar {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 6px;
       padding: 0 4px;
+    }
+    .video-bar-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .video-open-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      font-size: 0.68rem;
+      font-weight: 800;
+      color: var(--teal-dark);
+      background: #e6f5f7;
+      border: 1px solid #b5dfe4;
+      padding: 2px 9px;
+      border-radius: 999px;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+    .video-open-link:hover {
+      background: #d0eef2;
+      border-color: var(--teal);
     }
 
     .video-badge {
@@ -362,27 +388,15 @@
       border: 1px solid #cfe2e5;
     }
 
-    .video-frame video {
+    .video-frame video,
+    .video-frame iframe {
       width: 100%;
       height: 100%;
+      border: 0;
       display: block;
       object-fit: contain;
       background: #0d2229;
     }
-
-    .video-fallback {
-      display: none;
-      position: absolute;
-      inset: 0;
-      padding: 16px;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      font-size: 0.8rem;
-      color: #e2e8f0;
-      background: #0f2f38;
-    }
-    .video-fallback.show { display: flex; }
 
     /* Nội dung chính thoáng gọn */
     .body-pad {
@@ -924,16 +938,13 @@
                 <span class="lang-vi">Video giới thiệu</span>
                 <span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>宣传短片</span>
               </span>
-              <span class="video-tag">HD 16:9</span>
+              <span class="video-bar-actions">
+                <span class="video-tag">HD 16:9</span>
+                <a class="video-open-link" id="hero-video-link" href="https://drive.google.com/file/d/1Cf6WiKmQTF_5v7uZN37VwuB5Onx5TKHP/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">↗ <span class="lang-vi">Mở Drive</span><span class="lang-zh" lang="zh-CN"><span class="sep-slash"></span>原片</span></a>
+              </span>
             </div>
             <div class="video-frame">
-              <video id="hero-video" controls preload="metadata" playsinline aria-label="Video giới thiệu Tủ sách số Lớp 10A11">
-                <source id="hero-video-src" src="./video-gioi-thieu.mp4#t=1.5" type="video/mp4" />
-              </video>
-              <div class="video-fallback" id="video-fallback">
-                <span class="lang-vi">Không tải được <code>video-gioi-thieu.mp4</code>.</span>
-                <span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>无法加载介绍视频。</span>
-              </div>
+              <iframe id="hero-video" src="https://drive.google.com/file/d/1Cf6WiKmQTF_5v7uZN37VwuB5Onx5TKHP/preview" title="Video giới thiệu Tủ sách số Lớp 10A11" allow="autoplay; fullscreen" allowfullscreen loading="lazy"></iframe>
             </div>
           </div>
         </div>
@@ -1208,7 +1219,8 @@
       item21: "./di-san-mong-cai-2.html",
       item22: "./hoc-lieu-so-quang-ninh.html",
       item23: "https://trangben2005.github.io/ebook-quang-ninh-10a11./",
-      introVideo: "./video-gioi-thieu.mp4",
+      introVideo: "https://drive.google.com/file/d/1Cf6WiKmQTF_5v7uZN37VwuB5Onx5TKHP/preview",
+      introVideoView: "https://drive.google.com/file/d/1Cf6WiKmQTF_5v7uZN37VwuB5Onx5TKHP/view?usp=drivesdk",
       img21: "./den-xa-tac.jpg"
     };
 
@@ -1261,8 +1273,7 @@
     const nav23 = document.getElementById("nav-23");
     const cardImg21 = document.getElementById("card-img-21");
     const heroVideo = document.getElementById("hero-video");
-    const heroVideoSrc = document.getElementById("hero-video-src");
-    const videoFallback = document.getElementById("video-fallback");
+    const heroVideoLink = document.getElementById("hero-video-link");
 
     if (PORTAL_LINKS.item21) {
       btn21.href = PORTAL_LINKS.item21;
@@ -1277,30 +1288,14 @@
       if (nav23) nav23.href = PORTAL_LINKS.item23;
     }
 
-    if (PORTAL_LINKS.introVideo && heroVideoSrc) {
-      const videoUrl = PORTAL_LINKS.introVideo.includes("#")
-        ? PORTAL_LINKS.introVideo
-        : PORTAL_LINKS.introVideo + "#t=1.5";
-      if (heroVideoSrc.getAttribute("src") !== videoUrl) {
-        heroVideoSrc.setAttribute("src", videoUrl);
-        heroVideo.load();
+    if (PORTAL_LINKS.introVideo && heroVideo) {
+      if (heroVideo.getAttribute("src") !== PORTAL_LINKS.introVideo) {
+        heroVideo.setAttribute("src", PORTAL_LINKS.introVideo);
       }
     }
-
-    const showVideoError = () => {
-      if (videoFallback) videoFallback.classList.add("show");
-    };
-    let heroVidStarted = false;
-    if (heroVideo) {
-      heroVideo.addEventListener("error", showVideoError);
-      heroVideo.addEventListener("play", () => {
-        if (!heroVidStarted) {
-          heroVidStarted = true;
-          if (heroVideo.currentTime > 0 && heroVideo.currentTime <= 3) heroVideo.currentTime = 0;
-        }
-      });
+    if (PORTAL_LINKS.introVideoView && heroVideoLink) {
+      heroVideoLink.href = PORTAL_LINKS.introVideoView;
     }
-    if (heroVideoSrc) heroVideoSrc.addEventListener("error", showVideoError);
 
     cardImg21.src = PORTAL_LINKS.img21 || CARD_21_PREVIEW_SVG;
     cardImg21.addEventListener("error", () => {
