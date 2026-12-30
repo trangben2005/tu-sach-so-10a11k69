@@ -1,0 +1,1402 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tủ Sách Số Lớp 10A11 – Trường THPT Trần Phú | 2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-top: #e4f8f9;
+      --bg-mid: #a6e1e6;
+      --bg-bot: #4eb2bd;
+      --paper: #fffdf9;
+      --card: #ffffff;
+      --ink: #122634;
+      --muted: #4b6170;
+      --teal: #0b8f9c;
+      --teal-bright: #14b0be;
+      --teal-dark: #075964;
+      --gold: #e09f1f;
+      --gold-bright: #f6be3b;
+      --gold-soft: #ffedc2;
+      --crimson: #d9463e;
+      --crimson-dark: #b32f28;
+      --ok: #15803d;
+      --ok-bg: #dcfce7;
+      --bad: #b91c1c;
+      --bad-bg: #fee2e2;
+      --border: #dfd6c3;
+      --shadow: 0 22px 54px rgba(6, 82, 92, 0.20), 0 4px 16px rgba(6, 82, 92, 0.09);
+      --font-vi: 'Be Vietnam Pro', 'Noto Sans SC', system-ui, -apple-system, sans-serif;
+      --font-zh-serif: 'Be Vietnam Pro', 'Noto Serif SC', 'Noto Sans SC', sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font-vi);
+      font-variant-numeric: lining-nums;
+      background:
+        radial-gradient(circle at 12% 4%, rgba(255, 250, 224, 0.94) 0%, rgba(255, 250, 224, 0) 42%),
+        radial-gradient(circle at 88% 12%, rgba(56, 198, 209, 0.42) 0%, rgba(56, 198, 209, 0) 45%),
+        linear-gradient(160deg, var(--bg-top) 0%, var(--bg-mid) 48%, var(--bg-bot) 100%);
+      color: var(--ink);
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 18px 16px 36px;
+      line-height: 1.58;
+      overflow-wrap: break-word;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    :where(a, code) { overflow-wrap: break-word; }
+
+    .lang-zh { font-family: 'Be Vietnam Pro', 'Noto Sans SC', system-ui, sans-serif; }
+    body[data-lang="vi"] .lang-zh { display: none !important; }
+    body[data-lang="zh"] .lang-vi { display: none !important; }
+    body[data-lang="both"] .sep-both::before { content: " • "; opacity: 0.65; }
+    body[data-lang="both"] .sep-slash::before { content: " / "; opacity: 0.65; }
+
+    :where(a, button, video, [tabindex="0"]):focus-visible {
+      outline: 2.5px solid var(--gold);
+      outline-offset: 2px;
+    }
+    .panel :where(a, button, [tabindex="0"]):focus-visible {
+      outline-color: var(--teal);
+    }
+    .hero :where(a, button, video, [tabindex="0"]):focus-visible {
+      outline-color: var(--gold-soft);
+    }
+
+    .wrap {
+      width: 100%;
+      max-width: 1140px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* Thanh điều hướng gọn chữ, dễ bấm trên điện thoại */
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 14px;
+      padding: 9px 14px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.90);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1.5px solid rgba(255, 255, 255, 0.96);
+      color: var(--teal-dark);
+      box-shadow: 0 12px 30px rgba(7, 89, 100, 0.14);
+    }
+
+    .site-nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .nav-link {
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      min-height: 38px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: #eef8f9;
+      border: 1px solid #cce6e9;
+      color: #0b535e;
+      text-decoration: none;
+      font-size: 0.8rem;
+      font-weight: 700;
+      transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .nav-link:hover {
+      background: #d6f1f4;
+      border-color: #79cdd5;
+      color: #06424b;
+      transform: translateY(-1px);
+    }
+    .nav-link.active {
+      background: linear-gradient(135deg, #0b8490 0%, #07636e 100%);
+      border-color: transparent;
+      color: #ffffff;
+      box-shadow: 0 6px 16px rgba(11, 143, 156, 0.34);
+    }
+
+    .lang-group {
+      display: flex;
+      align-items: center;
+      background: #ebf6f7;
+      border: 1px solid #cae2e6;
+      border-radius: 999px;
+      padding: 3px;
+      gap: 3px;
+    }
+    .lang-btn {
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+      border: none;
+      background: transparent;
+      color: #164e58;
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 600;
+      min-height: 34px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .lang-btn:hover:not(.active) {
+      background: rgba(11, 143, 156, 0.12);
+      color: #06424b;
+    }
+    .lang-btn.active {
+      background: linear-gradient(135deg, #fbbf24 0%, #e09612 100%);
+      color: #1b242c;
+      font-weight: 800;
+      box-shadow: 0 4px 12px rgba(224, 150, 18, 0.32);
+    }
+
+    .panel {
+      background: var(--paper);
+      border-radius: 22px;
+      border: 1.5px solid rgba(255, 255, 255, 0.96);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    /* Hero: Tươi sáng, ít chữ, nổi bật tranh Vịnh Hạ Long & Video giới thiệu */
+    .hero {
+      position: relative;
+      padding: 34px 34px 36px;
+      background-color: var(--teal);
+      background-image:
+        linear-gradient(108deg, rgba(6, 86, 96, 0.72) 0%, rgba(10, 130, 140, 0.38) 54%, rgba(255, 250, 232, 0.10) 100%),
+        url("./nen-vinh-ha-long.jpg");
+      background-position: center center;
+      background-size: cover;
+      background-repeat: no-repeat;
+      color: #ffffff;
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 5px;
+      background: linear-gradient(90deg, #e04f47 0%, #f6be3b 48%, #14b0be 100%);
+    }
+
+    .hero-layout {
+      display: grid;
+      grid-template-columns: 0.90fr 1.10fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .hero-copy {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      text-align: left;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      font-size: 0.74rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      color: #0b535e;
+      background: rgba(255, 255, 255, 0.94);
+      padding: 5px 14px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+      box-shadow: 0 6px 18px rgba(6, 62, 72, 0.20);
+    }
+
+    .hero h1 {
+      font-family: var(--font-vi);
+      font-weight: 800;
+      font-size: clamp(1.92rem, 3.6vw, 2.75rem);
+      letter-spacing: -0.02em;
+      color: #ffffff;
+      line-height: 1.18;
+      margin-bottom: 10px;
+      text-shadow: 0 3px 16px rgba(4, 52, 60, 0.52);
+    }
+    .hero-title-zh {
+      display: block;
+      font-family: var(--font-zh-serif);
+      font-size: clamp(1.06rem, 1.9vw, 1.3rem);
+      color: #ffe99d;
+      font-weight: 700;
+      margin-top: 6px;
+      line-height: 1.34;
+      text-shadow: 0 2px 12px rgba(4, 52, 60, 0.45);
+    }
+    body[data-lang="zh"] .hero-title-zh {
+      font-size: clamp(1.75rem, 3.2vw, 2.38rem);
+      color: #ffffff;
+      margin-top: 0;
+    }
+
+    .hero-sub {
+      font-size: 0.98rem;
+      font-weight: 600;
+      color: #f8feff;
+      max-width: 440px;
+      margin-bottom: 18px;
+      line-height: 1.5;
+      text-shadow: 0 2px 10px rgba(4, 52, 60, 0.46);
+    }
+    body[data-lang="both"] .hero-sub-zh {
+      display: block;
+      margin-top: 2px;
+      color: #ffefc2;
+      font-size: 0.88rem;
+      font-weight: 500;
+    }
+
+    .hero-cta {
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      min-height: 44px;
+      padding: 10px 22px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #ffd147 0%, #f09e14 100%);
+      color: #16222c;
+      font-size: 0.88rem;
+      font-weight: 800;
+      text-decoration: none;
+      box-shadow: 0 10px 24px rgba(10, 52, 60, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.65);
+      transition: transform 0.2s ease, filter 0.2s ease, box-shadow 0.2s ease;
+    }
+    .hero-cta:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.04);
+      box-shadow: 0 14px 28px rgba(10, 52, 60, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.75);
+    }
+
+    /* Khung Video giới thiệu 16:9 nổi bật nền trắng kính mờ */
+    .hero-video-card {
+      min-width: 0;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 2px solid #ffffff;
+      border-radius: 18px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      box-shadow: 0 22px 48px rgba(6, 62, 72, 0.30), 0 0 0 1px rgba(246, 190, 59, 0.45);
+    }
+
+    .video-badge-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 0 4px;
+    }
+
+    .video-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--teal-dark);
+    }
+
+    .video-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #ef4444;
+      box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.22);
+      flex-shrink: 0;
+    }
+
+    .video-tag {
+      font-size: 0.68rem;
+      font-weight: 800;
+      color: #6b4700;
+      background: #ffefc2;
+      border: 1px solid #f2cd72;
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+
+    .video-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #0d2229;
+      border: 1px solid #cfe2e5;
+    }
+
+    .video-frame video {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: contain;
+      background: #0d2229;
+    }
+
+    .video-fallback {
+      display: none;
+      position: absolute;
+      inset: 0;
+      padding: 16px;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      font-size: 0.8rem;
+      color: #e2e8f0;
+      background: #0f2f38;
+    }
+    .video-fallback.show { display: flex; }
+
+    /* Nội dung chính thoáng gọn */
+    .body-pad {
+      padding: 28px 32px 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px 12px;
+      margin-bottom: 16px;
+      padding-left: 11px;
+      border-left: 4px solid var(--teal);
+    }
+    .section-head.gold-bar {
+      border-left-color: var(--gold);
+    }
+
+    .section-title {
+      scroll-margin-top: 20px;
+      font-family: var(--font-vi);
+      font-size: 1.24rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      color: var(--teal-dark);
+      line-height: 1.3;
+    }
+
+    /* Lưới 3 chuyên mục ngắn gọn, dễ quét mắt */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+      align-items: stretch;
+    }
+
+    .card {
+      position: relative;
+      min-width: 0;
+      background: var(--card);
+      border: 1px solid #e2d8c5;
+      border-radius: 18px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 12px 30px rgba(7, 89, 100, 0.10), 0 2px 8px rgba(15, 23, 42, 0.04);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+    .card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 6px;
+      background: linear-gradient(90deg, #16b5c4 0%, #0a7e8a 100%);
+      z-index: 2;
+    }
+    .card.heritage-accent::before {
+      background: linear-gradient(90deg, #f05a52 0%, #c6312a 100%);
+    }
+    .card.featured {
+      background: linear-gradient(180deg, #fffcf2 0%, #ffffff 100%);
+    }
+    .card.featured::before {
+      background: linear-gradient(90deg, #fbbf24 0%, #d98810 100%);
+    }
+    .card:hover {
+      transform: translateY(-5px);
+      border-color: #9ed7dd;
+      box-shadow: 0 20px 42px rgba(11, 143, 156, 0.20);
+    }
+    .card.heritage-accent:hover {
+      border-color: #f0b2ae;
+      box-shadow: 0 20px 42px rgba(217, 70, 62, 0.18);
+    }
+    .card.featured:hover {
+      border-color: #f2cf7e;
+      box-shadow: 0 20px 42px rgba(224, 150, 18, 0.22);
+    }
+
+    .card-media {
+      margin-top: 6px;
+      background: #eef6f7;
+      border-bottom: 1px solid var(--border);
+      overflow: hidden;
+    }
+    .card-media img {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+      display: block;
+      cursor: zoom-in;
+      transition: transform 0.3s ease;
+    }
+    .card:hover .card-media img { transform: scale(1.02); }
+
+    .card-body {
+      padding: 16px 17px 17px;
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .card-content {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .num-badge {
+      font-family: var(--font-vi);
+      font-size: 0.74rem;
+      font-weight: 800;
+      color: var(--teal-dark);
+      background: #e6f3f4;
+      padding: 2px 9px;
+      border-radius: 6px;
+    }
+    .card.heritage-accent .num-badge { background: #fbeae8; color: #8f2922; }
+    .card.featured .num-badge { background: #fbf2db; color: #8c6514; }
+
+    .status {
+      font-size: 0.69rem;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+    .status.ready { background: #dcfce7; color: #166534; }
+    .status.draft { background: #fef3c7; color: #92400e; }
+
+    .card h3 {
+      font-family: var(--font-vi);
+      font-size: 1.02rem;
+      font-weight: 800;
+      color: var(--teal-dark);
+      line-height: 1.36;
+      margin-bottom: 7px;
+    }
+    .card-title-zh {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--teal);
+      margin-top: 2px;
+    }
+    body[data-lang="zh"] .card-title-zh {
+      font-size: 1.02rem;
+      font-weight: 800;
+      color: var(--teal-dark);
+      margin-top: 0;
+    }
+
+    .card-desc {
+      font-size: 0.84rem;
+      color: var(--ink);
+      line-height: 1.55;
+      margin-bottom: 10px;
+    }
+    body[data-lang="both"] .card-desc-zh {
+      margin-top: 5px;
+      color: var(--muted);
+      font-size: 0.8rem;
+    }
+
+    .card-note {
+      margin-top: auto;
+      font-size: 0.73rem;
+      color: var(--muted);
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
+      line-height: 1.48;
+    }
+    .src-link {
+      color: var(--teal-dark);
+      font-weight: 600;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    .action-btn {
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 14px;
+      border-radius: 999px;
+      border: none;
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 700;
+      text-decoration: none;
+      text-align: center;
+      cursor: pointer;
+      transition: filter 0.2s ease, box-shadow 0.2s ease;
+    }
+    .action-btn.primary {
+      background: linear-gradient(135deg, #0c8996 0%, #07636e 100%);
+      color: #ffffff;
+      box-shadow: 0 8px 20px rgba(11, 143, 156, 0.30);
+    }
+    .action-btn.primary:hover { filter: brightness(1.06); transform: translateY(-1px); box-shadow: 0 12px 24px rgba(11, 143, 156, 0.36); }
+    .action-btn.amber {
+      background: linear-gradient(135deg, #ffd147 0%, #efa014 100%);
+      color: #16222c;
+      box-shadow: 0 8px 20px rgba(224, 150, 18, 0.30), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+    }
+    .action-btn.amber:hover { filter: brightness(1.06); transform: translateY(-1px); box-shadow: 0 12px 24px rgba(217, 119, 6, 0.34); }
+
+    /* Dải 4 ảnh tư liệu tối giản */
+    .gallery-strip {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 20px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      box-shadow: 0 10px 26px rgba(7, 89, 100, 0.08);
+    }
+    .gallery-strip .section-head { margin-bottom: 0; }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      align-items: stretch;
+    }
+
+    .gallery-item {
+      min-width: 0;
+      background: #faf7ef;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .gallery-thumb-box {
+      background: #eee7d7;
+      overflow: hidden;
+    }
+    .gallery-thumb-box img {
+      width: 100%;
+      aspect-ratio: 3 / 2;
+      object-fit: cover;
+      display: block;
+      cursor: zoom-in;
+      transition: transform 0.28s ease;
+    }
+    .gallery-item:hover .gallery-thumb-box img { transform: scale(1.03); }
+
+    .gallery-meta {
+      padding: 8px 10px 10px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 2px;
+      flex: 1;
+    }
+    .gallery-title {
+      font-size: 0.79rem;
+      font-weight: 700;
+      color: var(--teal-dark);
+      line-height: 1.35;
+    }
+    .gallery-src {
+      font-size: 0.71rem;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+
+    /* 2 hộp thông tin cuối trang siêu gọn (mỗi hộp 2 ý ngắn) */
+    .info-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      align-items: stretch;
+    }
+
+    .guide-box {
+      min-width: 0;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--gold);
+      border-radius: 12px;
+      padding: 16px 18px;
+      font-size: 0.82rem;
+      color: var(--ink);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .guide-box.teal { border-left-color: var(--teal); }
+    .guide-box h3 {
+      font-family: var(--font-vi);
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--teal-dark);
+    }
+
+    .guide-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .guide-list li {
+      position: relative;
+      padding-left: 14px;
+      line-height: 1.5;
+      color: #334155;
+    }
+    .guide-list li::before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      color: var(--gold);
+      font-weight: 700;
+    }
+    .guide-box.teal .guide-list li::before { color: var(--teal); }
+    body[data-lang="both"] .guide-zh-line {
+      display: block;
+      color: var(--muted);
+      font-size: 0.78rem;
+    }
+
+    .foot {
+      padding: 13px 28px;
+      background: linear-gradient(90deg, #eff8f9 0%, #fbf7ec 50%, #eff8f9 100%);
+      border-top: 1px solid #d5e5e7;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px 16px;
+      font-size: 0.77rem;
+      color: var(--muted);
+    }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(7, 13, 19, 0.92);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 100;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img {
+      max-width: 94vw;
+      max-height: 80vh;
+      object-fit: contain;
+      border-radius: 8px;
+      border: 1px solid rgba(230, 209, 158, 0.3);
+    }
+    .lightbox-cap {
+      color: #f1f5f9;
+      font-size: 0.84rem;
+      margin-top: 12px;
+      text-align: center;
+      max-width: 740px;
+      line-height: 1.52;
+    }
+    .lightbox-cap a {
+      color: var(--gold-soft);
+      font-weight: 600;
+      text-decoration: underline;
+    }
+    .lightbox-close {
+      touch-action: manipulation;
+      position: absolute;
+      top: 14px;
+      right: 16px;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      font-size: 1.4rem;
+      line-height: 1;
+      cursor: pointer;
+    }
+    .lightbox-close:hover { background: rgba(184, 59, 51, 0.85); }
+
+    @media (max-width: 980px) {
+      .hero {
+        background-image:
+          linear-gradient(180deg, rgba(6, 84, 94, 0.68) 0%, rgba(12, 128, 138, 0.44) 62%, rgba(8, 76, 86, 0.32) 100%),
+          url("./nen-vinh-ha-long.jpg");
+      }
+      .hero-layout { grid-template-columns: 1fr; gap: 18px; }
+      .hero-copy { align-items: center; text-align: center; }
+      .hero-cta { align-self: center; }
+      .grid { grid-template-columns: 1fr; gap: 16px; }
+      .gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .info-row { grid-template-columns: 1fr; gap: 12px; }
+      .body-pad { padding: 22px 18px 24px; gap: 22px; }
+    }
+
+    /* Điện thoại 360px - 390px: Tối ưu thoáng gọn */
+    @media (max-width: 600px) {
+      body { padding: 8px 8px 22px; }
+      .wrap { gap: 8px; }
+      .topbar {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 8px;
+        gap: 6px;
+      }
+      .lang-group { width: 100%; justify-content: space-between; }
+      .lang-btn {
+        flex: 1 1 0;
+        min-height: 40px;
+        font-size: 0.75rem;
+        padding: 6px 6px;
+        text-align: center;
+      }
+      .site-nav {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 5px;
+        width: 100%;
+      }
+      .nav-link {
+        min-height: 40px;
+        font-size: 0.76rem;
+        padding: 5px 8px;
+        text-align: center;
+      }
+      .hero { padding: 20px 14px 22px; }
+      .hero-layout { gap: 14px; }
+      .eyebrow { font-size: 0.68rem; padding: 3px 10px; margin-bottom: 8px; }
+      .hero h1 { margin-bottom: 6px; }
+      .hero-sub { font-size: 0.84rem; margin-bottom: 10px; }
+      .hero-cta { min-height: 42px; padding: 9px 18px; font-size: 0.84rem; }
+      .hero-video-card { padding: 8px; gap: 6px; }
+      .body-pad { padding: 16px 12px 18px; gap: 18px; }
+      .section-head { margin-bottom: 12px; }
+      .section-title {
+      scroll-margin-top: 20px; font-size: 1.08rem; }
+      .card-body { padding: 13px 14px 14px; gap: 11px; }
+      .card h3 { font-size: 0.96rem; margin-bottom: 5px; }
+      .card-desc { font-size: 0.82rem; margin-bottom: 8px; }
+      .card-note { font-size: 0.72rem; }
+      .action-btn { min-height: 44px; font-size: 0.83rem; }
+      .gallery-strip { padding: 14px 12px; gap: 11px; }
+      .gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+      .gallery-meta { padding: 7px 8px 8px; }
+      .gallery-title { font-size: 0.75rem; }
+      .gallery-src { font-size: 0.68rem; }
+      .guide-box { padding: 13px 14px; font-size: 0.8rem; }
+      .foot {
+        padding: 11px 12px;
+        justify-content: center;
+        text-align: center;
+        font-size: 0.73rem;
+      }
+    }
+  </style>
+</head>
+<body data-lang="both">
+  <div class="wrap">
+    <header class="topbar">
+      <nav class="site-nav" aria-label="Điều hướng Tủ sách số 10A11">
+        <a class="nav-link active" href="./index.html" aria-current="page">
+          <span class="lang-vi">Trang chủ</span><span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>首页</span>
+        </a>
+        <a class="nav-link" id="nav-21" href="./di-san-mong-cai-2.html">
+          <span class="lang-vi">Di sản</span><span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>遗产</span>
+        </a>
+        <a class="nav-link" id="nav-22" href="./hoc-lieu-so-quang-ninh.html">
+          <span class="lang-vi">Học liệu</span><span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>学习卡</span>
+        </a>
+        <a class="nav-link" id="nav-23" href="https://trangben2005.github.io/ebook-quang-ninh-10a11./" target="_blank" rel="noopener noreferrer">
+          <span class="lang-vi">Sách điện tử</span><span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>画册</span> <span aria-hidden="true">↗</span>
+        </a>
+      </nav>
+
+      <div class="lang-group" role="group" aria-label="Chọn ngôn ngữ hiển thị / 选择语言">
+        <button type="button" class="lang-btn active" data-set-lang="both" aria-pressed="true">Song ngữ / 双语</button>
+        <button type="button" class="lang-btn" data-set-lang="vi" aria-pressed="false">Tiếng Việt</button>
+        <button type="button" class="lang-btn" data-set-lang="zh" aria-pressed="false">中文</button>
+      </div>
+    </header>
+
+    <main class="panel">
+      <!-- Đầu trang chủ: Ngắn gọn, nổi bật Video trên nền tranh Vịnh Hạ Long -->
+      <section class="hero">
+        <div class="hero-layout">
+          <div class="hero-copy">
+            <div class="eyebrow">
+              <span class="lang-vi">THPT Trần Phú • 2026</span>
+              <span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>陈富高中</span>
+            </div>
+            <h1>
+              <span class="lang-vi">Tủ Sách Số 10A11</span>
+              <span class="hero-title-zh lang-zh" lang="zh-CN">10A11班 数字书架</span>
+            </h1>
+            <p class="hero-sub">
+              <span class="lang-vi">Di sản Quảng Ninh – Hội nhập toàn cầu</span>
+              <span class="hero-sub-zh lang-zh" lang="zh-CN">广宁遗产 · 融入全球</span>
+            </p>
+            <a class="hero-cta" href="#catalog-heading">
+              <span class="lang-vi">Khám phá ngay</span><span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>立即浏览</span> <span aria-hidden="true">↓</span>
+            </a>
+          </div>
+
+          <div class="hero-video-card">
+            <div class="video-badge-bar">
+              <span class="video-badge">
+                <span class="video-dot" aria-hidden="true"></span>
+                <span class="lang-vi">Video giới thiệu</span>
+                <span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>宣传短片</span>
+              </span>
+              <span class="video-tag">HD 16:9</span>
+            </div>
+            <div class="video-frame">
+              <video id="hero-video" controls preload="metadata" playsinline aria-label="Video giới thiệu Tủ sách số Lớp 10A11">
+                <source id="hero-video-src" src="./video-gioi-thieu.mp4#t=1.5" type="video/mp4" />
+              </video>
+              <div class="video-fallback" id="video-fallback">
+                <span class="lang-vi">Không tải được <code>video-gioi-thieu.mp4</code>.</span>
+                <span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>无法加载介绍视频。</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="body-pad">
+        <!-- Phần 1: 3 Chuyên mục chính -->
+        <section aria-labelledby="catalog-heading">
+          <div class="section-head">
+            <h2 class="section-title" id="catalog-heading">
+              <span class="lang-vi">3 chuyên mục chính</span>
+              <span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>三大主题板块</span>
+            </h2>
+          </div>
+
+          <div class="grid">
+            <!-- CHUYÊN MỤC 2.1 -->
+            <article class="card heritage-accent" id="card-21">
+              <div class="card-media">
+                <img id="card-img-21" src="./den-xa-tac.jpg" alt="Cổng tam quan Đền Xã Tắc – Di sản văn hóa Phường Móng Cái 2" class="card-zoomable" tabindex="0" role="button"
+                  data-cap-vi="Chuyên mục 2.1: Đền Xã Tắc — Di tích lịch sử cấp Quốc gia."
+                  data-cap-zh="板块 2.1：国家级历史遗迹社稷庙。"
+                  data-src-label-vi="Cổng TTĐT phường Móng Cái 1"
+                  data-src-label-zh="芒街1坊电子门户网站"
+                  data-src-url="https://mongcai.gov.vn/vi-vn/tin/den-xa-tac---phuong-ka-long---tp-mong-cai-duoc-xep-hang-di-tich-cap-quoc-gia/73410-58053-814322" />
+              </div>
+              <div class="card-body">
+                <div class="card-content">
+                  <div class="card-top">
+                    <span class="num-badge">2.1</span>
+                    <span class="status ready" id="status-21">
+                      <span class="lang-vi">2 Video + Ảnh tư liệu</span><span class="lang-zh" lang="zh-CN"><span class="sep-slash"></span>双视频与图集</span>
+                    </span>
+                  </div>
+                  <h3>
+                    <span class="lang-vi">Di sản Phường Móng Cái 2</span>
+                    <span class="card-title-zh lang-zh" lang="zh-CN">芒街2坊本土文化遗产</span>
+                  </h3>
+                  <div class="card-desc">
+                    <p class="lang-vi">Video &amp; tư liệu song ngữ về <strong>Lễ hội Đền Xã Tắc</strong> và <strong>Đình Vạn Ninh</strong>.</p>
+                    <p class="card-desc-zh lang-zh" lang="zh-CN"><strong>社稷庙庙会</strong>与<strong>万宁亭</strong>双语视频及实景图文资料。</p>
+                  </div>
+                  <p class="card-note">
+                    <span class="lang-vi">Ảnh bìa</span><span class="lang-zh" lang="zh-CN"><span class="sep-slash"></span>图源</span>:
+                    <a class="src-link" href="https://mongcai.gov.vn/vi-vn/tin/den-xa-tac---phuong-ka-long---tp-mong-cai-duoc-xep-hang-di-tich-cap-quoc-gia/73410-58053-814322" target="_blank" rel="noopener noreferrer"><span class="lang-vi">Cổng TTĐT Móng Cái 1</span><span class="lang-zh" lang="zh-CN"><span class="sep-slash"></span>芒街1坊门户网</span></a>.
+                  </p>
+                </div>
+                <a class="action-btn amber" id="btn-21" href="./di-san-mong-cai-2.html">
+                  <span class="lang-vi">Xem mục 2.1</span><span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>查看 2.1</span> <span aria-hidden="true">→</span>
+                </a>
+              </div>
+            </article>
+
+            <!-- CHUYÊN MỤC 2.2 -->
+            <article class="card" id="card-22">
+              <div class="card-media">
+                <img src="./bia-hoc-lieu-22.jpg" alt="Quảng Ninh trong mắt em – Bộ học liệu số song ngữ Lớp 10A11" class="card-zoomable" tabindex="0" role="button"
+                  data-cap-vi="Chuyên mục 2.2: Bộ học liệu số song ngữ “Quảng Ninh trong mắt em” — Lớp 10A11. (Ảnh bìa minh họa hỗ trợ bởi AI)"
+                  data-cap-zh="板块 2.2：10A11班《我眼中的广宁》双语数字学习资源。（封面插画由AI辅助绘制）" />
+              </div>
+              <div class="card-body">
+                <div class="card-content">
+                  <div class="card-top">
+                    <span class="num-badge">2.2</span>
+                    <span class="status ready" id="status-22">
+                      <span class="lang-vi">Đã hoàn thiện</span><span class="lang-zh" lang="zh-CN"><span class="sep-slash"></span>已完成</span>
+                    </span>
+                  </div>
+                  <h3>
+                    <span class="lang-vi">“Quảng Ninh trong mắt em”</span>
+                    <span class="card-title-zh lang-zh" lang="zh-CN">《我眼中的广宁》双语学习卡</span>
+                  </h3>
+                  <div class="card-desc">
+                    <p class="lang-vi"><strong>5 Postcard</strong> song ngữ, <strong>20 từ vựng Pinyin</strong> + <strong>4 mẫu câu</strong> có phát âm và <strong>6 câu trắc nghiệm</strong>.</p>
+                    <p class="card-desc-zh lang-zh" lang="zh-CN"><strong>5张学习明信片</strong>、<strong>20个拼音词</strong> + <strong>4组朗读句型</strong>及<strong>6道互动测验</strong>。</p>
+                  </div>
+                  <p class="card-note">
+                    <span class="lang-vi">Nguồn</span><span class="lang-zh" lang="zh-CN"><span class="sep-slash"></span>来源</span>:
+                    10A11,
+                    <a class="src-link" href="https://kimlientravel.com.vn/song-kalong-tua-dai-lua-mem-mai-tai-mong-cai-dong-hung.html" target="_blank" rel="noopener noreferrer">Kim Liên</a>,
+                    <a class="src-link" href="https://mongcai.gov.vn/vi-vn/tin/den-xa-tac---phuong-ka-long---tp-mong-cai-duoc-xep-hang-di-tich-cap-quoc-gia/73410-58053-814322" target="_blank" rel="noopener noreferrer">MC1</a>,
+                    <a class="src-link" href="https://vov.vn/van-hoa/ruc-ro-le-hoi-dinh-tra-co-nam-2024-o-quang-ninh-post1106280.vov" target="_blank" rel="noopener noreferrer">VOV</a>,
+                    VnExpress,
+                    <a class="src-link" href="https://whc.unesco.org/en/list/672/" target="_blank" rel="noopener noreferrer">UNESCO</a>.
+                  </p>
+                </div>
+                <a class="action-btn primary" id="btn-22" href="./hoc-lieu-so-quang-ninh.html">
+                  <span class="lang-vi">Mở học liệu</span><span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>打开学习卡</span> <span aria-hidden="true">→</span>
+                </a>
+              </div>
+            </article>
+
+            <!-- CHUYÊN MỤC 2.3 -->
+            <article class="card featured" id="card-23">
+              <div class="card-media">
+                <img src="./tranh-ve.jpg" alt="Tranh vẽ tay Quảng Ninh vươn mình rạng rỡ tương lai – Sách điện tử lớp 10A11" class="card-zoomable" tabindex="0" role="button"
+                  data-cap-vi="Chuyên mục 2.3: Tranh màu nước “Quảng Ninh vươn mình rạng rỡ tương lai” — Tổ 2, Lớp 10A11."
+                  data-cap-zh="板块 2.3：10A11班第二组原创水彩画《广宁：迈向璀璨未来》。" />
+              </div>
+              <div class="card-body">
+                <div class="card-content">
+                  <div class="card-top">
+                    <span class="num-badge">2.3</span>
+                    <span class="status ready" id="status-23">
+                      <span class="lang-vi">Đã xuất bản</span><span class="lang-zh" lang="zh-CN"><span class="sep-slash"></span>已发布</span>
+                    </span>
+                  </div>
+                  <h3>
+                    <span class="lang-vi">Sách ảnh: “Quảng Ninh Vươn Mình”</span>
+                    <span class="card-title-zh lang-zh" lang="zh-CN">电子画册：《广宁：迈向璀璨未来》</span>
+                  </h3>
+                  <div class="card-desc">
+                    <p class="lang-vi">Sách lật 9 trang song ngữ của <strong>Tổ 2</strong>: tranh vẽ tay, di sản Móng Cái và cảm nhận tiểu thuyết <em>Vùng mỏ</em>.</p>
+                    <p class="card-desc-zh lang-zh" lang="zh-CN"><strong>第二组</strong>9页双语翻页画册：原创手绘、芒街遗迹与《矿区》书评。</p>
+                  </div>
+                  <p class="card-note">
+                    <span class="lang-vi">Thực hiện: Tổ 2 – Lớp 10A11 (12 thành viên).</span>
+                    <span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>创作：10A11班第二组（12名成员）。</span>
+                  </p>
+                </div>
+                <a class="action-btn primary" id="btn-23" href="https://trangben2005.github.io/ebook-quang-ninh-10a11./" target="_blank" rel="noopener noreferrer">
+                  <span class="lang-vi">Đọc sách điện tử</span><span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>阅读画册</span> <span aria-hidden="true">↗</span>
+                </a>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- Phần 2: Thư viện ảnh gọn -->
+        <section class="gallery-strip" aria-labelledby="gallery-heading">
+          <div class="section-head gold-bar">
+            <h2 class="section-title" id="gallery-heading">
+              <span class="lang-vi">Hình ảnh tiêu biểu</span>
+              <span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>精选图集</span>
+            </h2>
+          </div>
+
+          <div class="gallery-grid">
+            <figure class="gallery-item">
+              <div class="gallery-thumb-box">
+                <img src="./tranh-ve.jpg" alt="Tranh vẽ tay Quảng Ninh vươn mình rạng rỡ tương lai – Lớp 10A11" class="card-zoomable" tabindex="0" role="button"
+                  data-cap-vi="Tranh vẽ tay gốc — Dương Thùy Linh, Phạm Anh Thư, Bùi Thị Huyền Trang & Phương Nhi (10A11)."
+                  data-cap-zh="10A11班学生原创手绘（Dương Thùy Linh, Phạm Anh Thư, Bùi Thị Huyền Trang & Phương Nhi）。" />
+              </div>
+              <figcaption class="gallery-meta">
+                <div class="gallery-title">
+                  <span class="lang-vi">Tranh vẽ 10A11</span><span class="lang-zh" lang="zh-CN"><span class="sep-slash"></span>班级手绘</span>
+                </div>
+                <div class="gallery-src">
+                  <span class="lang-vi">Tác phẩm gốc</span><span class="lang-zh" lang="zh-CN"><span class="sep-slash"></span>学生原创</span>
+                </div>
+              </figcaption>
+            </figure>
+
+            <figure class="gallery-item">
+              <div class="gallery-thumb-box">
+                <img src="./cau-ka-long.jpg" alt="Cầu Ka Long bắc qua dòng sông Ka Long, Móng Cái" class="card-zoomable" tabindex="0" role="button"
+                  data-cap-vi="Cầu Ka Long — biểu tượng hữu nghị đôi bờ tại Móng Cái."
+                  data-cap-zh="芒街卡龙石拱桥——越中友好地标。"
+                  data-src-label-vi="Kim Liên Travel"
+                  data-src-label-zh="Kim Liên Travel"
+                  data-src-url="https://kimlientravel.com.vn/song-kalong-tua-dai-lua-mem-mai-tai-mong-cai-dong-hung.html" />
+              </div>
+              <figcaption class="gallery-meta">
+                <div class="gallery-title">
+                  <span class="lang-vi">Cầu Ka Long</span><span class="lang-zh" lang="zh-CN"><span class="sep-slash"></span>卡龙桥</span>
+                </div>
+                <div class="gallery-src">
+                  <a class="src-link" href="https://kimlientravel.com.vn/song-kalong-tua-dai-lua-mem-mai-tai-mong-cai-dong-hung.html" target="_blank" rel="noopener noreferrer">Kim Liên Travel</a>
+                </div>
+              </figcaption>
+            </figure>
+
+            <figure class="gallery-item">
+              <div class="gallery-thumb-box">
+                <img src="./den-xa-tac.jpg" alt="Cổng tam quan Đền Xã Tắc, Móng Cái, Quảng Ninh" class="card-zoomable" tabindex="0" role="button"
+                  data-cap-vi="Đền Xã Tắc — Di tích lịch sử cấp Quốc gia (04/11/2020)."
+                  data-cap-zh="社稷庙——国家级历史遗迹（2020年）。"
+                  data-src-label-vi="Cổng TTĐT phường Móng Cái 1"
+                  data-src-label-zh="芒街1坊电子门户网站"
+                  data-src-url="https://mongcai.gov.vn/vi-vn/tin/den-xa-tac---phuong-ka-long---tp-mong-cai-duoc-xep-hang-di-tich-cap-quoc-gia/73410-58053-814322" />
+              </div>
+              <figcaption class="gallery-meta">
+                <div class="gallery-title">
+                  <span class="lang-vi">Đền Xã Tắc</span><span class="lang-zh" lang="zh-CN"><span class="sep-slash"></span>社稷庙</span>
+                </div>
+                <div class="gallery-src">
+                  <a class="src-link" href="https://mongcai.gov.vn/vi-vn/tin/den-xa-tac---phuong-ka-long---tp-mong-cai-duoc-xep-hang-di-tich-cap-quoc-gia/73410-58053-814322" target="_blank" rel="noopener noreferrer"><span class="lang-vi">Cổng TTĐT Móng Cái 1</span><span class="lang-zh" lang="zh-CN"><span class="sep-slash"></span>芒街1坊门户网</span></a>
+                </div>
+              </figcaption>
+            </figure>
+
+            <figure class="gallery-item">
+              <div class="gallery-thumb-box">
+                <img src="./dinh-tra-co.jpg" alt="Múa rồng trong Lễ hội Đình Trà Cổ, Quảng Ninh" class="card-zoomable" tabindex="0" role="button"
+                  data-cap-vi="Lễ hội Đình Trà Cổ — Di sản văn hóa phi vật thể Quốc gia (2019)."
+                  data-cap-zh="茶古亭庙会——国家级非物质文化遗产（2019年）。"
+                  data-src-label-vi="Vũ Miền / VOV"
+                  data-src-label-zh="Vũ Miền / VOV"
+                  data-src-url="https://vov.vn/van-hoa/ruc-ro-le-hoi-dinh-tra-co-nam-2024-o-quang-ninh-post1106280.vov" />
+              </div>
+              <figcaption class="gallery-meta">
+                <div class="gallery-title">
+                  <span class="lang-vi">Lễ hội Đình Trà Cổ</span><span class="lang-zh" lang="zh-CN"><span class="sep-slash"></span>茶古亭庙会</span>
+                </div>
+                <div class="gallery-src">
+                  <a class="src-link" href="https://vov.vn/van-hoa/ruc-ro-le-hoi-dinh-tra-co-nam-2024-o-quang-ninh-post1106280.vov" target="_blank" rel="noopener noreferrer">Vũ Miền / VOV</a>
+                </div>
+              </figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <!-- Phần 3: 2 hộp thông tin tóm tắt 2 ý ngắn -->
+        <div class="info-row">
+          <section class="guide-box">
+            <h3>
+              <span class="lang-vi">Hướng dẫn nhanh</span>
+              <span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>使用指南</span>
+            </h3>
+            <ul class="guide-list">
+              <li>
+                <span class="lang-vi">Chọn <strong>Song ngữ / Tiếng Việt / 中文</strong> ở đầu trang để đổi ngôn ngữ.</span>
+                <span class="guide-zh-line lang-zh" lang="zh-CN">点击顶部按钮切换双语、越语或中文。</span>
+              </li>
+              <li>
+                <span class="lang-vi">Chạm vào ảnh bất kỳ để phóng to; vào từng mục để nghe phát âm &amp; làm Quiz.</span>
+                <span class="guide-zh-line lang-zh" lang="zh-CN">点击图片可放大；进入各板块可听发音与参与测验。</span>
+              </li>
+            </ul>
+          </section>
+
+          <section class="guide-box teal">
+            <h3>
+              <span class="lang-vi">Nguồn tư liệu &amp; AI</span>
+              <span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>版权与AI说明</span>
+            </h3>
+            <ul class="guide-list">
+              <li>
+                <span class="lang-vi">Toàn bộ ảnh và tư liệu lịch sử đều ghi rõ nguồn báo chí, cổng thông tin chính thống.</span>
+                <span class="guide-zh-line lang-zh" lang="zh-CN">所有图文史料均完整标注官方正规媒体出处。</span>
+              </li>
+              <li>
+                <span class="lang-vi">AI chỉ hỗ trợ trình bày web &amp; hiệu đính song ngữ; trưng bày kèm QR tại lớp 10A11.</span>
+                <span class="guide-zh-line lang-zh" lang="zh-CN">AI仅辅助排版与双语校对；教室同步展示实体书与二维码。</span>
+              </li>
+            </ul>
+          </section>
+        </div>
+      </div>
+
+      <footer class="foot">
+        <span>
+          <span class="lang-vi">Chi đoàn Lớp 10A11 – THPT Trần Phú</span>
+          <span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>陈富高中 10A11班团支部</span>
+        </span>
+        <span>
+          <span class="lang-vi">Kế hoạch 246-KH/ĐTN-TP • Móng Cái 2, Quảng Ninh</span><span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>广宁省芒街2坊</span> • 2026
+        </span>
+      </footer>
+    </main>
+  </div>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Xem ảnh phóng to">
+    <button type="button" class="lightbox-close" id="lb-close" aria-label="Đóng / 关闭">×</button>
+    <img id="lb-img" src="" alt="" />
+    <div class="lightbox-cap" id="lb-cap"></div>
+  </div>
+
+  <script>
+    const PORTAL_LINKS = {
+      item21: "./di-san-mong-cai-2.html",
+      item22: "./hoc-lieu-so-quang-ninh.html",
+      item23: "https://trangben2005.github.io/ebook-quang-ninh-10a11./",
+      introVideo: "./video-gioi-thieu.mp4",
+      img21: "./den-xa-tac.jpg"
+    };
+
+    const CARD_21_PREVIEW_SVG = "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(
+      `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 600">
+        <rect width="900" height="600" fill="#094e56"/>
+        <rect x="28" y="28" width="844" height="544" rx="18" fill="none" stroke="#c6922c" stroke-width="4" stroke-dasharray="12 8"/>
+        <text x="450" y="295" text-anchor="middle" font-family="sans-serif" font-size="28" font-weight="700" fill="#fff6dc">DI SẢN PHƯỜNG MÓNG CÁI 2</text>
+        <text x="450" y="342" text-anchor="middle" font-family="sans-serif" font-size="22" font-weight="600" fill="#e8c776">芒街2坊本土遗产</text>
+      </svg>`
+    );
+
+    const FALLBACK_IMG_SVG = "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(
+      `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 600">
+        <rect width="900" height="600" fill="#f7f2e4"/>
+        <rect x="28" y="28" width="844" height="544" rx="16" fill="none" stroke="#0e727c" stroke-width="4" stroke-dasharray="10 8"/>
+        <text x="450" y="295" text-anchor="middle" font-family="sans-serif" font-size="30" font-weight="700" fill="#094e56">TỦ SÁCH SỐ LỚP 10A11</text>
+        <text x="450" y="340" text-anchor="middle" font-family="sans-serif" font-size="23" font-weight="600" fill="#c6922c">陈富高中 10A11班 数字书架</text>
+      </svg>`
+    );
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function buildCaptionHtml(capVi, capZh, srcVi, srcZh, srcUrl) {
+      let html =
+        `<span class="lang-vi">${escapeHtml(capVi)}</span>` +
+        `<span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>${escapeHtml(capZh || capVi)}</span>`;
+      if (srcUrl && /^https?:\/\//i.test(srcUrl)) {
+        const labelHtml = srcVi === srcZh
+          ? escapeHtml(srcVi)
+          : `<span class="lang-vi">${escapeHtml(srcVi)}</span><span class="lang-zh" lang="zh-CN"><span class="sep-slash"></span>${escapeHtml(srcZh || srcVi)}</span>`;
+        html +=
+          ` (<span class="lang-vi">Nguồn</span><span class="lang-zh" lang="zh-CN"><span class="sep-slash"></span>来源</span>: ` +
+          `<a href="${escapeHtml(srcUrl)}" target="_blank" rel="noopener noreferrer">${labelHtml}</a>)`;
+      }
+      return html;
+    }
+
+    const btn21 = document.getElementById("btn-21");
+    const btn22 = document.getElementById("btn-22");
+    const btn23 = document.getElementById("btn-23");
+    const nav21 = document.getElementById("nav-21");
+    const nav22 = document.getElementById("nav-22");
+    const nav23 = document.getElementById("nav-23");
+    const cardImg21 = document.getElementById("card-img-21");
+    const heroVideo = document.getElementById("hero-video");
+    const heroVideoSrc = document.getElementById("hero-video-src");
+    const videoFallback = document.getElementById("video-fallback");
+
+    if (PORTAL_LINKS.item21) {
+      btn21.href = PORTAL_LINKS.item21;
+      if (nav21) nav21.href = PORTAL_LINKS.item21;
+    }
+    if (PORTAL_LINKS.item22) {
+      btn22.href = PORTAL_LINKS.item22;
+      if (nav22) nav22.href = PORTAL_LINKS.item22;
+    }
+    if (PORTAL_LINKS.item23) {
+      btn23.href = PORTAL_LINKS.item23;
+      if (nav23) nav23.href = PORTAL_LINKS.item23;
+    }
+
+    if (PORTAL_LINKS.introVideo && heroVideoSrc) {
+      const videoUrl = PORTAL_LINKS.introVideo.includes("#")
+        ? PORTAL_LINKS.introVideo
+        : PORTAL_LINKS.introVideo + "#t=1.5";
+      if (heroVideoSrc.getAttribute("src") !== videoUrl) {
+        heroVideoSrc.setAttribute("src", videoUrl);
+        heroVideo.load();
+      }
+    }
+
+    const showVideoError = () => {
+      if (videoFallback) videoFallback.classList.add("show");
+    };
+    let heroVidStarted = false;
+    if (heroVideo) {
+      heroVideo.addEventListener("error", showVideoError);
+      heroVideo.addEventListener("play", () => {
+        if (!heroVidStarted) {
+          heroVidStarted = true;
+          if (heroVideo.currentTime > 0 && heroVideo.currentTime <= 3) heroVideo.currentTime = 0;
+        }
+      });
+    }
+    if (heroVideoSrc) heroVideoSrc.addEventListener("error", showVideoError);
+
+    cardImg21.src = PORTAL_LINKS.img21 || CARD_21_PREVIEW_SVG;
+    cardImg21.addEventListener("error", () => {
+      if (cardImg21.src !== CARD_21_PREVIEW_SVG) {
+        cardImg21.src = CARD_21_PREVIEW_SVG;
+      }
+    });
+
+    document.querySelectorAll("img").forEach((img) => {
+      if (img.id === "card-img-21" || img.id === "lb-img") return;
+      img.addEventListener("error", () => {
+        if (img.src !== FALLBACK_IMG_SVG) {
+          img.src = FALLBACK_IMG_SVG;
+        }
+      });
+    });
+
+    const ITEM_21_FINALIZED = true;
+    if (ITEM_21_FINALIZED) {
+      const s21 = document.getElementById("status-21");
+      s21.classList.remove("draft");
+      s21.classList.add("ready");
+    }
+
+    // Lightbox
+    const lightbox = document.getElementById("lightbox");
+    const lbImg = document.getElementById("lb-img");
+    const lbCap = document.getElementById("lb-cap");
+    const lbClose = document.getElementById("lb-close");
+    let lastTriggerEl = null;
+
+    function openLightboxWithData(triggerEl, src, alt, captionHtml) {
+      lastTriggerEl = triggerEl;
+      lbImg.src = src;
+      lbImg.alt = alt || "";
+      lbCap.innerHTML = captionHtml;
+      lightbox.classList.add("open");
+      lbClose.focus();
+    }
+
+    function closeLightbox() {
+      if (!lightbox.classList.contains("open")) return;
+      lightbox.classList.remove("open");
+      if (lastTriggerEl) lastTriggerEl.focus();
+    }
+
+    document.querySelectorAll(".card-zoomable").forEach((img) => {
+      const handleOpen = () => {
+        const capHtml = buildCaptionHtml(
+          img.dataset.capVi || img.alt,
+          img.dataset.capZh || img.dataset.capVi || img.alt,
+          img.dataset.srcLabelVi || "",
+          img.dataset.srcLabelZh || "",
+          img.dataset.srcUrl || ""
+        );
+        openLightboxWithData(img, img.currentSrc || img.src, img.alt, capHtml);
+      };
+      img.addEventListener("click", handleOpen);
+      img.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          handleOpen();
+        }
+      });
+    });
+
+    lbClose.addEventListener("click", closeLightbox);
+    lightbox.addEventListener("click", (e) => {
+      if (e.target === lightbox) closeLightbox();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeLightbox();
+    });
+
+    function applyLanguage(lang) {
+      const validLang = ["both", "vi", "zh"].includes(lang) ? lang : "both";
+      document.body.dataset.lang = validLang;
+      document.documentElement.lang = validLang === "zh" ? "zh-CN" : "vi";
+      document.querySelectorAll("[data-set-lang]").forEach((b) => {
+        const isActive = b.dataset.setLang === validLang;
+        b.classList.toggle("active", isActive);
+        b.setAttribute("aria-pressed", isActive ? "true" : "false");
+      });
+      try {
+        sessionStorage.setItem("tss10a11_lang", validLang);
+      } catch (e) {}
+    }
+
+    document.querySelectorAll("[data-set-lang]").forEach((btn) => {
+      btn.addEventListener("click", () => applyLanguage(btn.dataset.setLang));
+    });
+
+    try {
+      const savedLang = sessionStorage.getItem("tss10a11_lang");
+      if (savedLang) applyLanguage(savedLang);
+    } catch (e) {}
+  </script>
+</body>
+</html>
