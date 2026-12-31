@@ -1,0 +1,1809 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Trường THPT Trần Phú – 10 Sự Kiện Nổi Bật Năm 2026 | Tủ Sách Số 10A11</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-top: #e8f7f8;
+      --bg-mid: #b3e1e6;
+      --bg-bot: #5bb5bf;
+      --paper: #fffdf9;
+      --card: #ffffff;
+      --ink: #122634;
+      --muted: #4b6170;
+      --teal: #0b8f9c;
+      --teal-dark: #075964;
+      --gold: #e09f1f;
+      --gold-bright: #f6be3b;
+      --gold-soft: #ffedc2;
+      --crimson: #c53030;
+      --crimson-dark: #8f1d1d;
+      --crimson-soft: #fff2f1;
+      --border: #dfd6c3;
+      --shadow: 0 22px 54px rgba(6, 82, 92, 0.20), 0 4px 16px rgba(6, 82, 92, 0.09);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Be Vietnam Pro', 'Noto Sans SC', system-ui, -apple-system, sans-serif;
+      font-variant-numeric: lining-nums;
+      background:
+        radial-gradient(circle at 10% 4%, rgba(255, 246, 214, 0.94) 0%, rgba(255, 246, 214, 0) 42%),
+        radial-gradient(circle at 88% 12%, rgba(255, 224, 218, 0.45) 0%, rgba(255, 224, 218, 0) 42%),
+        linear-gradient(160deg, var(--bg-top) 0%, var(--bg-mid) 50%, var(--bg-bot) 100%);
+      color: var(--ink);
+      min-height: 100vh;
+      min-height: 100dvh;
+      padding: 18px 16px 40px;
+      line-height: 1.64;
+      overflow-wrap: break-word;
+      overflow-x: clip;
+      position: relative;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Hiệu ứng ánh sáng nền chuyển động dịu mắt */
+    body::before, body::after {
+      content: "";
+      position: fixed;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: -1;
+      filter: blur(55px);
+      opacity: 0.45;
+      will-change: transform;
+    }
+    body::before {
+      width: 380px;
+      height: 380px;
+      top: -80px;
+      left: -80px;
+      background: radial-gradient(circle, #ffeaa7 0%, rgba(255, 234, 167, 0) 70%);
+      animation: floatOrbA 16s ease-in-out infinite alternate;
+    }
+    body::after {
+      width: 440px;
+      height: 440px;
+      bottom: -100px;
+      right: -100px;
+      background: radial-gradient(circle, #ffb8b1 0%, rgba(255, 184, 177, 0) 70%);
+      animation: floatOrbB 19s ease-in-out infinite alternate;
+    }
+
+    /* Thanh tiến độ đọc phía trên cùng */
+    #scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3.5px;
+      width: 0%;
+      background: linear-gradient(90deg, #c53030 0%, #f6be3b 50%, #0b8f9c 100%);
+      z-index: 200;
+      box-shadow: 0 1px 6px rgba(197, 48, 48, 0.35);
+      transition: width 0.08s linear;
+    }
+
+    .lang-zh { font-family: 'Be Vietnam Pro', 'Noto Sans SC', system-ui, sans-serif; }
+    body[data-lang="vi"] .lang-zh { display: none !important; }
+    body[data-lang="zh"] .lang-vi { display: none !important; }
+    body[data-lang="both"] .sep-both::before { content: " • "; opacity: 0.65; }
+    body[data-lang="both"] .sep-slash::before { content: " / "; opacity: 0.65; }
+
+    :where(a, button, video, [tabindex="0"]):focus-visible {
+      outline: 2.5px solid var(--gold);
+      outline-offset: 2px;
+    }
+
+    .wrap {
+      width: 100%;
+      max-width: 1160px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* Thanh điều hướng đồng bộ 4 trang */
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 14px;
+      padding: 9px 14px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1.5px solid rgba(255, 255, 255, 0.96);
+      color: var(--teal-dark);
+      box-shadow: 0 12px 30px rgba(7, 89, 100, 0.14);
+      animation: fadeDown 0.55s ease both;
+    }
+
+    .site-nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .nav-link {
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      min-height: 38px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      background: #eef8f9;
+      border: 1px solid #cce6e9;
+      color: #0b535e;
+      text-decoration: none;
+      font-size: 0.79rem;
+      font-weight: 700;
+      transition: background 0.22s ease, border-color 0.22s ease, color 0.22s ease, transform 0.22s ease, box-shadow 0.22s ease;
+    }
+    .nav-link:hover {
+      background: #d6f1f4;
+      border-color: #79cdd5;
+      color: #06424b;
+      transform: translateY(-2px);
+    }
+    .nav-link.active {
+      background: linear-gradient(135deg, #c53030 0%, #8f1d1d 100%);
+      border-color: transparent;
+      color: #ffffff;
+      box-shadow: 0 6px 16px rgba(197, 48, 48, 0.34);
+    }
+
+    .lang-group {
+      display: flex;
+      align-items: center;
+      background: #ebf6f7;
+      border: 1px solid #cae2e6;
+      border-radius: 999px;
+      padding: 3px;
+      gap: 3px;
+    }
+    .lang-btn {
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+      border: none;
+      background: transparent;
+      color: #164e58;
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 600;
+      min-height: 34px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease, transform 0.15s ease;
+    }
+    .lang-btn:hover:not(.active) { background: rgba(11, 143, 156, 0.12); color: #06424b; }
+    .lang-btn.active {
+      background: linear-gradient(135deg, #fbbf24 0%, #e09612 100%);
+      color: #1b242c;
+      font-weight: 800;
+      box-shadow: 0 4px 12px rgba(224, 150, 18, 0.32);
+    }
+
+    /* Khung chính */
+    .panel {
+      background: var(--paper);
+      border-radius: 22px;
+      border: 1.5px solid rgba(255, 255, 255, 0.96);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    /* Hero mang sắc đỏ - vàng trang trọng của Trường THPT Trần Phú */
+    .hero {
+      position: relative;
+      padding: 30px 32px 32px;
+      background:
+        radial-gradient(circle at 86% 16%, rgba(255, 224, 130, 0.38) 0%, rgba(255, 224, 130, 0) 44%),
+        radial-gradient(circle at 12% 86%, rgba(20, 176, 190, 0.22) 0%, rgba(20, 176, 190, 0) 42%),
+        linear-gradient(130deg, #8b1e1e 0%, #b82e2e 52%, #0c6975 100%);
+      color: #ffffff;
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 5px;
+      background: linear-gradient(90deg, #f6be3b 0%, #fff0b3 25%, #e04f47 50%, #14b0be 75%, #f6be3b 100%);
+      background-size: 200% 100%;
+      animation: barShimmer 6s linear infinite;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 0.92fr 1.08fr;
+      gap: 26px;
+      align-items: center;
+    }
+
+    .hero-copy {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      text-align: left;
+      gap: 11px;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #7c1c1c;
+      background: #fff5d6;
+      border: 1px solid rgba(255, 255, 255, 0.8);
+      padding: 5px 14px;
+      border-radius: 999px;
+      box-shadow: 0 6px 16px rgba(60, 10, 10, 0.24);
+      animation: fadeUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both;
+    }
+
+    .hero h1 {
+      font-weight: 800;
+      letter-spacing: -0.015em;
+      font-size: clamp(1.62rem, 3.1vw, 2.38rem);
+      color: #fff9ec;
+      line-height: 1.22;
+      text-wrap: balance;
+      text-shadow: 0 2px 14px rgba(52, 8, 8, 0.42);
+      animation: fadeUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.16s both;
+    }
+    .hero-zh {
+      display: block;
+      font-family: 'Be Vietnam Pro', 'Noto Serif SC', 'Noto Sans SC', sans-serif;
+      font-size: clamp(1.04rem, 1.9vw, 1.28rem);
+      font-weight: 700;
+      color: #ffe99d;
+      margin-top: 6px;
+      letter-spacing: 0.02em;
+    }
+    body[data-lang="zh"] .hero-zh {
+      font-size: clamp(1.52rem, 2.8vw, 2.12rem);
+      color: #fff9ec;
+      margin-top: 0;
+    }
+
+    .hero-sub {
+      font-size: 0.93rem;
+      color: #f8fafc;
+      line-height: 1.56;
+      max-width: 480px;
+      animation: fadeUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.24s both;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 4px;
+      animation: fadeUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.32s both;
+    }
+
+    .hero-cta {
+      position: relative;
+      overflow: hidden;
+      touch-action: manipulation;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      min-height: 44px;
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 800;
+      text-decoration: none;
+      background: linear-gradient(135deg, #ffd147 0%, #efa014 100%);
+      color: #1c242c;
+      box-shadow: 0 10px 22px rgba(45, 10, 10, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.65);
+      transition: transform 0.22s ease, filter 0.22s ease, box-shadow 0.22s ease;
+    }
+    .hero-cta::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(110deg, transparent 25%, rgba(255, 255, 255, 0.45) 50%, transparent 75%);
+      transform: translateX(-120%);
+      transition: transform 0.6s ease;
+    }
+    .hero-cta:hover::after { transform: translateX(120%); }
+    .hero-cta:hover { transform: translateY(-2px); filter: brightness(1.04); }
+    .hero-cta:active { transform: scale(0.97); }
+    .hero-cta.ghost {
+      background: rgba(255, 255, 255, 0.16);
+      color: #ffffff;
+      border: 1.5px solid rgba(255, 240, 200, 0.65);
+      box-shadow: none;
+    }
+    .hero-cta.ghost:hover { background: rgba(255, 255, 255, 0.26); }
+
+    .hero-cover-card {
+      min-width: 0;
+      background: rgba(255, 255, 255, 0.96);
+      border-radius: 18px;
+      padding: 8px;
+      border: 2px solid #fff0c2;
+      box-shadow: 0 22px 48px rgba(44, 10, 10, 0.34);
+      animation: fadeUp 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.2s both;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .hero-cover-card:hover { transform: translateY(-4px) scale(1.01); }
+    .hero-cover-frame {
+      border-radius: 12px;
+      overflow: hidden;
+      background: #fff5e1;
+      aspect-ratio: 16 / 9;
+    }
+    .hero-cover-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      cursor: zoom-in;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .hero-cover-card:hover .hero-cover-frame img { transform: scale(1.03); }
+
+    /* Nội dung chính */
+    .body-pad {
+      padding: 28px 30px 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    /* Hộp thư ngỏ / lời mở đầu căn góc chữ chỉn chu */
+    .intro-card {
+      background: linear-gradient(135deg, #fffcf3 0%, #fff6f4 55%, #f2fafb 100%);
+      border: 1.5px solid #edd6b7;
+      border-left: 5px solid var(--crimson);
+      border-radius: 18px;
+      padding: 24px 28px;
+      box-shadow: 0 10px 28px rgba(143, 29, 29, 0.06);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .intro-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px dashed #e2ccb5;
+    }
+    .intro-head h2 {
+      font-size: clamp(1.1rem, 2vw, 1.32rem);
+      font-weight: 800;
+      color: var(--crimson-dark);
+      line-height: 1.34;
+    }
+    .intro-badge {
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: var(--teal-dark);
+      background: #e5f5f6;
+      border: 1px solid #bbe0e4;
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+    .intro-prose {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      font-size: 0.94rem;
+      color: #1f3342;
+      line-height: 1.72;
+      text-align: justify;
+      hyphens: auto;
+    }
+    .intro-prose-zh {
+      font-size: 0.89rem;
+      color: #3f5564;
+      line-height: 1.72;
+      text-align: justify;
+    }
+    body[data-lang="both"] .intro-prose-zh {
+      padding-top: 12px;
+      border-top: 1px dashed #e5d4c0;
+    }
+    body[data-lang="zh"] .intro-prose-zh {
+      font-size: 0.94rem;
+      color: #1f3342;
+    }
+    .intro-invite {
+      background: #ffffff;
+      border: 1px solid #efd5b0;
+      border-left: 4px solid var(--gold);
+      border-radius: 12px;
+      padding: 12px 16px;
+      font-size: 0.91rem;
+      font-weight: 700;
+      color: #7c4a03;
+      line-height: 1.56;
+    }
+
+    /* Trình phát Video 10 sự kiện */
+    .video-box {
+      background: var(--card);
+      border: 1.5px solid #e9d1c9;
+      border-top: 5px solid var(--crimson);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 12px 30px rgba(143, 29, 29, 0.09);
+      scroll-margin-top: 18px;
+    }
+    .video-head {
+      padding: 13px 18px;
+      background: #fffaf8;
+      border-bottom: 1px solid #efe0da;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 12px;
+    }
+    .video-title {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: var(--crimson-dark);
+    }
+    .video-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #dc2626;
+      animation: dotPulse 1.8s ease-in-out infinite;
+    }
+    .video-dur {
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: var(--teal-dark);
+      background: #e5f5f6;
+      border: 1px solid #bce0e4;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+    .video-stage {
+      background: #0d2229;
+      display: flex;
+      justify-content: center;
+    }
+    .video-player-wrap {
+      position: relative;
+      width: 100%;
+      max-width: 1020px;
+      aspect-ratio: 16 / 9;
+      background: #0d2229;
+      overflow: hidden;
+    }
+    .video-player-wrap video {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: contain;
+      background: #0d2229;
+    }
+    .video-err {
+      display: none;
+      position: absolute;
+      inset: 0;
+      padding: 18px;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      text-align: center;
+      color: #f1f5f9;
+      background: rgba(15, 47, 56, 0.95);
+      font-size: 0.84rem;
+    }
+    .video-err.show { display: flex; }
+    .vid-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 36px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .vid-btn.gold { background: linear-gradient(135deg, #ffd147, #efa014); border-color: transparent; color: #1a242c; }
+    .video-foot {
+      padding: 10px 18px;
+      background: #fbfdfc;
+      border-top: 1px solid #e6ecee;
+      font-size: 0.77rem;
+      font-weight: 600;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 6px 12px;
+    }
+
+    /* Thanh nhảy nhanh 10 sự kiện */
+    .jump-panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      box-shadow: 0 8px 22px rgba(7, 89, 100, 0.06);
+    }
+    .jump-label {
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--teal-dark);
+    }
+    .jump-row {
+      display: grid;
+      grid-template-columns: repeat(10, minmax(0, 1fr));
+      gap: 7px;
+    }
+    .jump-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 36px;
+      border-radius: 999px;
+      background: #f3f9fa;
+      border: 1.5px solid #c6e2e6;
+      color: var(--teal-dark);
+      text-decoration: none;
+      font-size: 0.8rem;
+      font-weight: 800;
+      transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .jump-pill:hover {
+      background: linear-gradient(135deg, #c53030 0%, #8f1d1d 100%);
+      border-color: transparent;
+      color: #ffffff;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 14px rgba(197, 48, 48, 0.28);
+    }
+
+    /* Danh sách 10 sự kiện kiểu tạp chí căn góc đều tăm tắp */
+    .events-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 14px;
+      padding-left: 12px;
+      border-left: 4px solid var(--crimson);
+      scroll-margin-top: 18px;
+    }
+    .events-head h2 {
+      font-size: clamp(1.18rem, 2.2vw, 1.44rem);
+      font-weight: 800;
+      color: var(--teal-dark);
+      line-height: 1.3;
+    }
+    .events-count {
+      font-size: 0.74rem;
+      font-weight: 800;
+      color: var(--crimson-dark);
+      background: #fdecec;
+      border: 1px solid #f2bcbc;
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+
+    .events-list {
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    .event-card {
+      position: relative;
+      background: var(--card);
+      border: 1.5px solid #e4d8c2;
+      border-radius: 18px;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 1.24fr 0.76fr;
+      align-items: stretch;
+      box-shadow: 0 12px 30px rgba(7, 89, 100, 0.08);
+      scroll-margin-top: 18px;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, border-color 0.28s ease;
+    }
+    .event-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 5px;
+      background: linear-gradient(90deg, #c53030 0%, #f6be3b 100%);
+      z-index: 2;
+    }
+    .event-card.teal-stripe::before {
+      background: linear-gradient(90deg, #0b8f9c 0%, #f6be3b 100%);
+    }
+    .event-card:hover {
+      transform: translateY(-4px);
+      border-color: #d9b48a;
+      box-shadow: 0 20px 44px rgba(7, 89, 100, 0.14);
+    }
+    /* Đảo chiều nhẹ ở sự kiện chẵn trên máy tính để nhìn sinh động */
+    @media (min-width: 961px) {
+      .event-card.reverse {
+        grid-template-columns: 0.76fr 1.24fr;
+      }
+      .event-card.reverse .ev-media { order: 2; border-right: none; border-left: 1px solid #eadec9; }
+      .event-card.reverse .ev-body { order: 1; }
+    }
+
+    .event-card.stacked-full {
+      grid-template-columns: 1fr;
+    }
+    .event-card.stacked-full .ev-media {
+      border-right: none;
+      border-bottom: 1px solid #eadec9;
+    }
+
+    .ev-media {
+      min-width: 0;
+      margin-top: 5px;
+      background: #f9f3e6;
+      border-right: 1px solid #eadec9;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 12px;
+      gap: 10px;
+    }
+    .ev-frame {
+      position: relative;
+      border-radius: 11px;
+      overflow: hidden;
+      background: #ffffff;
+      border: 1px solid #e7dbc6;
+      aspect-ratio: 16 / 9;
+    }
+    .ev-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      cursor: zoom-in;
+      transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .ev-frame:hover img { transform: scale(1.028); }
+    .ev-zoom-badge {
+      position: absolute;
+      bottom: 8px;
+      right: 8px;
+      background: rgba(7, 56, 64, 0.86);
+      color: #fff8e6;
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      pointer-events: none;
+      opacity: 0.92;
+    }
+
+    /* Đôi ảnh song song trong Sự kiện 03 */
+    .ev03-dual {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .ev03-cap {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--muted);
+      text-align: center;
+      margin-top: 5px;
+    }
+
+    .ev-body {
+      min-width: 0;
+      padding: 20px 22px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      justify-content: space-between;
+    }
+    .ev-top-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px 10px;
+    }
+    .ev-num {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: #ffffff;
+      background: linear-gradient(135deg, #c53030 0%, #8f1d1d 100%);
+      padding: 4px 12px;
+      border-radius: 999px;
+      box-shadow: 0 4px 10px rgba(197, 48, 48, 0.22);
+    }
+    .event-card.teal-stripe .ev-num {
+      background: linear-gradient(135deg, #0b8f9c 0%, #075964 100%);
+      box-shadow: 0 4px 10px rgba(11, 143, 156, 0.22);
+    }
+    .ev-cat {
+      font-size: 0.69rem;
+      font-weight: 700;
+      color: #8c5c08;
+      background: #fff3cf;
+      border: 1px solid #efd07e;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .ev-body h3 {
+      font-size: clamp(1.06rem, 1.7vw, 1.24rem);
+      font-weight: 800;
+      color: var(--teal-dark);
+      line-height: 1.32;
+      text-wrap: balance;
+    }
+    .ev-title-zh {
+      display: block;
+      font-family: 'Be Vietnam Pro', 'Noto Serif SC', 'Noto Sans SC', sans-serif;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--crimson-dark);
+      margin-top: 4px;
+    }
+    body[data-lang="zh"] .ev-title-zh {
+      font-size: 1.14rem;
+      color: var(--teal-dark);
+      margin-top: 0;
+    }
+
+    .ev-desc {
+      font-size: 0.87rem;
+      color: #273e4e;
+      line-height: 1.62;
+    }
+    .ev-desc-zh {
+      font-size: 0.82rem;
+      color: var(--muted);
+      line-height: 1.62;
+    }
+    body[data-lang="both"] .ev-desc-zh {
+      padding-top: 8px;
+      border-top: 1px dashed #e2d8c5;
+    }
+    body[data-lang="zh"] .ev-desc-zh {
+      font-size: 0.88rem;
+      color: #273e4e;
+    }
+
+    .ev-tags {
+      margin-top: auto;
+      padding-top: 10px;
+      border-top: 1px dashed #e6dcc8;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .ev-chip {
+      font-size: 0.71rem;
+      font-weight: 700;
+      color: var(--teal-dark);
+      background: #eaf7f8;
+      border: 1px solid #c3e4e7;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+    .ev-chip.gold {
+      color: #7c4a03;
+      background: #fff6dc;
+      border-color: #f0cf7b;
+    }
+
+    /* Dải KPI & Bảng điểm Sự kiện 03 */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 9px;
+      margin: 4px 0 6px;
+    }
+    .kpi-card {
+      background: linear-gradient(180deg, #fffaf0 0%, #ffffff 100%);
+      border: 1px solid #edd6a6;
+      border-radius: 12px;
+      padding: 10px 6px;
+      text-align: center;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .kpi-card:hover { transform: translateY(-2px); box-shadow: 0 8px 16px rgba(224, 159, 31, 0.16); }
+    .kpi-card.crimson {
+      background: linear-gradient(180deg, #fff2f1 0%, #ffffff 100%);
+      border-color: #edbaba;
+    }
+    .kpi-card strong {
+      display: block;
+      font-size: 1.24rem;
+      font-weight: 800;
+      color: var(--crimson-dark);
+      line-height: 1.2;
+    }
+    .kpi-card.teal strong { color: var(--teal-dark); }
+    .kpi-card span {
+      display: block;
+      font-size: 0.69rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-top: 3px;
+      line-height: 1.28;
+    }
+
+    .table-details {
+      margin-top: 6px;
+      border: 1px solid #dce6e8;
+      border-radius: 12px;
+      background: #fafefe;
+      overflow: hidden;
+    }
+    .table-details summary {
+      cursor: pointer;
+      padding: 10px 14px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--teal-dark);
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      user-select: none;
+    }
+    .table-details summary::-webkit-details-marker { display: none; }
+    .table-details summary::after {
+      content: "▾";
+      font-size: 0.9rem;
+      transition: transform 0.25s ease;
+    }
+    .table-details[open] summary::after { transform: rotate(180deg); }
+    .table-scroll {
+      overflow-x: auto;
+      padding: 0 12px 12px;
+    }
+    table.hsg-tbl {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.8rem;
+      min-width: 560px;
+    }
+    .hsg-tbl th, .hsg-tbl td {
+      padding: 7px 9px;
+      border-bottom: 1px solid #e4ecee;
+      text-align: center;
+      white-space: nowrap;
+    }
+    .hsg-tbl th:first-child, .hsg-tbl td:first-child { text-align: left; font-weight: 700; color: var(--teal-dark); }
+    .hsg-tbl thead th {
+      background: #e9f5f6;
+      color: var(--teal-dark);
+      font-weight: 800;
+      font-size: 0.74rem;
+    }
+    .hsg-tbl tr.highlight-row td { background: #fff9e8; font-weight: 700; }
+    .hsg-tbl tr.total-row td {
+      background: #fff0ee;
+      font-weight: 800;
+      color: var(--crimson-dark);
+      border-top: 2px solid #e6b8b2;
+      border-bottom: none;
+    }
+    .tbl-note {
+      font-size: 0.73rem;
+      color: var(--muted);
+      padding: 6px 14px 10px;
+      border-top: 1px dashed #d8e5e7;
+    }
+
+    /* Hộp Ghi công cuối trang */
+    .credits-box {
+      background: linear-gradient(135deg, #f3fbfc 0%, #fffbf0 100%);
+      border: 1.5px solid #d5e5e7;
+      border-left: 5px solid var(--teal);
+      border-radius: 16px;
+      padding: 20px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .credits-box h2 {
+      font-size: 1.02rem;
+      font-weight: 800;
+      color: var(--teal-dark);
+    }
+    .credits-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .credit-mini {
+      background: #ffffff;
+      border: 1px solid #dfe7e8;
+      border-radius: 11px;
+      padding: 12px 14px;
+      font-size: 0.82rem;
+      line-height: 1.56;
+    }
+    .credit-mini strong { color: var(--teal-dark); display: block; margin-bottom: 3px; font-size: 0.83rem; }
+
+    .foot {
+      padding: 14px 28px;
+      background: linear-gradient(90deg, #eff8f9 0%, #fbf7ec 50%, #eff8f9 100%);
+      border-top: 1px solid #d5e5e7;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px 16px;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+    .src-link {
+      color: var(--teal-dark);
+      font-weight: 700;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    .actions-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+    }
+    .btn {
+      touch-action: manipulation;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 44px;
+      padding: 10px 22px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-decoration: none;
+      background: rgba(255, 255, 255, 0.94);
+      color: var(--teal-dark);
+      border: 1.5px solid #9ad4da;
+      box-shadow: 0 6px 16px rgba(7, 89, 100, 0.14);
+      transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+    }
+    .btn:hover { background: #ffffff; border-color: var(--teal); transform: translateY(-2px); }
+
+    /* Nút lên đầu trang nổi */
+    #back-top {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(255, 255, 255, 0.9);
+      background: linear-gradient(135deg, #c53030 0%, #8f1d1d 100%);
+      color: #ffffff;
+      font-size: 1.15rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(143, 29, 29, 0.34);
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(14px);
+      transition: opacity 0.28s ease, transform 0.28s ease, visibility 0.28s ease;
+      z-index: 90;
+    }
+    #back-top.show { opacity: 1; visibility: visible; transform: translateY(0); }
+    #back-top:hover { transform: translateY(-3px); filter: brightness(1.08); }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(7, 13, 19, 0.92);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 150;
+    }
+    .lightbox.open { display: flex; animation: fadeIn 0.22s ease both; }
+    .lightbox img {
+      max-width: 95vw;
+      max-height: 82vh;
+      object-fit: contain;
+      border-radius: 10px;
+      border: 1px solid rgba(230, 209, 158, 0.35);
+      animation: lbZoomIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .lightbox-cap {
+      color: #f1f5f9;
+      font-size: 0.86rem;
+      margin-top: 12px;
+      text-align: center;
+      max-width: 780px;
+      line-height: 1.54;
+    }
+    .lightbox-close {
+      position: absolute;
+      top: 14px;
+      right: 16px;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+      font-size: 1.4rem;
+      cursor: pointer;
+    }
+    .lightbox-close:hover { background: rgba(197, 48, 48, 0.9); }
+
+    /* Scroll reveal animations */
+    .anim-ready .reveal-item {
+      opacity: 0;
+      transform: translateY(24px) scale(0.985);
+      transition: opacity 0.62s cubic-bezier(0.22, 1, 0.36, 1), transform 0.62s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .anim-ready .reveal-item.is-visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes fadeDown { from { opacity: 0; transform: translateY(-14px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes lbZoomIn { from { opacity: 0; transform: scale(0.92); } to { opacity: 1; transform: scale(1); } }
+    @keyframes barShimmer { 0% { background-position: 0% 50%; } 100% { background-position: 200% 50%; } }
+    @keyframes dotPulse { 0%, 100% { box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.22); } 50% { box-shadow: 0 0 0 7px rgba(220, 38, 38, 0.06); } }
+    @keyframes floatOrbA { from { transform: translate(0, 0) scale(1); } to { transform: translate(50px, 45px) scale(1.1); } }
+    @keyframes floatOrbB { from { transform: translate(0, 0) scale(1); } to { transform: translate(-55px, -40px) scale(1.08); } }
+
+    @media (max-width: 960px) {
+      .hero-grid { grid-template-columns: 1fr; gap: 18px; }
+      .hero-copy { align-items: center; text-align: center; }
+      .hero-actions { justify-content: center; }
+      .event-card { grid-template-columns: 1fr; }
+      .ev-media { border-right: none; border-bottom: 1px solid #eadec9; }
+      .ev03-dual { grid-template-columns: 1fr; }
+      .kpi-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .jump-row { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+      .credits-grid { grid-template-columns: 1fr; }
+      .body-pad { padding: 22px 18px 24px; gap: 22px; }
+    }
+
+    @media (max-width: 600px) {
+      body { padding: 8px 8px 24px; }
+      .topbar { flex-direction: column; align-items: stretch; padding: 9px; gap: 7px; }
+      .lang-group { width: 100%; justify-content: space-between; }
+      .lang-btn { flex: 1 1 0; min-height: 40px; font-size: 0.74rem; padding: 6px 6px; }
+      .site-nav { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px; width: 100%; }
+      .nav-link { min-height: 40px; font-size: 0.74rem; padding: 5px 7px; text-align: center; }
+      .site-nav .nav-link:last-child { grid-column: 1 / -1; }
+      .hero { padding: 20px 14px 22px; }
+      .body-pad { padding: 15px 11px 18px; gap: 18px; }
+      .intro-card { padding: 16px 15px; }
+      .intro-prose, .intro-prose-zh { text-align: left; font-size: 0.88rem; }
+      .ev-body { padding: 15px 14px 16px; }
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
+      .foot { padding: 12px 14px; justify-content: center; text-align: center; font-size: 0.73rem; }
+      #back-top { width: 40px; height: 40px; right: 12px; bottom: 12px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .anim-ready .reveal-item { opacity: 1 !important; transform: none !important; }
+    }
+
+    @media print {
+      #scroll-progress, #back-top, .topbar, .jump-panel, .video-box, .actions-row, .lightbox, .ev-zoom-badge { display: none !important; }
+      body { background: #fff !important; padding: 0 !important; }
+      body::before, body::after { display: none !important; }
+      .anim-ready .reveal-item { opacity: 1 !important; transform: none !important; }
+      .event-card { break-inside: avoid; page-break-inside: avoid; }
+    }
+  </style>
+</head>
+<body data-lang="both">
+  <div id="scroll-progress" aria-hidden="true"></div>
+  <div class="wrap">
+    <header class="topbar">
+      <nav class="site-nav" aria-label="Điều hướng Tủ sách số 10A11">
+        <a class="nav-link" href="./index.html">
+          <span class="lang-vi">Trang chủ</span><span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>首页</span>
+        </a>
+        <a class="nav-link" href="./di-san-mong-cai-2.html">
+          <span class="lang-vi">Di sản số</span><span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>数字遗产</span>
+        </a>
+        <a class="nav-link" href="./hoc-lieu-so-quang-ninh.html">
+          <span class="lang-vi">Học liệu</span><span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>学习卡</span>
+        </a>
+        <a class="nav-link active" href="./thpt-tran-phu.html" aria-current="page">
+          <span class="lang-vi">THPT Trần Phú</span><span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>陈富高中</span>
+        </a>
+        <a class="nav-link" href="https://trangben2005.github.io/ebook-quang-ninh-10a11./" target="_blank" rel="noopener noreferrer">
+          <span class="lang-vi">Sách điện tử</span><span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>画册</span> <span aria-hidden="true">↗</span>
+        </a>
+      </nav>
+
+      <div class="lang-group" role="group" aria-label="Chọn ngôn ngữ / 选择语言">
+        <button type="button" class="lang-btn active" data-set-lang="both" aria-pressed="true">Song ngữ / 双语</button>
+        <button type="button" class="lang-btn" data-set-lang="vi" aria-pressed="false">Tiếng Việt</button>
+        <button type="button" class="lang-btn" data-set-lang="zh" aria-pressed="false">中文</button>
+      </div>
+    </header>
+
+    <main class="panel">
+      <!-- HERO: Ảnh bìa 1.jpg + Tiêu đề chính -->
+      <section class="hero">
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <div class="hero-eyebrow">
+              <span>🔥</span>
+              <span class="lang-vi">Sở GD&amp;ĐT Quảng Ninh • Thành lập 1957</span>
+              <span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>广宁省教育培训厅 • 始建于1957年</span>
+            </div>
+            <h1>
+              <span class="lang-vi">Trường THPT Trần Phú – 10 Sự Kiện Nổi Bật Năm 2026</span>
+              <span class="hero-zh lang-zh" lang="zh-CN">陈富高中 —— 2026年十大亮点事件</span>
+            </h1>
+            <p class="hero-sub">
+              <span class="lang-vi">Những dấu ấn tự hào của tập thể đoàn kết, sáng tạo và không ngừng vươn lên nơi địa đầu Tổ quốc.</span>
+              <span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>凝聚团结创新、奋发向上精神的边疆名校年度印记。</span>
+            </p>
+            <div class="hero-actions">
+              <a class="hero-cta" href="#video-10-su-kien">
+                ▶ <span class="lang-vi">Xem video tổng hợp</span><span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>观看回顾视频</span>
+              </a>
+              <a class="hero-cta ghost" href="#events-heading">
+                ↓ <span class="lang-vi">Xem 10 sự kiện</span><span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>浏览十大事件</span>
+              </a>
+            </div>
+          </div>
+
+          <figure class="hero-cover-card">
+            <div class="hero-cover-frame">
+              <img src="./1.jpg" alt="Ảnh bìa 10 sự kiện nổi bật năm 2026 của Trường THPT Trần Phú" class="zoomable-img" tabindex="0" role="button"
+                data-cap-vi="Ảnh bìa: Trường THPT Trần Phú – 10 Sự kiện nổi bật năm 2026 (Ban Truyền thông nhà trường)."
+                data-cap-zh="封面图：陈富高中 —— 2026年十大亮点事件（校宣传部出品）。" />
+            </div>
+          </figure>
+        </div>
+      </section>
+
+      <div class="body-pad">
+        <!-- LỜI MỞ ĐẦU TỪ BAN TRUYỀN THÔNG -->
+        <section class="intro-card reveal-item" aria-labelledby="intro-heading">
+          <div class="intro-head">
+            <h2 id="intro-heading">
+              <span class="lang-vi">🔥 Dấu ấn tự hào năm 2026</span>
+              <span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>2026年自豪印记</span>
+            </h2>
+            <span class="intro-badge">
+              <span class="lang-vi">Ban Truyền thông THPT Trần Phú</span>
+              <span class="lang-zh" lang="zh-CN"><span class="sep-slash"></span>陈富高中宣传部</span>
+            </span>
+          </div>
+
+          <div class="intro-prose lang-vi">
+            <p>🌿 Có những khoảnh khắc đã đi qua nhưng mãi đọng lại trong chúng ta niềm tự hào. Năm 2026 đang dần khép lại với nhiều dấu ấn đáng nhớ của thầy và trò Trường THPT Trần Phú. Đó là niềm vinh dự được đón Đoàn đại biểu cấp cao Bộ Quốc phòng hai nước Việt Nam – Trung Quốc, là những thành tích nổi bật trong công tác phát triển Đảng, bồi dưỡng học sinh giỏi, thi đua khen thưởng và phong trào văn nghệ, thể thao,… Đó còn là tinh thần đổi mới trong dạy học với công nghệ số và trí tuệ nhân tạo; là nghĩa tình tri ân các thế hệ nhà giáo; là bài học về tình yêu Tổ quốc nơi biên cương,…</p>
+            <p>🌿 Mỗi sự kiện là một lát cắt, góp lại thành bức tranh về một tập thể đoàn kết, sáng tạo và không ngừng vươn lên. Ban Truyền thông trân trọng giới thiệu 10 sự kiện nổi bật năm 2026 của nhà trường.</p>
+          </div>
+
+          <div class="intro-prose-zh lang-zh" lang="zh-CN">
+            <p>🌿 有些时刻虽已过去，却永远铭刻着我们的自豪。2026年即将落下帷幕，陈富高中师生留下了许多难忘的印记：荣幸迎接越中两国国防部高级代表团来访；在党员发展、拔尖学生培养、表彰奖励以及文艺体育活动中取得突出成绩；在教学创新中积极运用数字技术与人工智能；温暖感恩历代教师；生动诠释边疆学子的爱国情怀……</p>
+            <p>🌿 每一项事件都是一个缩影，共同绘就了团结、创新、不断进取的集体画卷。校宣传部谨向大家隆重推出2026年学校十大亮点事件。</p>
+          </div>
+
+          <div class="intro-invite">
+            <span class="lang-vi">👉 Kính mời quý thầy cô, quý phụ huynh và các em học sinh cùng nhìn lại và lan tỏa những dấu ấn đáng nhớ này!</span>
+            <span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>敬邀各位老师、家长与同学们共同回顾并传播这些珍贵的校园记忆！</span>
+          </div>
+        </section>
+
+        <!-- TRÌNH PHÁT VIDEO TỔNG HỢP -->
+        <section class="video-box reveal-item" id="video-10-su-kien" aria-labelledby="tp-vid-heading">
+          <div class="video-head">
+            <span class="video-title" id="tp-vid-heading">
+              <span class="video-dot" aria-hidden="true"></span>
+              <span class="lang-vi">Video tổng hợp: 10 sự kiện nổi bật năm 2026</span>
+              <span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>2026年十大亮点事件回顾视频</span>
+            </span>
+            <span class="video-dur">~01:45 • HD 720p</span>
+          </div>
+          <div class="video-stage">
+            <div class="video-player-wrap">
+              <video id="tp-video" controls preload="metadata" playsinline src="./10_su_kien_THPT_Tran_Phu.mp4" poster="./1.jpg" aria-label="Video 10 sự kiện nổi bật năm 2026 của Trường THPT Trần Phú"></video>
+              <div class="video-err" id="tp-vid-err">
+                <div>
+                  <span class="lang-vi">Không tải được video (<code>./10_su_kien_THPT_Tran_Phu.mp4</code>).</span>
+                  <span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>无法加载视频（<code>./10_su_kien_THPT_Tran_Phu.mp4</code>）。</span>
+                </div>
+                <div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center;">
+                  <button type="button" class="vid-btn gold" id="tp-vid-retry">↻ <span class="lang-vi">Thử tải lại</span><span class="lang-zh" lang="zh-CN">重试</span></button>
+                  <a class="vid-btn" href="./10_su_kien_THPT_Tran_Phu.mp4" target="_blank" rel="noopener noreferrer">↗ <span class="lang-vi">Mở trực tiếp</span><span class="lang-zh" lang="zh-CN">直接打开</span></a>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="video-foot">
+            <span><span class="lang-vi">Nguồn video: Ban Truyền thông – Trường THPT Trần Phú</span><span class="lang-zh" lang="zh-CN">视频来源：陈富高中宣传部</span></span>
+            <span><span class="lang-vi">10 sự kiện • Năm 2026</span><span class="lang-zh" lang="zh-CN">十大事件 • 2026年</span></span>
+          </div>
+        </section>
+
+        <!-- THANH NHẢY NHANH 01 - 10 -->
+        <nav class="jump-panel reveal-item" aria-label="Chọn nhanh sự kiện">
+          <div class="jump-label">
+            <span class="lang-vi">Chọn nhanh sự kiện (01 → 10)</span>
+            <span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>快速跳转（01 → 10）</span>
+          </div>
+          <div class="jump-row" id="jump-row"></div>
+        </nav>
+
+        <!-- TIÊU ĐỀ DANH SÁCH 10 SỰ KIỆN -->
+        <div class="events-head reveal-item">
+          <h2 id="events-heading">
+            <span class="lang-vi">Chi tiết 10 sự kiện nổi bật năm 2026</span>
+            <span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>2026年十大亮点事件详情</span>
+          </h2>
+          <span class="events-count">
+            <span class="lang-vi">10 dấu ấn tiêu biểu</span>
+            <span class="lang-zh" lang="zh-CN">10项代表性成果</span>
+          </span>
+        </div>
+
+        <!-- DANH SÁCH 10 THẺ SỰ KIỆN (Render bằng JS) -->
+        <div class="events-list" id="events-list"></div>
+
+        <!-- HỘP GHI CÔNG -->
+        <section class="credits-box reveal-item" aria-labelledby="tp-credit-heading">
+          <h2 id="tp-credit-heading">
+            <span class="lang-vi">🙌 Ghi công &amp; nguồn tư liệu</span>
+            <span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>致谢与资料来源</span>
+          </h2>
+          <div class="credits-grid">
+            <div class="credit-mini">
+              <strong><span class="lang-vi">Tư liệu 10 sự kiện &amp; Video</span><span class="lang-zh" lang="zh-CN">十大事件图文与视频</span></strong>
+              <span class="lang-vi">Ban Truyền thông – Trường THPT Trần Phú (phường Móng Cái 2, tỉnh Quảng Ninh). Số liệu HSG trích theo Công văn số 4295/SGDĐT-VP ngày 13/12/2026 của Sở GD&amp;ĐT Quảng Ninh.</span>
+              <span class="lang-zh" lang="zh-CN">陈富高中宣传部（广宁省芒街2坊）。优秀学生获奖数据引自广宁省教育培训厅2026年12月13日第4295/SGDĐT-VP号公文。</span>
+            </div>
+            <div class="credit-mini">
+              <strong><span class="lang-vi">Số hóa &amp; biên tập web Tủ sách số 10A11</span><span class="lang-zh" lang="zh-CN">网页制作与双语编辑</span></strong>
+              <span class="lang-vi">Phạm Đức Duy cùng tập thể Tổ 2 – Lớp 10A11 (12 thành viên) &amp; Phương Nhi. Xem đầy đủ danh sách đóng góp tại <a class="src-link" href="./index.html#ghi-cong">mục Ghi công trên Trang chủ →</a></span>
+              <span class="lang-zh" lang="zh-CN">Phạm Đức Duy 及10A11班第二组（12名成员）与 Phương Nhi。完整致谢名单请见<a class="src-link" href="./index.html#ghi-cong">首页“致谢”板块 →</a></span>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <footer class="foot">
+        <span>
+          <span class="lang-vi">Trường THPT Trần Phú • Tủ sách số Lớp 10A11</span>
+          <span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>陈富高中 • 10A11班数字书架</span>
+        </span>
+        <span>
+          <a class="src-link" href="./index.html#ghi-cong"><span class="lang-vi">Ghi công</span><span class="lang-zh" lang="zh-CN">致谢</span></a>
+          • <span class="lang-vi">Phường Móng Cái 2, Quảng Ninh</span><span class="lang-zh" lang="zh-CN">广宁省芒街2坊</span> • 2026
+        </span>
+      </footer>
+    </main>
+
+    <div class="actions-row">
+      <a class="btn" href="./index.html">
+        ← <span class="lang-vi">Quay lại Tủ sách số</span>
+        <span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>返回数字书架</span>
+      </a>
+    </div>
+  </div>
+
+  <button type="button" id="back-top" aria-label="Lên đầu trang / 返回顶部">↑</button>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Xem ảnh phóng to">
+    <button type="button" class="lightbox-close" id="lb-close" aria-label="Đóng / 关闭">×</button>
+    <img id="lb-img" src="" alt="" />
+    <div class="lightbox-cap" id="lb-cap"></div>
+  </div>
+
+  <script>
+    const EVENTS_DATA = [
+      {
+        num: "01",
+        catVi: "Đối ngoại • 18/03/2026",
+        catZh: "外事交流 • 2026.03.18",
+        img: "./2.jpg",
+        titleVi: "Vinh dự đón Đoàn đại biểu cấp cao Bộ Quốc phòng Việt Nam – Trung Quốc",
+        titleZh: "荣幸迎接越中两国国防部高级代表团来访",
+        descVi: "Ngày 18/03/2026, Trường THPT Trần Phú vinh dự đón Đoàn đại biểu cấp cao Bộ Quốc phòng hai nước Việt Nam – Trung Quốc trong khuôn khổ Giao lưu hữu nghị Quốc phòng biên giới Việt Nam – Trung Quốc lần thứ 10 và được Bộ trưởng Bộ Quốc phòng tặng Bằng khen.",
+        descZh: "2026年3月18日，在第10届越中边境国防友好交流框架内，陈富高中荣幸迎接越中两国国防部高级代表团到访，并获越南国防部长颁发奖状。",
+        tags: [
+          { vi: "18/03/2026", zh: "2026年3月18日", gold: true },
+          { vi: "Giao lưu hữu nghị lần thứ 10", zh: "第10届友好交流", gold: false },
+          { vi: "Bằng khen Bộ trưởng BQP", zh: "国防部长奖状", gold: false }
+        ]
+      },
+      {
+        num: "02",
+        catVi: "Giáo dục chính trị – lý tưởng",
+        catZh: "思想政治与理想教育",
+        img: "./3.jpg",
+        titleVi: "15 học sinh ưu tú vinh dự được kết nạp Đảng",
+        titleZh: "15名优秀学生光荣加入越南共产党",
+        descVi: "15 gương mặt ưu tú, tiêu biểu cho bản lĩnh, lý tưởng và khát vọng cống hiến của tuổi trẻ Trường THPT Trần Phú vinh dự đứng vào hàng ngũ của Đảng (gồm đợt kết nạp 19/5); Đảng bộ nhà trường cũng nhận Giấy khen ghi nhận thành tích xuất sắc.",
+        descZh: "代表陈富高中青年担当、理想与奉献精神的15名优秀学子光荣入党（含5月19日批次），学校党委亦获颁先进集体奖状。",
+        tags: [
+          { vi: "15 đảng viên trẻ", zh: "15名青年党员", gold: true },
+          { vi: "Bản lĩnh • Lý tưởng", zh: "担当 • 理想", gold: false },
+          { vi: "Khát vọng cống hiến", zh: "奉献精神", gold: false }
+        ]
+      },
+      {
+        num: "03",
+        catVi: "Thành tích học sinh giỏi",
+        catZh: "拔尖学生与学科竞赛",
+        isDualEv03: true,
+        img: "./5.jpg",
+        img2: "./4.jpg",
+        titleVi: "Gặt hái thành tích tại các kỳ thi học sinh giỏi và sân chơi trí tuệ",
+        titleZh: "在各级优秀学生竞赛与智力舞台屡获佳绩",
+        descVi: "Khẳng định chất lượng giáo dục mũi nhọn với 103 giải / 131 học sinh dự thi (tỉ lệ 78,63%) tại Kỳ thi chọn HSG cấp thành phố THPT năm 2026 theo Công văn số 4295/SGDĐT-VP ngày 13/12/2026 của Sở GD&ĐT Quảng Ninh. Ngoài ra, học sinh còn tỏa sáng tại Tranh biện Tiếng Anh cấp TP, dự thi Tiếng Trung cấp Quốc gia, IOE cấp Quốc gia và Tin học trẻ cấp Tỉnh.",
+        descZh: "据广宁省教育培训厅2026年12月13日第4295/SGDĐT-VP号公文，学校在2026年市级高中优生选拔赛中斩获103项大奖（131人参赛，获奖率78.63%）。学生还在市级英语辩论赛、国家级中文竞赛、国家级IOE英语赛及省级青少年信息学竞赛中表现优异。",
+        tags: [
+          { vi: "103 giải / 131 dự thi", zh: "103项获奖 / 131人参赛", gold: true },
+          { vi: "11/11 môn có giải", zh: "11/11学科全部获奖", gold: false },
+          { vi: "Toán & Tiếng Trung: 100%", zh: "数学与中文：100%获奖", gold: true },
+          { vi: "IOE QG • Tin học trẻ", zh: "国家级IOE • 青少年信息学", gold: false }
+        ]
+      },
+      {
+        num: "04",
+        catVi: "Quản trị – Dấu mốc nhà trường",
+        catZh: "学校治理与里程碑",
+        img: "./6.jpg",
+        titleVi: "Chào mừng cô Hiệu trưởng Nguyễn Thị Lan về nhận nhiệm vụ",
+        titleZh: "热烈欢迎阮氏兰校长履新就职",
+        descVi: "Hội nghị công bố quyết định bổ nhiệm Hiệu trưởng đánh dấu một chặng đường mới của Trường THPT Trần Phú. Tập thể cán bộ, giáo viên và học sinh hân hoan chào đón cô Hiệu trưởng Nguyễn Thị Lan về đồng hành, dẫn dắt nhà trường phát triển.",
+        descZh: "学校举行校长任命决定宣布大会，开启陈富高中发展新征程。全体教职工与学生热烈欢迎阮氏兰校长履新，携手引领学校迈向新高度。",
+        tags: [
+          { vi: "Cô Nguyễn Thị Lan", zh: "阮氏兰校长", gold: true },
+          { vi: "Một chặng đường mới", zh: "发展新征程", gold: false }
+        ]
+      },
+      {
+        num: "05",
+        catVi: "Thi đua – Thành tích",
+        catZh: "表彰与荣誉",
+        img: "./7.jpg",
+        titleVi: "Tự hào những phần thưởng cao quý – 03 nhà giáo được Thủ tướng Chính phủ tặng Bằng khen",
+        titleZh: "崇高荣誉：03位教师荣获政府总理奖状",
+        descVi: "Ghi nhận những cống hiến bền bỉ cho sự nghiệp giáo dục, năm 2026 Trường THPT Trần Phú tự hào có 03 nhà giáo được Thủ tướng Chính phủ tặng Bằng khen cùng nhiều ghi nhận cao quý cho các cá nhân có đóng góp nổi bật.",
+        descZh: "表彰广大教师持久坚守与无私奉献，2026年陈富高中共有03位教师荣获越南政府总理颁发奖状，多位表现突出的个人亦获得崇高表彰。",
+        tags: [
+          { vi: "03 Bằng khen Thủ tướng", zh: "03份总理奖状", gold: true },
+          { vi: "Tự hào • Tri ân", zh: "自豪 • 感恩", gold: false }
+        ]
+      },
+      {
+        num: "06",
+        catVi: "Dấu ấn thành tích",
+        catZh: "办学质量与声誉",
+        img: "./su-kien-06.jpg",
+        titleVi: "Khẳng định chất lượng và uy tín nhà trường – Khen thưởng đa cấp & ISO 21001",
+        titleZh: "彰显办学质量与声誉——各级表彰及 ISO 21001 认证",
+        descVi: "Nhà trường được ghi nhận khen thưởng từ cấp Trung ương, tỉnh đến địa phương: Bằng khen Trung ương Đoàn, Bằng khen Tỉnh đoàn Quảng Ninh, Bằng khen Liên đoàn Lao động, Giấy khen UBND phường cùng Chứng nhận hệ thống quản lý chất lượng giáo dục theo tiêu chuẩn ISO 21001 (TCVN ISO 21001:2019 / ISO 21001:2018).",
+        descZh: "学校荣获从中央、省级到地方多项表彰：团中央奖状、广宁省团委奖状、总工会奖状、坊人委会奖状，并通过 ISO 21001 教育组织管理体系认证（TCVN ISO 21001:2019 / ISO 21001:2018）。",
+        tags: [
+          { vi: "TW Đoàn & Tỉnh đoàn", zh: "团中央及省团委", gold: false },
+          { vi: "LĐLĐ & UBND phường", zh: "工会及坊人委会", gold: false },
+          { vi: "Chứng nhận ISO 21001", zh: "ISO 21001 认证", gold: true }
+        ]
+      },
+      {
+        num: "07",
+        catVi: "Đổi mới dạy học",
+        catZh: "教学创新与数字化",
+        img: "./8.jpg",
+        titleVi: "Đổi mới phương pháp dạy học ứng dụng công nghệ số và trí tuệ nhân tạo",
+        titleZh: "应用数字技术与人工智能创新教学方法",
+        descVi: "Các tổ chuyên môn tích cực triển khai tiết học khai thác học liệu số, hướng dẫn học sinh thực hành, tổ chức hoạt động học tập nhóm và tăng cường tương tác trong lớp — phát huy tính chủ động và sáng tạo của học sinh.",
+        descZh: "各教研组积极开展数字学习资源课堂，指导学生上机实践，组织小组合作学习并增强课堂互动，充分发挥学生的主动性与创造力。",
+        tags: [
+          { vi: "Công nghệ số & AI", zh: "数字技术与AI", gold: true },
+          { vi: "Sáng tạo • Tương tác", zh: "创新 • 互动", gold: false },
+          { vi: "Hiệu quả", zh: "高效课堂", gold: false }
+        ]
+      },
+      {
+        num: "08",
+        catVi: "Tri ân các thế hệ",
+        catZh: "尊师重道与感恩",
+        img: "./9.jpg",
+        titleVi: "Gặp mặt, tri ân các thế hệ nhà giáo nhân 44 năm Ngày Nhà giáo Việt Nam",
+        titleZh: "越南教师节44周年之际欢聚感恩历代教师",
+        descVi: "Buổi gặp mặt ấm áp nghĩa tình mái trường Trần Phú là dịp kết nối các thế hệ cán bộ, giáo viên và lan tỏa truyền thống “Tôn sư trọng đạo” đầy trân trọng, biết ơn.",
+        descZh: "温馨隆重的师生聚会凝聚了陈富高中的深厚情谊，架起代际交流桥梁，弘扬“尊师重道”的优良传统。",
+        tags: [
+          { vi: "44 năm Ngày Nhà giáo VN", zh: "教师节44周年", gold: true },
+          { vi: "Trân trọng • Biết ơn", zh: "珍视 • 感恩", gold: false }
+        ]
+      },
+      {
+        num: "09",
+        catVi: "Hành trình về nguồn",
+        catZh: "红色寻根与边疆教育",
+        img: "./10.jpg",
+        titleVi: "Hành quân về nguồn tuổi trẻ Trường THPT Trần Phú – Vững bước nơi biên cương",
+        titleZh: "陈富高中青年“溯源行军”——坚定迈步祖国边疆",
+        descVi: "Chương trình “Hành quân về nguồn” với chủ đề “Tuổi trẻ Trường THPT Trần Phú – Tự hào biên cương Tổ quốc” đưa đoàn đại biểu và học sinh đến cửa khẩu, cột mốc biên giới — bồi đắp lòng yêu nước và niềm tự hào nhân dịp kỷ niệm 82 năm thành lập QĐND Việt Nam & 37 năm Ngày hội Quốc phòng toàn dân.",
+        descZh: "以“陈富高中青年——自豪祖国边疆”为主题的溯源行军活动带领师生走进边检口岸与国界界碑，值越南人民军建军82周年及全民国防日37周年之际厚植爱国情怀。",
+        tags: [
+          { vi: "Cột mốc biên giới", zh: "国界界碑", gold: true },
+          { vi: "82 năm QĐND Việt Nam", zh: "建军82周年", gold: false },
+          { vi: "Truyền thống • Tiếp bước", zh: "传承 • 接续", gold: false }
+        ]
+      },
+      {
+        num: "10",
+        catVi: "Phong trào học đường",
+        catZh: "校园文体风采",
+        img: "./11.jpg",
+        titleVi: "Tỏa sáng tài năng tuổi trẻ – Văn hóa, văn nghệ & Thể dục, thể thao",
+        titleZh: "青春才艺闪耀——文化艺术与体育竞技",
+        descVi: "Học sinh nhà trường tự tin khẳng định bản thân qua các sân chơi lớn: vinh danh học sinh tham gia Young in Motion, sân chơi văn nghệ – sáng tạo, dấu ấn thể thao Pickleball tại Giải vô địch các nhóm tuổi trẻ Quốc gia và em Đặng Gia Linh đạt Huy chương Bạc “Giọng hát trẻ toàn quốc 2026”.",
+        descZh: "学子们在各大舞台展现风采：表彰 Young in Motion 参与者、开展创意文艺演出、亮相全国青少年匹克球锦标赛，以及学生 Đặng Gia Linh 荣获“2026年全国青年歌手大赛”银牌。",
+        tags: [
+          { vi: "Young in Motion", zh: "Young in Motion", gold: false },
+          { vi: "Pickleball toàn quốc", zh: "全国匹克球赛", gold: false },
+          { vi: "HCB Giọng hát trẻ TQ 2026", zh: "全国青年歌手银牌", gold: true }
+        ]
+      }
+    ];
+
+    const HSG_SUBJECTS = [
+      { subj: "Toán", zh: "数学", reg: 12, win: 12, g1: 0, g2: 3, g3: 8, kk: 1, rate: "100%", hl: true },
+      { subj: "Vật lí", zh: "物理", reg: 12, win: 8, g1: 0, g2: 2, g3: 5, kk: 1, rate: "66,67%" },
+      { subj: "Hóa học", zh: "化学", reg: 12, win: 10, g1: 0, g2: 1, g3: 3, kk: 6, rate: "83,33%" },
+      { subj: "Sinh học", zh: "生物", reg: 12, win: 6, g1: 0, g2: 2, g3: 1, kk: 3, rate: "50,00%" },
+      { subj: "Tin học", zh: "信息学", reg: 12, win: 8, g1: 0, g2: 0, g3: 3, kk: 5, rate: "66,67%" },
+      { subj: "Ngữ văn", zh: "语文", reg: 12, win: 10, g1: 0, g2: 0, g3: 3, kk: 7, rate: "83,33%" },
+      { subj: "Lịch sử", zh: "历史", reg: 12, win: 10, g1: 1, g2: 2, g3: 7, kk: 0, rate: "83,33%", hl: true },
+      { subj: "Địa lí", zh: "地理", reg: 12, win: 8, g1: 0, g2: 2, g3: 3, kk: 3, rate: "66,67%" },
+      { subj: "KTPL", zh: "经济与法律教育", reg: 11, win: 9, g1: 0, g2: 1, g3: 4, kk: 4, rate: "81,82%" },
+      { subj: "Tiếng Anh", zh: "英语", reg: 12, win: 10, g1: 0, g2: 0, g3: 4, kk: 6, rate: "83,33%" },
+      { subj: "Tiếng Trung", zh: "中文", reg: 12, win: 12, g1: 2, g2: 2, g3: 8, kk: 0, rate: "100%", hl: true }
+    ];
+
+    function escapeHtml(s) {
+      return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+
+    // Render Jump pills
+    document.getElementById("jump-row").innerHTML = EVENTS_DATA.map(ev =>
+      `<a class="jump-pill" href="#su-kien-${ev.num}" title="${escapeHtml(ev.titleVi)}">${ev.num}</a>`
+    ).join("");
+
+    // Render 10 Event cards
+    document.getElementById("events-list").innerHTML = EVENTS_DATA.map((ev, idx) => {
+      const tagsHtml = ev.tags.map(t =>
+        `<span class="ev-chip${t.gold ? " gold" : ""}"><span class="lang-vi">${escapeHtml(t.vi)}</span><span class="lang-zh" lang="zh-CN">${escapeHtml(t.zh)}</span></span>`
+      ).join("");
+
+      const stripeCls = idx % 2 === 1 ? " teal-stripe" : "";
+      const revCls = !ev.isDualEv03 && idx % 2 === 1 ? " reverse" : "";
+
+      if (ev.isDualEv03) {
+        const tblRows = HSG_SUBJECTS.map(r => `
+          <tr${r.hl ? ' class="highlight-row"' : ""}>
+            <td><span class="lang-vi">${escapeHtml(r.subj)}</span><span class="lang-zh" lang="zh-CN">${escapeHtml(r.zh)}</span></td>
+            <td>${r.reg}</td><td>${r.win}</td><td>${r.g1}</td><td>${r.g2}</td><td>${r.g3}</td><td>${r.kk}</td><td>${r.rate}</td>
+          </tr>
+        `).join("") + `
+          <tr class="total-row">
+            <td><span class="lang-vi">Tổng cộng (11 môn)</span><span class="lang-zh" lang="zh-CN">合计（11门）</span></td>
+            <td>131</td><td>103</td><td>3</td><td>15</td><td>49</td><td>36</td><td>78,63%</td>
+          </tr>`;
+
+        return `
+        <article class="event-card stacked-full reveal-item" id="su-kien-${ev.num}">
+          <div class="ev-media">
+            <div class="ev03-dual">
+              <div>
+                <div class="ev-frame">
+                  <img src="${ev.img}" alt="Ảnh ghép thành tích học sinh giỏi và sân chơi trí tuệ" class="zoomable-img" tabindex="0" role="button"
+                    data-cap-vi="Sự kiện 03 (1/2): Gặt hái thành tích tại các kỳ thi học sinh giỏi và sân chơi trí tuệ."
+                    data-cap-zh="事件 03（1/2）：各级优秀学生竞赛与智力舞台获奖集锦。" />
+                  <span class="ev-zoom-badge">🔍</span>
+                </div>
+                <div class="ev03-cap"><span class="lang-vi">Hoạt động &amp; vinh danh</span><span class="lang-zh" lang="zh-CN">活动与表彰</span></div>
+              </div>
+              <div>
+                <div class="ev-frame">
+                  <img src="${ev.img2}" alt="Infographic tổng hợp kết quả học sinh giỏi năm 2026" class="zoomable-img" tabindex="0" role="button"
+                    data-cap-vi="Sự kiện 03 (2/2): Tổng hợp kết quả kỳ thi chọn HSG cấp thành phố THPT năm 2026 (103/131 giải, tỉ lệ 78,63%)."
+                    data-cap-zh="事件 03（2/2）：2026年市级高中优生选拔赛成绩汇总（103/131获奖，获奖率78.63%）。" />
+                  <span class="ev-zoom-badge">🔍</span>
+                </div>
+                <div class="ev03-cap"><span class="lang-vi">Bảng tổng hợp 11 môn (CV 4295/SGDĐT-VP)</span><span class="lang-zh" lang="zh-CN">11学科成绩总览图</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="ev-body">
+            <div class="ev-top-row">
+              <span class="ev-num"><span class="lang-vi">Sự kiện ${ev.num}</span><span class="lang-zh" lang="zh-CN">事件 ${ev.num}</span></span>
+              <span class="ev-cat"><span class="lang-vi">${escapeHtml(ev.catVi)}</span><span class="lang-zh" lang="zh-CN">${escapeHtml(ev.catZh)}</span></span>
+            </div>
+            <h3>
+              <span class="lang-vi">${escapeHtml(ev.titleVi)}</span>
+              <span class="ev-title-zh lang-zh" lang="zh-CN">${escapeHtml(ev.titleZh)}</span>
+            </h3>
+            <p class="ev-desc lang-vi">${escapeHtml(ev.descVi)}</p>
+            <p class="ev-desc-zh lang-zh" lang="zh-CN">${escapeHtml(ev.descZh)}</p>
+
+            <div class="kpi-grid">
+              <div class="kpi-card teal"><strong data-count="131">131</strong><span><span class="lang-vi">HS dự thi</span><span class="lang-zh" lang="zh-CN">参赛人数</span></span></div>
+              <div class="kpi-card crimson"><strong data-count="103">103</strong><span><span class="lang-vi">Đạt giải</span><span class="lang-zh" lang="zh-CN">获奖总数</span></span></div>
+              <div class="kpi-card crimson"><strong data-count-pct="78.63">78,63%</strong><span><span class="lang-vi">Tỉ lệ đạt giải</span><span class="lang-zh" lang="zh-CN">综合获奖率</span></span></div>
+              <div class="kpi-card"><strong data-count="3">3</strong><span><span class="lang-vi">Giải Nhất</span><span class="lang-zh" lang="zh-CN">一等奖</span></span></div>
+              <div class="kpi-card"><strong data-count="15">15</strong><span><span class="lang-vi">Giải Nhì</span><span class="lang-zh" lang="zh-CN">二等奖</span></span></div>
+              <div class="kpi-card teal"><strong data-count="49">49</strong><span><span class="lang-vi">Giải Ba</span><span class="lang-zh" lang="zh-CN">三等奖</span></span></div>
+              <div class="kpi-card teal"><strong data-count="36">36</strong><span><span class="lang-vi">Khuyến khích</span><span class="lang-zh" lang="zh-CN">鼓励奖</span></span></div>
+            </div>
+
+            <details class="table-details">
+              <summary>
+                <span>📊 <span class="lang-vi">Xem bảng kết quả chi tiết 11 môn thi</span><span class="lang-zh" lang="zh-CN">查看11门学科详细获奖统计表</span></span>
+              </summary>
+              <div class="table-scroll">
+                <table class="hsg-tbl">
+                  <thead>
+                    <tr>
+                      <th><span class="lang-vi">Môn thi</span><span class="lang-zh" lang="zh-CN">学科</span></th>
+                      <th><span class="lang-vi">Dự thi</span><span class="lang-zh" lang="zh-CN">参赛</span></th>
+                      <th><span class="lang-vi">Đạt giải</span><span class="lang-zh" lang="zh-CN">获奖</span></th>
+                      <th><span class="lang-vi">Nhất</span><span class="lang-zh" lang="zh-CN">一等</span></th>
+                      <th><span class="lang-vi">Nhì</span><span class="lang-zh" lang="zh-CN">二等</span></th>
+                      <th><span class="lang-vi">Ba</span><span class="lang-zh" lang="zh-CN">三等</span></th>
+                      <th><span class="lang-vi">KK</span><span class="lang-zh" lang="zh-CN">鼓励</span></th>
+                      <th><span class="lang-vi">Tỉ lệ</span><span class="lang-zh" lang="zh-CN">比例</span></th>
+                    </tr>
+                  </thead>
+                  <tbody>${tblRows}</tbody>
+                </table>
+              </div>
+              <div class="tbl-note">
+                <span class="lang-vi">Nguồn: Công văn số 4295/SGDĐT-VP ngày 13/12/2026 của Sở GD&amp;ĐT Quảng Ninh • 67 giải từ Giải Ba trở lên, 18 giải Nhất và Nhì.</span>
+                <span class="lang-zh" lang="zh-CN">数据来源：广宁省教育培训厅2026年12月13日第4295/SGDĐT-VP号公文 • 三等奖及以上共67项，一、二等奖共18项。</span>
+              </div>
+            </details>
+
+            <div class="ev-tags">${tagsHtml}</div>
+          </div>
+        </article>`;
+      }
+
+      return `
+      <article class="event-card${stripeCls}${revCls} reveal-item" id="su-kien-${ev.num}">
+        <div class="ev-media">
+          <div class="ev-frame">
+            <img src="${ev.img}" alt="Sự kiện ${ev.num}: ${escapeHtml(ev.titleVi)}" class="zoomable-img" tabindex="0" role="button"
+              data-cap-vi="Sự kiện ${ev.num}: ${escapeHtml(ev.titleVi)}"
+              data-cap-zh="事件 ${ev.num}：${escapeHtml(ev.titleZh)}" />
+            <span class="ev-zoom-badge">🔍</span>
+          </div>
+        </div>
+        <div class="ev-body">
+          <div class="ev-top-row">
+            <span class="ev-num"><span class="lang-vi">Sự kiện ${ev.num}</span><span class="lang-zh" lang="zh-CN">事件 ${ev.num}</span></span>
+            <span class="ev-cat"><span class="lang-vi">${escapeHtml(ev.catVi)}</span><span class="lang-zh" lang="zh-CN">${escapeHtml(ev.catZh)}</span></span>
+          </div>
+          <h3>
+            <span class="lang-vi">${escapeHtml(ev.titleVi)}</span>
+            <span class="ev-title-zh lang-zh" lang="zh-CN">${escapeHtml(ev.titleZh)}</span>
+          </h3>
+          <p class="ev-desc lang-vi">${escapeHtml(ev.descVi)}</p>
+          <p class="ev-desc-zh lang-zh" lang="zh-CN">${escapeHtml(ev.descZh)}</p>
+          <div class="ev-tags">${tagsHtml}</div>
+        </div>
+      </article>`;
+    }).join("");
+
+    // Fallback SVG nếu thiếu ảnh
+    const FALLBACK_SVG = "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(
+      `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+        <rect width="1280" height="720" fill="#fff7ea"/>
+        <rect x="28" y="28" width="1224" height="664" rx="20" fill="none" stroke="#c53030" stroke-width="5" stroke-dasharray="14 10"/>
+        <text x="640" y="348" text-anchor="middle" font-family="sans-serif" font-size="38" font-weight="700" fill="#8f1d1d">THPT TRẦN PHÚ – 10 SỰ KIỆN 2026</text>
+        <text x="640" y="405" text-anchor="middle" font-family="sans-serif" font-size="26" font-weight="600" fill="#075964">陈富高中 2026年十大亮点事件</text>
+      </svg>`
+    );
+    document.querySelectorAll("img").forEach(img => {
+      if (img.id === "lb-img") return;
+      img.addEventListener("error", () => { if (img.src !== FALLBACK_SVG) img.src = FALLBACK_SVG; });
+    });
+
+    // Video fallback
+    const tpVideo = document.getElementById("tp-video");
+    const tpVidErr = document.getElementById("tp-vid-err");
+    const tpVidRetry = document.getElementById("tp-vid-retry");
+    if (tpVideo && tpVidErr) {
+      tpVideo.addEventListener("error", () => tpVidErr.classList.add("show"));
+      tpVideo.addEventListener("loadedmetadata", () => tpVidErr.classList.remove("show"));
+      if (tpVidRetry) {
+        tpVidRetry.addEventListener("click", () => {
+          tpVidErr.classList.remove("show");
+          tpVideo.src = "./10_su_kien_THPT_Tran_Phu.mp4?v=" + Date.now();
+          tpVideo.load();
+        });
+      }
+    }
+
+    // Lightbox
+    const lightbox = document.getElementById("lightbox");
+    const lbClose = document.getElementById("lb-close");
+    let lastTriggerEl = null;
+    function openLB(img) {
+      lastTriggerEl = img;
+      document.getElementById("lb-img").src = img.currentSrc || img.src;
+      document.getElementById("lb-img").alt = img.alt;
+      document.getElementById("lb-cap").innerHTML =
+        `<span class="lang-vi">${escapeHtml(img.dataset.capVi || img.alt)}</span>` +
+        `<span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>${escapeHtml(img.dataset.capZh || img.dataset.capVi || img.alt)}</span>`;
+      lightbox.classList.add("open");
+      lbClose.focus();
+    }
+    function closeLB() {
+      if (!lightbox.classList.contains("open")) return;
+      lightbox.classList.remove("open");
+      if (lastTriggerEl) lastTriggerEl.focus();
+    }
+    document.querySelectorAll(".zoomable-img").forEach(img => {
+      img.addEventListener("click", () => openLB(img));
+      img.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openLB(img); } });
+    });
+    lbClose.addEventListener("click", closeLB);
+    lightbox.addEventListener("click", e => { if (e.target === lightbox) closeLB(); });
+    document.addEventListener("keydown", e => { if (e.key === "Escape") closeLB(); });
+
+    // Scroll Progress + Back to Top
+    const scrollBar = document.getElementById("scroll-progress");
+    const backTop = document.getElementById("back-top");
+    function onScroll() {
+      const h = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = h > 0 ? Math.min(100, (window.scrollY / h) * 100) : 0;
+      if (scrollBar) scrollBar.style.width = pct + "%";
+      if (backTop) backTop.classList.toggle("show", window.scrollY > 320);
+    }
+    window.addEventListener("scroll", onScroll, { passive: true });
+    if (backTop) backTop.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+    onScroll();
+
+    // Scroll Reveal + Counter animation for Event 03 KPIs
+    const prefersReduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!prefersReduced && "IntersectionObserver" in window) {
+      document.documentElement.classList.add("anim-ready");
+      const reveals = document.querySelectorAll(".reveal-item");
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach(en => {
+          if (en.isIntersecting) {
+            en.target.classList.add("is-visible");
+            io.unobserve(en.target);
+          }
+        });
+      }, { threshold: 0.08, rootMargin: "0px 0px -24px 0px" });
+      reveals.forEach(el => io.observe(el));
+      // Fallback: ensure nothing stays hidden after 1.6s
+      setTimeout(() => reveals.forEach(el => el.classList.add("is-visible")), 1600);
+
+      // Animated KPI counters
+      const kpiWrap = document.querySelector(".kpi-grid");
+      if (kpiWrap) {
+        const kio = new IntersectionObserver((entries) => {
+          entries.forEach(en => {
+            if (!en.isIntersecting) return;
+            kio.unobserve(en.target);
+            en.target.querySelectorAll("[data-count]").forEach(el => {
+              const target = parseInt(el.dataset.count, 10);
+              const t0 = performance.now();
+              const dur = 950;
+              (function step(now) {
+                const p = Math.min(1, (now - t0) / dur);
+                const ease = 1 - Math.pow(1 - p, 3);
+                el.textContent = Math.round(target * ease);
+                if (p < 1) requestAnimationFrame(step);
+                else el.textContent = target;
+              })(t0);
+            });
+            en.target.querySelectorAll("[data-count-pct]").forEach(el => {
+              const target = parseFloat(el.dataset.countPct);
+              const t0 = performance.now();
+              const dur = 1050;
+              (function step(now) {
+                const p = Math.min(1, (now - t0) / dur);
+                const ease = 1 - Math.pow(1 - p, 3);
+                el.textContent = (target * ease).toFixed(2).replace(".", ",") + "%";
+                if (p < 1) requestAnimationFrame(step);
+                else el.textContent = target.toFixed(2).replace(".", ",") + "%";
+              })(t0);
+            });
+          });
+        }, { threshold: 0.25 });
+        kio.observe(kpiWrap);
+      }
+    }
+
+    // Chuyển 3 chế độ ngôn ngữ
+    function applyLanguage(lang) {
+      const v = ["both", "vi", "zh"].includes(lang) ? lang : "both";
+      document.body.dataset.lang = v;
+      document.documentElement.lang = v === "zh" ? "zh-CN" : "vi";
+      document.querySelectorAll("[data-set-lang]").forEach(b => {
+        const act = b.dataset.setLang === v;
+        b.classList.toggle("active", act);
+        b.setAttribute("aria-pressed", act ? "true" : "false");
+      });
+      try { sessionStorage.setItem("tss10a11_lang", v); } catch (e) {}
+    }
+    document.querySelectorAll("[data-set-lang]").forEach(b => b.addEventListener("click", () => applyLanguage(b.dataset.setLang)));
+    try { const s = sessionStorage.getItem("tss10a11_lang"); if (s) applyLanguage(s); } catch (e) {}
+  </script>
+</body>
+</html>
