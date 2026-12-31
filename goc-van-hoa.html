@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Góc Văn Hóa Lớp 10A11 – Trường THPT Trần Phú | 2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-top: #e8f7f8;
+      --bg-mid: #b3e1e6;
+      --bg-bot: #5bb5bf;
+      --paper: #fffdf9;
+      --card: #ffffff;
+      --ink: #122634;
+      --muted: #4b6170;
+      --teal: #0b8f9c;
+      --teal-dark: #075964;
+      --gold: #e09f1f;
+      --gold-soft: #ffedc2;
+      --crimson: #c53030;
+      --crimson-dark: #8f1d1d;
+      --border: #dfd6c3;
+      --shadow: 0 22px 54px rgba(6, 82, 92, 0.20), 0 4px 16px rgba(6, 82, 92, 0.09);
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Be Vietnam Pro', 'Noto Sans SC', system-ui, -apple-system, sans-serif;
+      font-variant-numeric: lining-nums;
+      background:
+        radial-gradient(circle at 12% 4%, rgba(255, 246, 214, 0.94) 0%, rgba(255, 246, 214, 0) 42%),
+        radial-gradient(circle at 88% 12%, rgba(56, 198, 209, 0.42) 0%, rgba(56, 198, 209, 0) 45%),
+        linear-gradient(160deg, var(--bg-top) 0%, var(--bg-mid) 50%, var(--bg-bot) 100%);
+      color: var(--ink);
+      min-height: 100vh;
+      min-height: 100dvh;
+      padding: 18px 16px 40px;
+      line-height: 1.62;
+      overflow-x: clip;
+      position: relative;
+      -webkit-font-smoothing: antialiased;
+    }
+    body::before, body::after {
+      content: ""; position: fixed; border-radius: 50%; pointer-events: none; z-index: -1;
+      filter: blur(55px); opacity: 0.42; will-change: transform;
+    }
+    body::before { width: 360px; height: 360px; top: -70px; left: -70px; background: radial-gradient(circle, #fff3b0 0%, transparent 70%); animation: floatOrbA 16s ease-in-out infinite alternate; }
+    body::after { width: 420px; height: 420px; bottom: -90px; right: -90px; background: radial-gradient(circle, #8be9f0 0%, transparent 70%); animation: floatOrbB 19s ease-in-out infinite alternate; }
+    #scroll-progress {
+      position: fixed; top: 0; left: 0; height: 3.5px; width: 0%;
+      background: linear-gradient(90deg, #0b8f9c 0%, #f6be3b 50%, #c53030 100%);
+      z-index: 200; transition: width 0.08s linear;
+    }
+    .lang-zh { font-family: 'Be Vietnam Pro', 'Noto Sans SC', system-ui, sans-serif; }
+    body[data-lang="vi"] .lang-zh { display: none !important; }
+    body[data-lang="zh"] .lang-vi { display: none !important; }
+    body[data-lang="both"] .sep-both::before { content: " • "; opacity: 0.65; }
+    body[data-lang="both"] .sep-slash::before { content: " / "; opacity: 0.65; }
+    :where(a, button, [tabindex="0"]):focus-visible { outline: 2.5px solid var(--gold); outline-offset: 2px; }
+
+    .wrap { width: 100%; max-width: 1160px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px; }
+    .topbar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 14px;
+      padding: 9px 14px; border-radius: 16px; background: rgba(255, 255, 255, 0.92); backdrop-filter: blur(14px);
+      border: 1.5px solid rgba(255, 255, 255, 0.96); color: var(--teal-dark); box-shadow: 0 12px 30px rgba(7, 89, 100, 0.14);
+      animation: fadeDown 0.55s ease both;
+    }
+    .site-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+    .nav-link {
+      touch-action: manipulation; display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+      min-height: 38px; padding: 6px 12px; border-radius: 999px; background: #eef8f9; border: 1px solid #cce6e9;
+      color: #0b535e; text-decoration: none; font-size: 0.78rem; font-weight: 700;
+      transition: background 0.2s ease, transform 0.2s ease, color 0.2s ease;
+    }
+    .nav-link:hover { background: #d6f1f4; border-color: #79cdd5; color: #06424b; transform: translateY(-2px); }
+    .nav-link.active { background: linear-gradient(135deg, #0b8490 0%, #07636e 100%); border-color: transparent; color: #ffffff; box-shadow: 0 6px 16px rgba(11, 143, 156, 0.34); }
+    .lang-group { display: flex; align-items: center; background: #ebf6f7; border: 1px solid #cae2e6; border-radius: 999px; padding: 3px; gap: 3px; }
+    .lang-btn {
+      touch-action: manipulation; border: none; background: transparent; color: #164e58; font-family: inherit;
+      font-size: 0.77rem; font-weight: 600; min-height: 34px; padding: 6px 12px; border-radius: 999px; cursor: pointer;
+    }
+    .lang-btn.active { background: linear-gradient(135deg, #fbbf24 0%, #e09612 100%); color: #1b242c; font-weight: 800; }
+
+    .panel { background: var(--paper); border-radius: 22px; border: 1.5px solid rgba(255, 255, 255, 0.96); box-shadow: var(--shadow); overflow: hidden; }
+    .hero {
+      position: relative; padding: 28px 32px;
+      background:
+        radial-gradient(circle at 86% 16%, rgba(255, 224, 130, 0.34) 0%, transparent 45%),
+        linear-gradient(130deg, #075964 0%, #0b8f9c 60%, #b32f28 100%);
+      color: #ffffff;
+    }
+    .hero::after {
+      content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 5px;
+      background: linear-gradient(90deg, #e04f47 0%, #f6be3b 45%, #14b0be 100%);
+      background-size: 220% 100%; animation: barShimmer 7s linear infinite;
+    }
+    .hero-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 24px; align-items: center; }
+    .hero-copy { display: flex; flex-direction: column; gap: 10px; }
+    .hero-pill {
+      align-self: flex-start; font-size: 0.72rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em;
+      background: var(--gold-soft); color: #18222a; padding: 4px 13px; border-radius: 999px;
+    }
+    .hero h1 { font-size: clamp(1.55rem, 3vw, 2.25rem); font-weight: 800; line-height: 1.24; color: #fff8e6; }
+    .hero-zh { display: block; font-size: clamp(1.04rem, 1.9vw, 1.28rem); color: #ffe99d; margin-top: 5px; }
+    body[data-lang="zh"] .hero-zh { font-size: clamp(1.5rem, 2.8vw, 2.08rem); color: #fff8e6; margin-top: 0; }
+    .hero-sub { font-size: 0.92rem; color: #f1f5f9; max-width: 520px; }
+    .hero-cover {
+      background: rgba(255, 255, 255, 0.96); border-radius: 16px; padding: 8px; border: 2px solid #fff0c2;
+      box-shadow: 0 18px 36px rgba(4, 48, 56, 0.30);
+    }
+    .hero-cover img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: center 35%; border-radius: 11px; display: block; cursor: zoom-in; }
+
+    .body-pad { padding: 28px 30px 32px; display: flex; flex-direction: column; gap: 26px; }
+    .sec-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding-left: 12px; border-left: 4px solid var(--teal); }
+    .sec-head h2 { font-size: clamp(1.18rem, 2.1vw, 1.42rem); font-weight: 800; color: var(--teal-dark); }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; align-items: stretch; }
+    .card {
+      background: var(--card); border: 1.5px solid #e3d7c2; border-top: 5px solid var(--teal); border-radius: 16px;
+      overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 10px 26px rgba(7, 89, 100, 0.08);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .card.gold { border-top-color: var(--gold); }
+    .card.crimson { border-top-color: var(--crimson); }
+    .card:hover { transform: translateY(-5px); box-shadow: 0 18px 38px rgba(7, 89, 100, 0.14); }
+    .card-img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; display: block; cursor: zoom-in; background: #f2ece0; }
+    .card-body { padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+    .card-body h3 { font-size: 1.08rem; font-weight: 800; color: var(--teal-dark); }
+    .card-zh { display: block; font-size: 0.86rem; font-weight: 700; color: #8c5c08; margin-top: 2px; }
+    .card-desc { font-size: 0.86rem; color: #273e4e; line-height: 1.58; }
+    .card-desc-zh { font-size: 0.82rem; color: var(--muted); line-height: 1.56; }
+    body[data-lang="both"] .card-desc-zh { padding-top: 6px; border-top: 1px dashed #e5dac7; }
+
+    .extra-strip { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .mini-card {
+      background: #ffffff; border: 1px solid #dce6e7; border-left: 4px solid var(--gold); border-radius: 14px;
+      overflow: hidden; display: grid; grid-template-columns: 165px 1fr; align-items: stretch;
+      box-shadow: 0 8px 20px rgba(7, 89, 100, 0.06);
+    }
+    .mini-card img { width: 100%; height: 100%; min-height: 120px; object-fit: cover; display: block; cursor: zoom-in; }
+    .mini-body { padding: 12px 14px; display: flex; flex-direction: column; justify-content: center; gap: 4px; }
+    .mini-body h3 { font-size: 0.94rem; font-weight: 800; color: var(--teal-dark); }
+    .mini-body p { font-size: 0.8rem; color: var(--muted); line-height: 1.5; }
+
+    .foot {
+      padding: 14px 28px; background: linear-gradient(90deg, #eff8f9 0%, #fbf7ec 50%, #eff8f9 100%);
+      border-top: 1px solid #d5e5e7; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+      gap: 8px 16px; font-size: 0.78rem; color: var(--muted);
+    }
+    .src-link { color: var(--teal-dark); font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }
+    .actions-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+    .btn {
+      touch-action: manipulation; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      min-height: 44px; padding: 10px 22px; border-radius: 999px; font-family: inherit; font-size: 0.85rem; font-weight: 700;
+      text-decoration: none; background: rgba(255, 255, 255, 0.94); color: var(--teal-dark); border: 1.5px solid #9ad4da;
+    }
+
+    #back-top {
+      position: fixed; right: 18px; bottom: 18px; width: 44px; height: 44px; border-radius: 50%;
+      border: 1.5px solid #fff; background: linear-gradient(135deg, #0b8f9c 0%, #075964 100%); color: #fff;
+      font-size: 1.15rem; font-weight: 800; cursor: pointer; opacity: 0; visibility: hidden; transform: translateY(14px);
+      transition: opacity 0.26s ease, transform 0.26s ease, visibility 0.26s ease; z-index: 90;
+    }
+    #back-top.show { opacity: 1; visibility: visible; transform: translateY(0); }
+
+    .lightbox { position: fixed; inset: 0; background: rgba(7, 13, 19, 0.92); display: none; flex-direction: column; align-items: center; justify-content: center; padding: 20px; z-index: 150; }
+    .lightbox.open { display: flex; }
+    .lightbox img { max-width: 94vw; max-height: 82vh; object-fit: contain; border-radius: 10px; }
+    .lightbox-cap { color: #f1f5f9; font-size: 0.86rem; margin-top: 12px; text-align: center; max-width: 760px; }
+    .lightbox-close { position: absolute; top: 14px; right: 16px; width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.35); background: rgba(255,255,255,0.14); color: #fff; font-size: 1.4rem; cursor: pointer; }
+
+    .anim-ready .reveal-item { opacity: 0; transform: translateY(20px); transition: opacity 0.58s ease, transform 0.58s ease; }
+    .anim-ready .reveal-item.is-visible { opacity: 1; transform: translateY(0); }
+
+    @keyframes fadeDown { from { opacity: 0; transform: translateY(-12px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes barShimmer { 0% { background-position: 0% 50%; } 100% { background-position: 220% 50%; } }
+    @keyframes floatOrbA { from { transform: translate(0, 0); } to { transform: translate(40px, 35px); } }
+    @keyframes floatOrbB { from { transform: translate(0, 0); } to { transform: translate(-45px, -30px); } }
+
+    @media (max-width: 920px) {
+      .hero-grid, .grid-2, .extra-strip { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 600px) {
+      body { padding: 8px 8px 24px; }
+      .topbar { flex-direction: column; align-items: stretch; padding: 9px; gap: 7px; }
+      .lang-group { width: 100%; justify-content: space-between; }
+      .lang-btn { flex: 1 1 0; min-height: 40px; }
+      .site-nav { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px; width: 100%; }
+      .nav-link { min-height: 40px; font-size: 0.74rem; padding: 5px 7px; text-align: center; }
+      .site-nav .nav-link:last-child { grid-column: 1 / -1; }
+      .hero { padding: 20px 14px; }
+      .body-pad { padding: 16px 12px 18px; }
+      .mini-card { grid-template-columns: 1fr; }
+      .mini-card img { height: 180px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+      .anim-ready .reveal-item { opacity: 1 !important; transform: none !important; }
+    }
+  </style>
+</head>
+<body data-lang="both">
+  <div id="scroll-progress" aria-hidden="true"></div>
+  <div class="wrap">
+    <header class="topbar">
+      <nav class="site-nav" aria-label="Điều hướng Tủ sách số 10A11">
+        <a class="nav-link" href="./index.html"><span class="lang-vi">Trang chủ</span><span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>首页</span></a>
+        <a class="nav-link" href="./di-san-mong-cai-2.html"><span class="lang-vi">Di sản số</span><span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>数字遗产</span></a>
+        <a class="nav-link" href="./hoc-lieu-so-quang-ninh.html"><span class="lang-vi">Học liệu</span><span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>学习卡</span></a>
+        <a class="nav-link active" href="./goc-van-hoa.html" aria-current="page"><span class="lang-vi">Góc văn hóa</span><span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>文化角</span></a>
+        <a class="nav-link" href="./thpt-tran-phu.html"><span class="lang-vi">THPT Trần Phú</span><span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>陈富高中</span></a>
+        <a class="nav-link" href="https://trangben2005.github.io/ebook-quang-ninh-10a11./" target="_blank" rel="noopener noreferrer"><span class="lang-vi">Sách điện tử</span><span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>画册</span> <span aria-hidden="true">↗</span></a>
+      </nav>
+      <div class="lang-group" role="group" aria-label="Chọn ngôn ngữ / 选择语言">
+        <button type="button" class="lang-btn active" data-set-lang="both" aria-pressed="true">Song ngữ / 双语</button>
+        <button type="button" class="lang-btn" data-set-lang="vi" aria-pressed="false">Tiếng Việt</button>
+        <button type="button" class="lang-btn" data-set-lang="zh" aria-pressed="false">中文</button>
+      </div>
+    </header>
+
+    <main class="panel">
+      <header class="hero">
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <span class="hero-pill"><span class="lang-vi">Lớp 10A11 • THPT Trần Phú</span><span class="lang-zh" lang="zh-CN">10A11班 • 陈富高中</span></span>
+            <h1>
+              <span class="lang-vi">Góc Văn Hóa Sáng Tạo 10A11</span>
+              <span class="hero-zh lang-zh" lang="zh-CN">10A11班 创意文化角</span>
+            </h1>
+            <p class="hero-sub">
+              <span class="lang-vi">Không gian trưng bày STEM, giấy khen – giải thưởng, bộ mẫu luyện viết và kệ sách lớp học.</span>
+              <span class="hero-sub-zh lang-zh" lang="zh-CN">展示班级STEM作品、奖状荣誉、习字范本与图书角。</span>
+            </p>
+          </div>
+          <figure class="hero-cover">
+            <img src="./anh-bia-goc-van-hoa.jpg" alt="Ảnh bìa Góc văn hóa Lớp 10A11" class="zoomable-img" tabindex="0" role="button"
+              data-cap-vi="Ảnh bìa Góc văn hóa Lớp 10A11 – Trường THPT Trần Phú."
+              data-cap-zh="陈富高中 10A11班文化角封面图。" />
+          </figure>
+        </div>
+      </header>
+
+      <div class="body-pad">
+        <div class="sec-head">
+          <h2><span class="lang-vi">4 góc trưng bày tiêu biểu</span><span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>四大展示专区</span></h2>
+        </div>
+
+        <div class="grid-2">
+          <article class="card reveal-item">
+            <img src="./Steam.jpg" alt="Mô hình STEM của Lớp 10A11" class="card-img zoomable-img" tabindex="0" role="button"
+              data-cap-vi="STEM: Mô hình hệ Mặt Trời, xe năng lượng mặt trời và mô hình sáng tạo của Lớp 10A11."
+              data-cap-zh="STEM：10A11班太阳系模型、太阳能小车与创意教具。" />
+            <div class="card-body">
+              <h3><span class="lang-vi">STEM</span><span class="card-zh lang-zh" lang="zh-CN">STEM科创角</span></h3>
+              <p class="card-desc lang-vi">Mô hình hệ Mặt Trời, xe năng lượng mặt trời và các sản phẩm thực hành khoa học – kỹ thuật do học sinh 10A11 thực hiện.</p>
+              <p class="card-desc-zh lang-zh" lang="zh-CN">10A11班学生制作的太阳系模型、太阳能小车与科学实践作品。</p>
+            </div>
+          </article>
+
+          <article class="card gold reveal-item">
+            <img src="./Giải từng lấy.jpg" alt="Giấy chứng nhận và giấy khen của Lớp 10A11" class="card-img zoomable-img" tabindex="0" role="button"
+              data-cap-vi="Giải từng lấy: Giấy chứng nhận giải Ba cuộc thi Sáng tạo số cùng sách Thư viện & Giấy khen cuộc thi Vẽ tranh Lớp 10A11."
+              data-cap-zh="获奖奖状：10A11班图书馆数字创意赛三等奖证书及绘画比赛奖状。" />
+            <div class="card-body">
+              <h3><span class="lang-vi">Giải từng lấy</span><span class="card-zh lang-zh" lang="zh-CN">荣誉奖状墙</span></h3>
+              <p class="card-desc lang-vi">Giấy chứng nhận giải Ba cuộc thi “Sáng tạo số cùng sách Thư viện” (QĐ 830/QĐ-THPTP) và Giấy khen cuộc thi vẽ tranh “Quảng Ninh vươn mình rạng rỡ tương lai”.</p>
+              <p class="card-desc-zh lang-zh" lang="zh-CN">图书馆数字创意赛三等奖证书及《广宁迈向璀璨未来》绘画比赛奖状。</p>
+            </div>
+          </article>
+
+          <article class="card crimson reveal-item">
+            <img src="./Bộ mẫu luyện viết.jpg" alt="Bộ mẫu luyện viết thư pháp và chữ Hán Lớp 10A11" class="card-img zoomable-img" tabindex="0" role="button"
+              data-cap-vi="Bộ mẫu luyện viết: Thư pháp Chí – Cần – Học, bút lông và mẫu luyện chữ của Lớp 10A11."
+              data-cap-zh="习字范本：10A11班“志、勤、学”书法作品、毛笔与临摹字帖。" />
+            <div class="card-body">
+              <h3><span class="lang-vi">Bộ mẫu luyện viết</span><span class="card-zh lang-zh" lang="zh-CN">习字与书法范本</span></h3>
+              <p class="card-desc lang-vi">Bộ chữ thư pháp “Chí – Cần – Học”, mẫu luyện chữ Hán/Việt và dụng cụ tập viết gắn liền với Góc tập sự thư pháp 10A11.</p>
+              <p class="card-desc-zh lang-zh" lang="zh-CN">“志、勤、学”书法作品、临摹字帖与10A11班书法练习工具。</p>
+            </div>
+          </article>
+
+          <article class="card reveal-item">
+            <img src="./Kệ sách.jpg" alt="Kệ sách lớp học 10A11" class="card-img zoomable-img" tabindex="0" role="button"
+              data-cap-vi="Kệ sách: Tủ sách lớp học 10A11 gồm Ngữ văn, Tiếng Trung, sách tham khảo và QR Tủ sách số."
+              data-cap-zh="图书角：10A11班语文、中文教材、参考书及数字书架二维码。" />
+            <div class="card-body">
+              <h3><span class="lang-vi">Kệ sách</span><span class="card-zh lang-zh" lang="zh-CN">班级图书角</span></h3>
+              <p class="card-desc lang-vi">Kệ sách lớp học trưng bày tuyển tập Văn học, giáo trình Hán ngữ, tài liệu ôn tập và mã QR truy cập nhanh Tủ sách số.</p>
+              <p class="card-desc-zh lang-zh" lang="zh-CN">陈列文学选集、汉语教材、复习资料及数字书架快捷二维码。</p>
+            </div>
+          </article>
+        </div>
+
+        <div class="extra-strip">
+          <article class="mini-card reveal-item">
+            <img src="./goc-thu-phap-10a11.jpg" alt="Góc tập sự thư pháp cùng 10A11 và QR Tủ sách số" class="zoomable-img" tabindex="0" role="button"
+              data-cap-vi="Góc tập sự thư pháp cùng 10A11 & bảng QR Tủ sách số trên tường lớp."
+              data-cap-zh="10A11班书法练习角与教室墙面数字书架二维码。" />
+            <div class="mini-body">
+              <h3><span class="lang-vi">Góc tập sự thư pháp &amp; QR</span><span class="lang-zh" lang="zh-CN">书法角与二维码</span></h3>
+              <p><span class="lang-vi">Bảng QR Tủ sách số gắn trực tiếp cạnh góc tập sự thư pháp của lớp.</span><span class="lang-zh" lang="zh-CN">教室墙面书法角旁的数字书架二维码。</span></p>
+            </div>
+          </article>
+
+          <article class="mini-card reveal-item">
+            <img src="./khai-giang-10a11.jpg" alt="Lễ Khai giảng năm học 2026–2027 Lớp 10A11" class="zoomable-img" tabindex="0" role="button"
+              data-cap-vi="Tập thể Lớp 10A11 tại Lễ Khai giảng năm học 2026–2027 (05/09/2026)."
+              data-cap-zh="2026–2027学年开学典礼上的10A11班集体合影（2026年9月5日）。" />
+            <div class="mini-body">
+              <h3><span class="lang-vi">Khai giảng 2026–2027</span><span class="lang-zh" lang="zh-CN">2026–2027学年开学</span></h3>
+              <p><span class="lang-vi">Ảnh tập thể Lớp 10A11 tại sân trường THPT Trần Phú ngày 05/09/2026.</span><span class="lang-zh" lang="zh-CN">2026年9月5日陈富高中操场班级合影。</span></p>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <footer class="foot">
+        <span><span class="lang-vi">Góc văn hóa • Lớp 10A11 – THPT Trần Phú</span><span class="lang-zh" lang="zh-CN">文化角 • 陈富高中 10A11班</span></span>
+        <span><a class="src-link" href="./index.html#ghi-cong"><span class="lang-vi">Ghi công</span><span class="lang-zh" lang="zh-CN">致谢</span></a> • 2026</span>
+      </footer>
+    </main>
+
+    <div class="actions-row">
+      <a class="btn" href="./index.html">← <span class="lang-vi">Quay lại Tủ sách số</span><span class="lang-zh" lang="zh-CN">返回数字书架</span></a>
+    </div>
+  </div>
+
+  <button type="button" id="back-top" aria-label="Lên đầu trang / 返回顶部">↑</button>
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Xem ảnh phóng to">
+    <button type="button" class="lightbox-close" id="lb-close" aria-label="Đóng / 关闭">×</button>
+    <img id="lb-img" src="" alt="" />
+    <div class="lightbox-cap" id="lb-cap"></div>
+  </div>
+
+  <script>
+    function esc(s) { return String(s || "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+    const lb = document.getElementById("lightbox"), lbImg = document.getElementById("lb-img"), lbCap = document.getElementById("lb-cap"), lbClose = document.getElementById("lb-close");
+    let lastEl = null;
+    function openLB(img) {
+      lastEl = img; lbImg.src = img.currentSrc || img.src; lbImg.alt = img.alt;
+      lbCap.innerHTML = `<span class="lang-vi">${esc(img.dataset.capVi || img.alt)}</span><span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>${esc(img.dataset.capZh || img.alt)}</span>`;
+      lb.classList.add("open"); lbClose.focus();
+    }
+    function closeLB() { if (!lb.classList.contains("open")) return; lb.classList.remove("open"); if (lastEl) lastEl.focus(); }
+    document.querySelectorAll(".zoomable-img").forEach(img => {
+      img.addEventListener("click", () => openLB(img));
+      img.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openLB(img); } });
+    });
+    lbClose.addEventListener("click", closeLB);
+    lb.addEventListener("click", e => { if (e.target === lb) closeLB(); });
+    document.addEventListener("keydown", e => { if (e.key === "Escape") closeLB(); });
+
+    const sBar = document.getElementById("scroll-progress"), bTop = document.getElementById("back-top");
+    function upd() {
+      const h = document.documentElement.scrollHeight - window.innerHeight;
+      if (sBar) sBar.style.width = (h > 0 ? Math.min(100, (window.scrollY / h) * 100) : 0) + "%";
+      if (bTop) bTop.classList.toggle("show", window.scrollY > 300);
+    }
+    window.addEventListener("scroll", upd, { passive: true });
+    if (bTop) bTop.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+    upd();
+
+    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObserver" in window) {
+      const els = document.querySelectorAll(".reveal-item");
+      els.forEach((el, i) => el.style.transitionDelay = ((i % 4) * 60) + "ms");
+      document.documentElement.classList.add("anim-ready");
+      const io = new IntersectionObserver(ents => ents.forEach(en => { if (en.isIntersecting) { en.target.classList.add("is-visible"); io.unobserve(en.target); } }), { threshold: 0.06 });
+      els.forEach(el => io.observe(el));
+      setTimeout(() => els.forEach(el => el.classList.add("is-visible")), 1400);
+    }
+
+    function applyLang(l) {
+      const v = ["both","vi","zh"].includes(l) ? l : "both";
+      document.body.dataset.lang = v; document.documentElement.lang = v === "zh" ? "zh-CN" : "vi";
+      document.querySelectorAll("[data-set-lang]").forEach(b => { const a = b.dataset.setLang === v; b.classList.toggle("active", a); b.setAttribute("aria-pressed", a ? "true" : "false"); });
+      try { sessionStorage.setItem("tss10a11_lang", v); } catch (e) {}
+    }
+    document.querySelectorAll("[data-set-lang]").forEach(b => b.addEventListener("click", () => applyLang(b.dataset.setLang)));
+    try { const s = sessionStorage.getItem("tss10a11_lang"); if (s) applyLang(s); } catch (e) {}
+  </script>
+</body>
+</html>
