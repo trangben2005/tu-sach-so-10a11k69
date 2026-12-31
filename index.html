@@ -6,7 +6,7 @@
   <title>Tủ Sách Số Lớp 10A11 – Trường THPT Trần Phú | 2026</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg-top: #e4f8f9;
@@ -30,8 +30,8 @@
       --bad-bg: #fee2e2;
       --border: #dfd6c3;
       --shadow: 0 22px 54px rgba(6, 82, 92, 0.20), 0 4px 16px rgba(6, 82, 92, 0.09);
-      --font-vi: 'Be Vietnam Pro', 'Noto Sans SC', system-ui, -apple-system, sans-serif;
-      --font-zh-serif: 'Be Vietnam Pro', 'Noto Serif SC', 'Noto Sans SC', sans-serif;
+      --font-vi: 'Plus Jakarta Sans', 'Noto Sans SC', system-ui, -apple-system, sans-serif;
+      --font-zh-serif: 'Plus Jakarta Sans', 'Noto Sans SC', system-ui, -apple-system, sans-serif;
     }
 
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -58,7 +58,7 @@
 
     :where(a, code) { overflow-wrap: break-word; }
 
-    .lang-zh { font-family: 'Be Vietnam Pro', 'Noto Sans SC', system-ui, sans-serif; }
+    .lang-zh { font-family: 'Plus Jakarta Sans', 'Noto Sans SC', system-ui, -apple-system, sans-serif; }
     body[data-lang="vi"] .lang-zh { display: none !important; }
     body[data-lang="zh"] .lang-vi { display: none !important; }
     body[data-lang="both"] .sep-both::before { content: " • "; opacity: 0.65; }
@@ -1154,6 +1154,36 @@
     }
     .member-chip.lead { background: #fff3cf; border-color: #f0cf7b; color: #7c4a03; font-weight: 700; }
     @media (max-width: 780px) { .credits-grid { grid-template-columns: 1fr; } }
+
+    /* === Tinh chỉnh font chữ & bố cục thoáng gọn === */
+    body { letter-spacing: -0.005em; }
+    .hero h1 { letter-spacing: -0.025em; font-weight: 800; }
+    .section-title { font-size: clamp(1.2rem, 2vw, 1.38rem); font-weight: 800; letter-spacing: -0.02em; }
+    .card-body { padding: 18px 20px 20px; gap: 15px; text-align: center; justify-content: space-between; }
+    .card-content { justify-content: center; align-items: center; }
+    .card h3 { font-size: clamp(1.08rem, 1.5vw, 1.2rem); font-weight: 700; letter-spacing: -0.015em; line-height: 1.34; margin-bottom: 0; color: var(--teal-dark); }
+    .card-title-zh { font-size: 0.88rem; font-weight: 500; color: #526c7a; margin-top: 5px; letter-spacing: 0.01em; }
+    body[data-lang="zh"] .card-title-zh { font-size: clamp(1.08rem, 1.5vw, 1.2rem); font-weight: 700; color: var(--teal-dark); margin-top: 0; }
+    .action-btn { font-size: 0.88rem; font-weight: 700; letter-spacing: 0.005em; min-height: 45px; padding: 11px 18px; }
+    .spotlight-body { gap: 14px; }
+    .spotlight-body h2 { font-size: clamp(1.26rem, 2.2vw, 1.56rem); letter-spacing: -0.02em; }
+    .spotlight-zh { font-size: 0.96rem; font-weight: 600; color: #4e6977; margin-top: 5px; }
+    .gallery-title { font-size: 0.86rem; font-weight: 700; }
+    .gallery-src { font-size: 0.74rem; }
+    .credit-cover-meta h3 { font-size: 1.08rem; letter-spacing: -0.015em; }
+    .credit-card h3 { font-size: 0.96rem; font-weight: 700; }
+    .member-chip { font-size: 0.78rem; padding: 4px 11px; }
+    .member-role { font-size: 0.71rem; font-weight: 500; }
+    @media (max-width: 600px) {
+      .card-body { padding: 16px 16px 18px; gap: 13px; }
+      .card h3 { font-size: 1.08rem; margin-bottom: 0; }
+      .card-title-zh { font-size: 0.84rem; margin-top: 4px; }
+      .action-btn { font-size: 0.86rem; min-height: 44px; }
+      .spotlight-body { align-items: center; text-align: center; }
+      .spotlight-tag { align-self: center; }
+      .spotlight-actions { justify-content: center; width: 100%; }
+      .spotlight-actions .action-btn { width: 100% !important; }
+    }
   </style>
 </head>
 <body data-lang="both">
@@ -1242,14 +1272,6 @@
                     <span class="lang-vi">Sáng tạo cùng di sản số</span>
                     <span class="card-title-zh lang-zh" lang="zh-CN">数字遗产共创</span>
                   </h3>
-                  <div class="card-desc">
-                    <p class="lang-vi">Đền Xã Tắc, Lễ hội Đền Xã Tắc, Lễ hội Đình Vạn Ninh và Hát nhà tơ.</p>
-                    <p class="card-desc-zh lang-zh" lang="zh-CN">社稷庙、社稷庙庙会、万宁亭庙会与家丝曲。</p>
-                  </div>
-                  <p class="card-note">
-                    <span class="lang-vi">Ảnh bìa: Đền Xã Tắc (phường Móng Cái 2, Quảng Ninh).</span>
-                    <span class="lang-zh" lang="zh-CN"><span class="sep-slash"></span>封面：广宁省芒街2坊社稷庙。</span>
-                  </p>
                 </div>
                 <a class="action-btn amber" id="btn-21" href="./di-san-mong-cai-2.html">
                   <span class="lang-vi">Xem di sản số</span><span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>查看数字遗产</span> <span aria-hidden="true">→</span>
@@ -1270,19 +1292,6 @@
                     <span class="lang-vi">“Quảng Ninh trong mắt em”</span>
                     <span class="card-title-zh lang-zh" lang="zh-CN">《我眼中的广宁》双语学习卡</span>
                   </h3>
-                  <div class="card-desc">
-                    <p class="lang-vi">Postcard song ngữ, từ vựng Pinyin và trắc nghiệm.</p>
-                    <p class="card-desc-zh lang-zh" lang="zh-CN">双语明信片、拼音词汇与互动测验。</p>
-                  </div>
-                  <p class="card-note">
-                    <span class="lang-vi">Nguồn</span><span class="lang-zh" lang="zh-CN"><span class="sep-slash"></span>来源</span>:
-                    10A11,
-                    <a class="src-link" href="https://kimlientravel.com.vn/song-kalong-tua-dai-lua-mem-mai-tai-mong-cai-dong-hung.html" target="_blank" rel="noopener noreferrer">Kim Liên</a>,
-                    <a class="src-link" href="https://mongcai.gov.vn/vi-vn/tin/den-xa-tac---phuong-ka-long---tp-mong-cai-duoc-xep-hang-di-tich-cap-quoc-gia/73410-58053-814322" target="_blank" rel="noopener noreferrer">MC1</a>,
-                    <a class="src-link" href="https://vov.vn/van-hoa/ruc-ro-le-hoi-dinh-tra-co-nam-2024-o-quang-ninh-post1106280.vov" target="_blank" rel="noopener noreferrer">VOV</a>,
-                    VnExpress,
-                    <a class="src-link" href="https://whc.unesco.org/en/list/672/" target="_blank" rel="noopener noreferrer">UNESCO</a>.
-                  </p>
                 </div>
                 <a class="action-btn primary" id="btn-22" href="./hoc-lieu-so-quang-ninh.html">
                   <span class="lang-vi">Mở học liệu</span><span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>打开学习卡</span> <span aria-hidden="true">→</span>
@@ -1303,14 +1312,6 @@
                     <span class="lang-vi">Sách ảnh: “Quảng Ninh Vươn Mình”</span>
                     <span class="card-title-zh lang-zh" lang="zh-CN">电子画册：《广宁：迈向璀璨未来》</span>
                   </h3>
-                  <div class="card-desc">
-                    <p class="lang-vi">Sách lật 9 trang song ngữ của Tổ 2.</p>
-                    <p class="card-desc-zh lang-zh" lang="zh-CN">第二组9页双语翻页电子画册。</p>
-                  </div>
-                  <p class="card-note">
-                    <span class="lang-vi">Thực hiện: Tổ 2 – Lớp 10A11 (12 thành viên).</span>
-                    <span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>创作：10A11班第二组（12名成员）。</span>
-                  </p>
                 </div>
                 <a class="action-btn primary" id="btn-23" href="https://trangben2005.github.io/ebook-quang-ninh-10a11./" target="_blank" rel="noopener noreferrer">
                   <span class="lang-vi">Đọc sách</span><span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>阅读画册</span> <span aria-hidden="true">↗</span>
@@ -1331,14 +1332,6 @@
                     <span class="lang-vi">Góc văn hóa</span>
                     <span class="card-title-zh lang-zh" lang="zh-CN">文化角</span>
                   </h3>
-                  <div class="card-desc">
-                    <p class="lang-vi">STEM, Giải từng lấy, Bộ mẫu luyện viết và Kệ sách lớp 10A11.</p>
-                    <p class="card-desc-zh lang-zh" lang="zh-CN">10A11班STEM科创、奖状、习字范本与图书角。</p>
-                  </div>
-                  <p class="card-note">
-                    <span class="lang-vi">Ảnh bìa: Góc văn hóa Lớp 10A11.</span>
-                    <span class="lang-zh" lang="zh-CN"><span class="sep-slash"></span>封面：10A11班文化角。</span>
-                  </p>
                 </div>
                 <a class="action-btn primary" href="./goc-van-hoa.html">
                   <span class="lang-vi">Mở Góc văn hóa</span><span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>打开文化角</span> <span aria-hidden="true">→</span>
@@ -1365,8 +1358,6 @@
               <span class="lang-vi">THPT Trần Phú – 10 Sự Kiện 2026</span>
               <span class="spotlight-zh lang-zh" lang="zh-CN">陈富高中 · 2026年十大亮点事件</span>
             </h2>
-            <p class="spotlight-desc lang-vi">Tổng hợp 10 dấu ấn tự hào năm 2026 của thầy và trò Trường THPT Trần Phú cùng video từ Ban Truyền thông.</p>
-            <p class="spotlight-desc-zh lang-zh" lang="zh-CN">校宣传部呈现陈富高中师生2026年十大亮点事件与回顾视频。</p>
             <div class="spotlight-actions">
               <a class="action-btn crimson" href="./thpt-tran-phu.html" style="width:auto;padding:10px 22px;">
                 <span class="lang-vi">Mở trang 10 sự kiện</span><span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>打开十大事件</span> <span aria-hidden="true">→</span>
@@ -1458,43 +1449,6 @@
             </figure>
           </div>
         </section>
-
-        <!-- Phần 3: 2 hộp thông tin tóm tắt 2 ý ngắn -->
-        <div class="info-row">
-          <section class="guide-box">
-            <h3>
-              <span class="lang-vi">Hướng dẫn nhanh</span>
-              <span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>使用指南</span>
-            </h3>
-            <ul class="guide-list">
-              <li>
-                <span class="lang-vi">Chọn <strong>Song ngữ / Tiếng Việt / 中文</strong> ở đầu trang để đổi ngôn ngữ.</span>
-                <span class="guide-zh-line lang-zh" lang="zh-CN">点击顶部按钮切换双语、越语或中文。</span>
-              </li>
-              <li>
-                <span class="lang-vi">Chạm vào ảnh bất kỳ để phóng to; vào từng mục để nghe phát âm &amp; làm Quiz.</span>
-                <span class="guide-zh-line lang-zh" lang="zh-CN">点击图片可放大；进入各板块可听发音与参与测验。</span>
-              </li>
-            </ul>
-          </section>
-
-          <section class="guide-box teal">
-            <h3>
-              <span class="lang-vi">Nguồn tư liệu &amp; AI</span>
-              <span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>版权与AI说明</span>
-            </h3>
-            <ul class="guide-list">
-              <li>
-                <span class="lang-vi">Toàn bộ ảnh và tư liệu lịch sử đều ghi rõ nguồn báo chí, cổng thông tin chính thống.</span>
-                <span class="guide-zh-line lang-zh" lang="zh-CN">所有图文史料均完整标注官方正规媒体出处。</span>
-              </li>
-              <li>
-                <span class="lang-vi">AI chỉ hỗ trợ trình bày web &amp; hiệu đính song ngữ; trưng bày kèm QR tại lớp 10A11.</span>
-                <span class="guide-zh-line lang-zh" lang="zh-CN">AI仅辅助排版与双语校对；教室同步展示实体书与二维码。</span>
-              </li>
-            </ul>
-          </section>
-        </div>
         <!-- Phần 4: Mục Ghi công (#ghi-cong) -->
         <section class="credits-section" id="ghi-cong" aria-labelledby="credits-heading">
           <div class="section-head">
@@ -1510,7 +1464,7 @@
               data-cap-zh="致谢封面——陈富高中 10A11班集体。" />
             <div class="credit-cover-meta">
               <h3><span class="lang-vi">Tập thể 4 Tổ – Lớp 10A11 &amp; Ban Truyền thông</span><span class="lang-zh" lang="zh-CN">10A11班四组全体成员与宣传部</span></h3>
-              <p><span class="lang-vi">Trân trọng ghi nhận sự chung tay của <strong>tất cả 45 thành viên thuộc Tổ 1, Tổ 2, Tổ 3 và Tổ 4</strong> Lớp 10A11 cùng tư liệu từ Ban Truyền thông Trường THPT Trần Phú. Mọi thành viên trong tập thể đều góp công xây dựng sản phẩm chung; các thẻ <span class="member-chip hl" style="display:inline-block;padding:1px 7px;flex:none;">✦ Nổi bật</span> ghi rõ phần việc chuyên trách.</span><span class="lang-zh" lang="zh-CN">衷心感谢10A11班第一至第四组全体45名成员的共同努力以及陈富高中宣传部的资料支持；每位成员皆为项目贡献力量，高亮标签标示专项负责任务。</span></p>
+              <p><span class="lang-vi">Ghi nhận sự chung tay của <strong>cả 45 thành viên thuộc 4 Tổ – Lớp 10A11</strong> và Ban Truyền thông THPT Trần Phú. Mọi thành viên đều góp công; thẻ <span class="member-chip hl" style="display:inline-block;padding:1px 7px;flex:none;">✦</span> đánh dấu phần việc chuyên trách.</span><span class="lang-zh" lang="zh-CN">衷心感谢10A11班第一至第四组全体45名成员的共同努力以及陈富高中宣传部的资料支持；每位成员皆为项目贡献力量，高亮标签标示专项负责任务。</span></p>
             </div>
           </div>
 

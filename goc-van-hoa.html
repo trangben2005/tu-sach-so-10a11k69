@@ -6,7 +6,7 @@
   <title>Góc Văn Hóa Lớp 10A11 – Trường THPT Trần Phú | 2026</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg-top: #e8f7f8;
@@ -28,7 +28,7 @@
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
     body {
-      font-family: 'Be Vietnam Pro', 'Noto Sans SC', system-ui, -apple-system, sans-serif;
+      font-family: 'Plus Jakarta Sans', 'Noto Sans SC', system-ui, -apple-system, sans-serif;
       font-variant-numeric: lining-nums;
       background:
         radial-gradient(circle at 12% 4%, rgba(255, 246, 214, 0.94) 0%, rgba(255, 246, 214, 0) 42%),
@@ -54,7 +54,7 @@
       background: linear-gradient(90deg, #0b8f9c 0%, #f6be3b 50%, #c53030 100%);
       z-index: 200; transition: width 0.08s linear;
     }
-    .lang-zh { font-family: 'Be Vietnam Pro', 'Noto Sans SC', system-ui, sans-serif; }
+    .lang-zh { font-family: 'Plus Jakarta Sans', 'Noto Sans SC', system-ui, -apple-system, sans-serif; }
     body[data-lang="vi"] .lang-zh { display: none !important; }
     body[data-lang="zh"] .lang-vi { display: none !important; }
     body[data-lang="both"] .sep-both::before { content: " • "; opacity: 0.65; }
@@ -199,6 +199,18 @@
       *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
       .anim-ready .reveal-item { opacity: 1 !important; transform: none !important; }
     }
+
+    /* === Tinh chỉnh font chữ & thẻ thoáng gọn === */
+    body { letter-spacing: -0.005em; }
+    .hero h1 { letter-spacing: -0.025em; }
+    .sec-head h2 { letter-spacing: -0.02em; }
+    .card-body { padding: 15px 18px 17px; text-align: center; justify-content: center; gap: 0; }
+    .card-body h3 { font-size: 1.14rem; font-weight: 700; letter-spacing: -0.015em; }
+    .card-zh { font-size: 0.88rem; font-weight: 500; color: #526c7a; margin-top: 4px; }
+    body[data-lang="zh"] .card-zh { font-size: 1.14rem; font-weight: 700; color: var(--teal-dark); margin-top: 0; }
+    .mini-body h3 { font-size: 1rem; font-weight: 700; line-height: 1.38; }
+    .mini-body h3 .lang-zh { display: block; font-size: 0.84rem; font-weight: 500; color: #526c7a; margin-top: 3px; }
+    body[data-lang="zh"] .mini-body h3 .lang-zh { font-size: 1rem; font-weight: 700; color: var(--teal-dark); margin-top: 0; }
   </style>
 </head>
 <body data-lang="both">
@@ -230,8 +242,8 @@
               <span class="hero-zh lang-zh" lang="zh-CN">10A11班 创意文化角</span>
             </h1>
             <p class="hero-sub">
-              <span class="lang-vi">Không gian trưng bày STEM, giấy khen – giải thưởng, bộ mẫu luyện viết và kệ sách lớp học.</span>
-              <span class="hero-sub-zh lang-zh" lang="zh-CN">展示班级STEM作品、奖状荣誉、习字范本与图书角。</span>
+              <span class="lang-vi">STEM • Giải từng lấy • Bộ mẫu luyện viết • Kệ sách</span>
+              <span class="hero-sub-zh lang-zh" lang="zh-CN">STEM科创 • 荣誉奖状 • 习字范本 • 图书角</span>
             </p>
           </div>
           <figure class="hero-cover">
@@ -254,8 +266,6 @@
               data-cap-zh="STEM：10A11班太阳系模型、太阳能小车与创意教具。" />
             <div class="card-body">
               <h3><span class="lang-vi">STEM</span><span class="card-zh lang-zh" lang="zh-CN">STEM科创角</span></h3>
-              <p class="card-desc lang-vi">Mô hình hệ Mặt Trời, xe năng lượng mặt trời và các sản phẩm thực hành khoa học – kỹ thuật do học sinh 10A11 thực hiện.</p>
-              <p class="card-desc-zh lang-zh" lang="zh-CN">10A11班学生制作的太阳系模型、太阳能小车与科学实践作品。</p>
             </div>
           </article>
 
@@ -265,8 +275,6 @@
               data-cap-zh="获奖奖状：10A11班图书馆数字创意赛三等奖证书及绘画比赛奖状。" />
             <div class="card-body">
               <h3><span class="lang-vi">Giải từng lấy</span><span class="card-zh lang-zh" lang="zh-CN">荣誉奖状墙</span></h3>
-              <p class="card-desc lang-vi">Giấy chứng nhận giải Ba cuộc thi “Sáng tạo số cùng sách Thư viện” (QĐ 830/QĐ-THPTP) và Giấy khen cuộc thi vẽ tranh “Quảng Ninh vươn mình rạng rỡ tương lai”.</p>
-              <p class="card-desc-zh lang-zh" lang="zh-CN">图书馆数字创意赛三等奖证书及《广宁迈向璀璨未来》绘画比赛奖状。</p>
             </div>
           </article>
 
@@ -276,8 +284,6 @@
               data-cap-zh="习字范本：10A11班“志、勤、学”书法作品、毛笔与临摹字帖。" />
             <div class="card-body">
               <h3><span class="lang-vi">Bộ mẫu luyện viết</span><span class="card-zh lang-zh" lang="zh-CN">习字与书法范本</span></h3>
-              <p class="card-desc lang-vi">Bộ chữ thư pháp “Chí – Cần – Học”, mẫu luyện chữ Hán/Việt và dụng cụ tập viết gắn liền với Góc tập sự thư pháp 10A11.</p>
-              <p class="card-desc-zh lang-zh" lang="zh-CN">“志、勤、学”书法作品、临摹字帖与10A11班书法练习工具。</p>
             </div>
           </article>
 
@@ -287,8 +293,6 @@
               data-cap-zh="图书角：10A11班语文、中文教材、参考书及数字书架二维码。" />
             <div class="card-body">
               <h3><span class="lang-vi">Kệ sách</span><span class="card-zh lang-zh" lang="zh-CN">班级图书角</span></h3>
-              <p class="card-desc lang-vi">Kệ sách lớp học trưng bày tuyển tập Văn học, giáo trình Hán ngữ, tài liệu ôn tập và mã QR truy cập nhanh Tủ sách số.</p>
-              <p class="card-desc-zh lang-zh" lang="zh-CN">陈列文学选集、汉语教材、复习资料及数字书架快捷二维码。</p>
             </div>
           </article>
         </div>
@@ -300,7 +304,6 @@
               data-cap-zh="10A11班书法练习角与教室墙面数字书架二维码。" />
             <div class="mini-body">
               <h3><span class="lang-vi">Góc tập sự thư pháp &amp; QR</span><span class="lang-zh" lang="zh-CN">书法角与二维码</span></h3>
-              <p><span class="lang-vi">Bảng QR Tủ sách số gắn trực tiếp cạnh góc tập sự thư pháp của lớp.</span><span class="lang-zh" lang="zh-CN">教室墙面书法角旁的数字书架二维码。</span></p>
             </div>
           </article>
 
@@ -310,7 +313,6 @@
               data-cap-zh="2026–2027学年开学典礼上的10A11班集体合影（2026年9月5日）。" />
             <div class="mini-body">
               <h3><span class="lang-vi">Khai giảng 2026–2027</span><span class="lang-zh" lang="zh-CN">2026–2027学年开学</span></h3>
-              <p><span class="lang-vi">Ảnh tập thể Lớp 10A11 tại sân trường THPT Trần Phú ngày 05/09/2026.</span><span class="lang-zh" lang="zh-CN">2026年9月5日陈富高中操场班级合影。</span></p>
             </div>
           </article>
         </div>
