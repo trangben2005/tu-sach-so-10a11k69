@@ -1006,7 +1006,7 @@
     @keyframes floatOrbA { from { transform: translate(0, 0) scale(1); } to { transform: translate(45px, 40px) scale(1.1); } }
     @keyframes floatOrbB { from { transform: translate(0, 0) scale(1); } to { transform: translate(-50px, -38px) scale(1.08); } }
 
-    .grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 20px !important; }
+    .grid { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 18px !important; }
     .card.school-accent::before { background: linear-gradient(90deg, #c53030 0%, #f6be3b 100%); }
     .card.school-accent:hover { border-color: #eab3a8; box-shadow: 0 20px 42px rgba(197, 48, 48, 0.18); }
     .action-btn.crimson {
@@ -1016,6 +1016,81 @@
     }
     .action-btn.crimson:hover { filter: brightness(1.07); }
     @media (max-width: 980px) { .grid { grid-template-columns: 1fr !important; gap: 16px !important; } }
+
+
+    /* Mục riêng: THPT Trần Phú – 10 Sự Kiện 2026 (tách khỏi 3 chuyên mục chính) */
+    .school-spotlight {
+      background: linear-gradient(135deg, #fff6f4 0%, #fffdf5 55%, #f0f9fa 100%);
+      border: 1.5px solid #e7b8b3;
+      border-top: 5px solid var(--crimson);
+      border-radius: 18px;
+      padding: 20px 22px;
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 22px;
+      align-items: center;
+      scroll-margin-top: 18px;
+      box-shadow: 0 12px 30px rgba(179, 47, 40, 0.10);
+    }
+    .spotlight-media {
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1.5px solid #e8d2be;
+      background: #fff8eb;
+      box-shadow: 0 8px 20px rgba(7, 89, 100, 0.08);
+    }
+    .spotlight-media img {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      display: block;
+      cursor: zoom-in;
+      transition: transform 0.35s ease;
+    }
+    .spotlight-media:hover img { transform: scale(1.03); }
+    .spotlight-body {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .spotlight-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      align-self: flex-start;
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--crimson-dark);
+      background: #fde5e3;
+      border: 1px solid #f2bcbc;
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+    .spotlight-body h2 {
+      font-size: clamp(1.22rem, 2.2vw, 1.52rem);
+      font-weight: 800;
+      color: var(--crimson-dark);
+      line-height: 1.28;
+    }
+    .spotlight-zh {
+      display: block;
+      font-family: var(--font-zh-serif);
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--teal-dark);
+      margin-top: 3px;
+    }
+    body[data-lang="zh"] .spotlight-zh { font-size: 1.24rem; margin-top: 0; }
+    .spotlight-desc { font-size: 0.88rem; color: #273e4e; line-height: 1.6; }
+    .spotlight-desc-zh { font-size: 0.82rem; color: var(--muted); line-height: 1.58; }
+    body[data-lang="both"] .spotlight-desc-zh { padding-top: 6px; border-top: 1px dashed #e2d0c2; }
+    .spotlight-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 4px; }
+    @media (max-width: 860px) {
+      .school-spotlight { grid-template-columns: 1fr; gap: 16px; padding: 16px; }
+    }
 
     /* Mục Ghi công (#ghi-cong) */
     .credits-section {
@@ -1144,8 +1219,8 @@
         <section aria-labelledby="catalog-heading">
           <div class="section-head">
             <h2 class="section-title" id="catalog-heading">
-              <span class="lang-vi">4 chuyên mục chính</span>
-              <span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>四大主题板块</span>
+              <span class="lang-vi">3 chuyên mục chính</span>
+              <span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>三大主题板块</span>
             </h2>
           </div>
 
@@ -1238,34 +1313,6 @@
                 </a>
               </div>
             </article>
-
-            <!-- CHUYÊN MỤC MỚI: THPT TRẦN PHÚ – 10 SỰ KIỆN NỔI BẬT 2026 -->
-            <article class="card school-accent" id="card-24">
-              <div class="card-media">
-                <img src="./1.jpg" alt="Trường THPT Trần Phú – 10 Sự kiện nổi bật năm 2026" class="card-zoomable" tabindex="0" role="button"
-                  data-cap-vi="Trường THPT Trần Phú – 10 Sự kiện nổi bật năm 2026 (Ban Truyền thông nhà trường)."
-                  data-cap-zh="陈富高中 —— 2026年十大亮点事件（校宣传部出品）。" />
-              </div>
-              <div class="card-body">
-                <div class="card-content">
-                  <h3>
-                    <span class="lang-vi">THPT Trần Phú – 10 Sự Kiện 2026</span>
-                    <span class="card-title-zh lang-zh" lang="zh-CN">陈富高中 · 2026年十大亮点事件</span>
-                  </h3>
-                  <div class="card-desc">
-                    <p class="lang-vi">Tổng hợp 10 dấu ấn tự hào năm 2026 cùng video từ Ban Truyền thông.</p>
-                    <p class="card-desc-zh lang-zh" lang="zh-CN">校宣传部呈现2026年十大校园亮点事件与回顾视频。</p>
-                  </div>
-                  <p class="card-note">
-                    <span class="lang-vi">Tư liệu: Ban Truyền thông – Trường THPT Trần Phú (1957–2026).</span>
-                    <span class="lang-zh" lang="zh-CN"><span class="sep-slash"></span>资料：陈富高中宣传部。</span>
-                  </p>
-                </div>
-                <a class="action-btn crimson" id="btn-24" href="./thpt-tran-phu.html">
-                  <span class="lang-vi">Xem 10 sự kiện</span><span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>查看十大事件</span> <span aria-hidden="true">→</span>
-                </a>
-              </div>
-            </article>
           </div>
         </section>
 
@@ -1351,6 +1398,33 @@
                 </div>
               </figcaption>
             </figure>
+          </div>
+        </section>
+
+        <!-- Mục riêng: THPT Trần Phú – 10 Sự Kiện 2026 -->
+        <section class="school-spotlight" id="thpt-tran-phu-section" aria-labelledby="spotlight-heading">
+          <div class="spotlight-media">
+            <img src="./1.jpg" alt="Trường THPT Trần Phú – 10 Sự kiện nổi bật năm 2026" class="card-zoomable" tabindex="0" role="button"
+              data-cap-vi="Trường THPT Trần Phú – 10 Sự kiện nổi bật năm 2026 (Ban Truyền thông nhà trường)."
+              data-cap-zh="陈富高中 —— 2026年十大亮点事件（校宣传部出品）。" />
+          </div>
+          <div class="spotlight-body">
+            <span class="spotlight-tag">
+              <span>🔥</span>
+              <span class="lang-vi">Chuyên mục nhà trường</span>
+              <span class="lang-zh" lang="zh-CN">校园专题</span>
+            </span>
+            <h2 id="spotlight-heading">
+              <span class="lang-vi">THPT Trần Phú – 10 Sự Kiện 2026</span>
+              <span class="spotlight-zh lang-zh" lang="zh-CN">陈富高中 · 2026年十大亮点事件</span>
+            </h2>
+            <p class="spotlight-desc lang-vi">Tổng hợp 10 dấu ấn tự hào năm 2026 của thầy và trò Trường THPT Trần Phú cùng video từ Ban Truyền thông.</p>
+            <p class="spotlight-desc-zh lang-zh" lang="zh-CN">校宣传部呈现陈富高中师生2026年十大亮点事件与回顾视频。</p>
+            <div class="spotlight-actions">
+              <a class="action-btn crimson" href="./thpt-tran-phu.html" style="width:auto;padding:10px 22px;">
+                <span class="lang-vi">Mở trang 10 sự kiện</span><span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>打开十大事件</span> <span aria-hidden="true">→</span>
+              </a>
+            </div>
           </div>
         </section>
 
@@ -1687,7 +1761,7 @@
 
       const reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       if (!reduced && "IntersectionObserver" in window) {
-        const targets = document.querySelectorAll(".card, .gallery-item, .guide-box, .credits-section");
+        const targets = document.querySelectorAll(".card, .gallery-item, .school-spotlight, .guide-box, .credits-section");
         targets.forEach((el, idx) => {
           el.classList.add("reveal-item");
           el.style.transitionDelay = ((idx % 4) * 55) + "ms";
