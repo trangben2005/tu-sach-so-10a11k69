@@ -979,8 +979,7 @@
     #back-top.show { opacity: 1; visibility: visible; transform: translateY(0); }
     #back-top:hover { transform: translateY(-3px); filter: brightness(1.08); }
     @media (max-width: 600px) {
-      .site-nav .nav-link:last-child { grid-column: 1 / -1; }
-      #back-top { width: 40px; height: 40px; right: 12px; bottom: 12px; }
+#back-top { width: 40px; height: 40px; right: 12px; bottom: 12px; }
     }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
@@ -1114,8 +1113,8 @@
     .credit-cover-banner img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 10px; display: block; cursor: zoom-in; }
     .credit-cover-meta h3 { font-size: 1.04rem; font-weight: 800; color: var(--teal-dark); margin-bottom: 6px; }
     .credit-cover-meta p { font-size: 0.84rem; color: #2b4252; line-height: 1.58; }
-    .credits-grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
-    .member-chip.hl { background: #fff0c2; border-color: #e09f1f; color: #7c3f00; font-weight: 800; box-shadow: 0 2px 8px rgba(224, 159, 31, 0.22); }
+    .credits-grid-3 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .member-chip.hl { background: #fff0c2; border-color: #e09f1f; color: #7c3f00; font-weight: 800; border-radius: 12px; padding: 6px 11px; flex: 1 1 100%; box-shadow: 0 2px 8px rgba(224, 159, 31, 0.22); }
     .member-role { display: block; font-size: 0.68rem; color: var(--muted); font-weight: 600; margin-top: 1px; }
     @media (max-width: 960px) { .credits-grid-3 { grid-template-columns: 1fr; } .credit-cover-banner { grid-template-columns: 1fr; } }
 
@@ -1140,6 +1139,7 @@
     .credit-card:hover { transform: translateY(-3px); box-shadow: 0 10px 22px rgba(7, 89, 100, 0.10); }
     .credit-card.gold { border-left-color: var(--gold); }
     .credit-card.crimson { border-left-color: var(--crimson); }
+    .credit-card.indigo { border-left-color: #4f46e5; }
     .credit-card h3 { font-size: 0.9rem; font-weight: 800; color: var(--teal-dark); }
     .member-chips { display: flex; flex-wrap: wrap; gap: 6px; }
     .member-chip {
@@ -1219,7 +1219,7 @@
       </section>
 
       <div class="body-pad">
-        <!-- Phần 1: 3 Chuyên mục chính -->
+        <!-- Phần 1: 4 Chuyên mục chính -->
         <section aria-labelledby="catalog-heading">
           <div class="section-head">
             <h2 class="section-title" id="catalog-heading">
@@ -1321,7 +1321,7 @@
             <!-- CHUYÊN MỤC GÓC VĂN HÓA -->
             <article class="card" id="card-gvh">
               <div class="card-media">
-                <img src="./anh-bia-goc-van-hoa.jpg" alt="Ảnh bìa Góc văn hóa Lớp 10A11" class="card-zoomable" tabindex="0" role="button" style="object-position: center 35%;"
+                <img src="./anh-bia-goc-van-hoa.jpg?v=2" data-alt-src="./1000026454.jpg" style="object-position: center 32%;" alt="Ảnh bìa Góc văn hóa Lớp 10A11" class="card-zoomable" tabindex="0" role="button"
                   data-cap-vi="Góc văn hóa Lớp 10A11: STEM, Giải từng lấy, Bộ mẫu luyện viết & Kệ sách."
                   data-cap-zh="10A11班文化角：STEM、奖状、习字范本与图书角。" />
               </div>
@@ -1509,31 +1509,31 @@
               data-cap-vi="Ảnh bìa Ghi công – Tập thể Lớp 10A11, Trường THPT Trần Phú."
               data-cap-zh="致谢封面——陈富高中 10A11班集体。" />
             <div class="credit-cover-meta">
-              <h3><span class="lang-vi">Tập thể 3 Tổ – Lớp 10A11 &amp; Ban Truyền thông</span><span class="lang-zh" lang="zh-CN">10A11班三组团队与宣传部</span></h3>
-              <p><span class="lang-vi">Ghi nhận đóng góp của Tổ 1, Tổ 2 và Tổ 3 Lớp 10A11 cùng tư liệu từ Ban Truyền thông Trường THPT Trần Phú. Các thẻ <span class="member-chip hl" style="display:inline-block;padding:1px 7px;">✦ Nổi bật</span> đánh dấu thành viên có vai trò trọng tâm.</span><span class="lang-zh" lang="zh-CN">感谢10A11班第一、第二、第三组及陈富高中宣传部支持；高亮标签标示核心贡献成员。</span></p>
+              <h3><span class="lang-vi">Tập thể 4 Tổ – Lớp 10A11 &amp; Ban Truyền thông</span><span class="lang-zh" lang="zh-CN">10A11班四组全体成员与宣传部</span></h3>
+              <p><span class="lang-vi">Trân trọng ghi nhận sự chung tay của <strong>tất cả 45 thành viên thuộc Tổ 1, Tổ 2, Tổ 3 và Tổ 4</strong> Lớp 10A11 cùng tư liệu từ Ban Truyền thông Trường THPT Trần Phú. Mọi thành viên trong tập thể đều góp công xây dựng sản phẩm chung; các thẻ <span class="member-chip hl" style="display:inline-block;padding:1px 7px;flex:none;">✦ Nổi bật</span> ghi rõ phần việc chuyên trách.</span><span class="lang-zh" lang="zh-CN">衷心感谢10A11班第一至第四组全体45名成员的共同努力以及陈富高中宣传部的资料支持；每位成员皆为项目贡献力量，高亮标签标示专项负责任务。</span></p>
             </div>
           </div>
 
           <div class="credits-grid-3">
             <div class="credit-card">
-              <h3><span class="lang-vi">Tổ 1</span><span class="lang-zh" lang="zh-CN">第一组</span></h3>
+              <h3><span class="lang-vi">Tổ 1 (11 thành viên)</span><span class="lang-zh" lang="zh-CN">第一组（11人）</span></h3>
               <div class="member-chips">
+                <span class="member-chip hl">✦ Nguyễn Phương Thanh<span class="member-role">Tìm thông tin, làm góc văn hóa sáng tạo</span></span>
+                <span class="member-chip hl">✦ Chu Ngọc Hường<span class="member-role">Chỉnh sửa bố cục, làm video</span></span>
+                <span class="member-chip hl">✦ Phùng Khương Nam<span class="member-role">Tìm thông tin, làm góc văn hóa sáng tạo</span></span>
+                <span class="member-chip hl">✦ Trần Diễm Hằng<span class="member-role">Tìm thông tin, làm góc văn hóa sáng tạo</span></span>
                 <span class="member-chip">Tăng Minh Huy</span>
                 <span class="member-chip">Trần Thanh Sơn</span>
                 <span class="member-chip">Hoàng Quỳnh Anh</span>
                 <span class="member-chip">Phạm Minh Tuyền</span>
-                <span class="member-chip hl">✦ Nguyễn Phương Thanh<span class="member-role">Tìm thông tin, làm góc văn hóa sáng tạo</span></span>
-                <span class="member-chip hl">✦ Chu Ngọc Hường<span class="member-role">Chỉnh sửa bố cục, làm video</span></span>
                 <span class="member-chip">Hoàng Thành Đại</span>
-                <span class="member-chip hl">✦ Phùng Khương Nam<span class="member-role">Tìm thông tin, làm góc văn hóa sáng tạo</span></span>
                 <span class="member-chip">Trương Ngọc My</span>
                 <span class="member-chip">Vũ Thị Hân</span>
-                <span class="member-chip hl">✦ Trần Diễm Hằng<span class="member-role">Tìm thông tin, làm góc văn hóa sáng tạo</span></span>
               </div>
             </div>
 
             <div class="credit-card gold">
-              <h3><span class="lang-vi">Tổ 2</span><span class="lang-zh" lang="zh-CN">第二组</span></h3>
+              <h3><span class="lang-vi">Tổ 2 (12 thành viên)</span><span class="lang-zh" lang="zh-CN">第二组（12人）</span></h3>
               <div class="member-chips">
                 <span class="member-chip lead hl">✦ Phạm Đức Duy<span class="member-role">Số hóa, biên tập song ngữ, kỹ thuật web</span></span>
                 <span class="member-chip hl">✦ Bùi Thị Huyền Trang<span class="member-role">Viết kịch bản, hỗ trợ làm web</span></span>
@@ -1551,19 +1551,36 @@
             </div>
 
             <div class="credit-card crimson">
-              <h3><span class="lang-vi">Tổ 3</span><span class="lang-zh" lang="zh-CN">第三组</span></h3>
+              <h3><span class="lang-vi">Tổ 3 (11 thành viên)</span><span class="lang-zh" lang="zh-CN">第三组（11人）</span></h3>
               <div class="member-chips">
                 <span class="member-chip hl">✦ Thiện Hoàng Quân<span class="member-role">Tìm thông tin, làm góc văn hóa sáng tạo</span></span>
                 <span class="member-chip hl">✦ Đào Hà Linh<span class="member-role">Tìm thông tin, làm góc văn hóa sáng tạo</span></span>
-                <span class="member-chip">Nguyễn Thanh Nhàn</span>
                 <span class="member-chip hl">✦ Nguyễn Minh Tú<span class="member-role">Tìm thông tin, làm góc văn hóa sáng tạo</span></span>
                 <span class="member-chip hl">✦ Ngô Thị Diệu Thiện<span class="member-role">Tìm thông tin, làm góc văn hóa sáng tạo</span></span>
+                <span class="member-chip hl">✦ Trần Bảo Long<span class="member-role">Chỉnh sửa bố cục, làm video</span></span>
+                <span class="member-chip hl">✦ Nguyễn Thị Phương Nhi<span class="member-role">Chỉnh sửa bố cục, làm video</span></span>
+                <span class="member-chip">Nguyễn Thanh Nhàn</span>
                 <span class="member-chip">Nguyễn Thị Trà My</span>
                 <span class="member-chip">Lý Tố Uyên</span>
-                <span class="member-chip hl">✦ Trần Bảo Long<span class="member-role">Chỉnh sửa bố cục, làm video</span></span>
                 <span class="member-chip">Phạm Lâm Anh</span>
                 <span class="member-chip">Nguyễn Uy Vũ</span>
-                <span class="member-chip hl">✦ Nguyễn Thị Phương Nhi<span class="member-role">Chỉnh sửa bố cục, làm video</span></span>
+              </div>
+            </div>
+
+            <div class="credit-card indigo">
+              <h3><span class="lang-vi">Tổ 4 (11 thành viên)</span><span class="lang-zh" lang="zh-CN">第四组（11人）</span></h3>
+              <div class="member-chips">
+                <span class="member-chip hl">✦ Phạm Quốc Huy<span class="member-role">Tìm thông tin, làm góc văn hóa sáng tạo</span></span>
+                <span class="member-chip hl">✦ Đinh Nguyễn Hà Linh<span class="member-role">Tìm thông tin, làm góc văn hóa sáng tạo</span></span>
+                <span class="member-chip hl">✦ Ngô Quang Hưng<span class="member-role">Tìm thông tin, làm góc văn hóa sáng tạo</span></span>
+                <span class="member-chip hl">✦ Nguyễn Thùy Chi<span class="member-role">Tìm thông tin, làm góc văn hóa sáng tạo</span></span>
+                <span class="member-chip hl">✦ Nguyễn Minh Hằng<span class="member-role">Tìm thông tin, làm góc văn hóa sáng tạo</span></span>
+                <span class="member-chip hl">✦ Nguyễn Kiều Vy<span class="member-role">Tìm thông tin, làm góc văn hóa sáng tạo</span></span>
+                <span class="member-chip">Vũ Gia Huy</span>
+                <span class="member-chip">Nguyễn Thị Hoài Anh</span>
+                <span class="member-chip">Phạm Thị Hà Tuyên</span>
+                <span class="member-chip">Lăng Nhật Tùng</span>
+                <span class="member-chip">Nguyễn Tiến Dũng</span>
               </div>
             </div>
           </div>
@@ -1708,6 +1725,11 @@
     document.querySelectorAll("img").forEach((img) => {
       if (img.id === "card-img-21" || img.id === "lb-img") return;
       img.addEventListener("error", () => {
+        if (img.dataset.altSrc && !img.dataset.altTried) {
+          img.dataset.altTried = "1";
+          img.src = img.dataset.altSrc;
+          return;
+        }
         if (img.src !== FALLBACK_IMG_SVG) {
           img.src = FALLBACK_IMG_SVG;
         }
