@@ -55,11 +55,11 @@
     body[data-lang="both"] .sep-both::before { content: " • "; opacity: 0.65; }
     body[data-lang="both"] .sep-slash::before { content: " / "; opacity: 0.65; }
 
-    :where(a, button, video, [tabindex="0"]):focus-visible {
+    :where(a, button, video, iframe, [tabindex="0"]):focus-visible {
       outline: 2.5px solid var(--gold);
       outline-offset: 2px;
     }
-    .poster :where(a, button, video, [tabindex="0"]):focus-visible {
+    .poster :where(a, button, video, iframe, [tabindex="0"]):focus-visible {
       outline-color: var(--teal);
     }
 
@@ -670,57 +670,14 @@
       background: #0d2229;
       overflow: hidden;
     }
-    .video-player-box video {
+    .video-player-box video,
+    .video-player-box iframe {
       width: 100%;
       height: 100%;
+      border: 0;
       display: block;
       object-fit: contain;
       background: #0d2229;
-    }
-
-    .video-err-msg {
-      display: none;
-      position: absolute;
-      inset: 0;
-      padding: 16px;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      text-align: center;
-      font-size: 0.82rem;
-      color: #f1f5f9;
-      background: rgba(15, 47, 56, 0.95);
-      line-height: 1.5;
-    }
-    .video-err-msg.show { display: flex; }
-    .video-err-actions {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 8px;
-    }
-    .vid-action-btn {
-      touch-action: manipulation;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 36px;
-      padding: 6px 14px;
-      border-radius: 999px;
-      border: 1px solid rgba(255, 255, 255, 0.35);
-      background: rgba(255, 255, 255, 0.14);
-      color: #ffffff;
-      font-family: inherit;
-      font-size: 0.78rem;
-      font-weight: 700;
-      text-decoration: none;
-      cursor: pointer;
-    }
-    .vid-action-btn.primary {
-      background: linear-gradient(135deg, #ffd147 0%, #efa014 100%);
-      border-color: transparent;
-      color: #16222c;
     }
 
     .video-feature-foot {
@@ -1785,6 +1742,115 @@
         page-break-inside: avoid !important;
       }
     }
+
+    /* Clean minimal overrides (decluttered bright layout) */
+    .hub-card-body {
+      padding: 15px 18px 17px;
+      text-align: center;
+      justify-content: center;
+      flex: none;
+    }
+    .hub-card h3 {
+      font-size: 1.16rem;
+      font-weight: 800;
+      color: var(--teal-dark);
+      line-height: 1.32;
+    }
+    .hub-title-zh {
+      margin-top: 4px;
+      font-size: 0.92rem;
+    }
+    .detail-head-band {
+      padding: 16px 22px 15px;
+    }
+    .deities-note {
+      font-size: 0.82rem;
+      color: #3a5261;
+      line-height: 1.58;
+      padding: 0 2px;
+    }
+    .deities-note .zh-sub {
+      display: block;
+      margin-top: 4px;
+      padding-top: 0;
+      border-top: none;
+      color: var(--muted);
+    }
+    .deity-card {
+      justify-content: center;
+      padding: 11px 13px;
+    }
+    .message-banner {
+      background: linear-gradient(135deg, #f3fbfc 0%, #fffaf0 100%);
+      color: var(--teal-dark);
+      border-radius: 14px;
+      border: 1px solid #d5e5e7;
+      border-left: 4px solid var(--teal);
+      box-shadow: none;
+      padding: 18px 22px;
+      gap: 6px;
+    }
+    .message-banner blockquote {
+      font-size: clamp(0.95rem, 1.65vw, 1.06rem);
+      color: var(--teal-dark);
+      text-shadow: none;
+    }
+    .message-banner .msg-zh {
+      font-size: 0.85rem;
+      color: var(--muted);
+      line-height: 1.58;
+    }
+    body[data-lang="zh"] .message-banner .msg-zh {
+      font-size: clamp(0.96rem, 1.65vw, 1.08rem);
+      color: var(--teal-dark);
+    }
+    .video-err-msg {
+      display: none;
+      position: absolute;
+      inset: 0;
+      padding: 16px;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      text-align: center;
+      font-size: 0.82rem;
+      color: #f1f5f9;
+      background: rgba(15, 47, 56, 0.95);
+      line-height: 1.5;
+    }
+    .video-err-msg.show { display: flex; }
+    .video-err-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+    }
+    .vid-action-btn {
+      touch-action: manipulation;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 36px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .vid-action-btn.primary {
+      background: linear-gradient(135deg, #ffd147 0%, #efa014 100%);
+      border-color: transparent;
+      color: #16222c;
+    }
+    .hub-media {
+      margin-top: 6px;
+    }
   </style>
 </head>
 <body data-lang="both" data-view="hub">
@@ -1815,12 +1881,6 @@
     <main>
       <article class="poster" id="page-top">
         <header class="poster-hero">
-          <div class="badge-row">
-            <span class="pill">
-              <span class="lang-vi">Mục 2.1 • Phường Móng Cái 2</span>
-              <span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>板块 2.1 • 芒街2坊</span>
-            </span>
-          </div>
           <h1>
             <span class="lang-vi">Di Sản Văn Hóa Phường Móng Cái 2</span>
             <span class="hero-zh lang-zh" lang="zh-CN">芒街2坊本土文化遗产</span>
@@ -1839,9 +1899,6 @@
                 <span class="lang-vi">Chọn di sản để khám phá</span>
                 <span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>选择要浏览的遗产主题</span>
               </h2>
-              <span class="hub-count-pill">
-                <span class="lang-vi">2 mục</span><span class="lang-zh" lang="zh-CN"><span class="sep-slash"></span>2 个主题</span>
-              </span>
             </div>
 
             <div class="hub-grid">
@@ -1849,65 +1906,25 @@
               <a class="hub-card" href="#den-xa-tac" data-open-view="den-xa-tac">
                 <div class="hub-media">
                   <img src="./den-xa-tac.jpg" alt="Cổng tam quan Đền Xã Tắc" />
-                  <span class="hub-media-badge">
-                    ▶ <span class="lang-vi">Video 1:25 + 4 ảnh</span><span class="lang-zh" lang="zh-CN"><span class="sep-slash"></span>视频与4张实景图</span>
-                  </span>
                 </div>
                 <div class="hub-card-body">
-                  <div class="hub-card-top">
-                    <span class="hub-num">01</span>
-                    <span class="hub-tag">
-                      <span class="lang-vi">Di tích cấp Quốc gia (2020)</span><span class="lang-zh" lang="zh-CN"><span class="sep-slash"></span>国家级遗迹</span>
-                    </span>
-                  </div>
                   <h3>
                     <span class="lang-vi">Lễ hội Đền Xã Tắc</span>
                     <span class="hub-title-zh lang-zh" lang="zh-CN">社稷庙庙会</span>
                   </h3>
-                  <div class="hub-desc">
-                    <p class="lang-vi">Video song ngữ Việt – Trung kèm lịch sử, Tam vị thánh, nghi lễ và ý nghĩa cột mốc văn hóa biên cương.</p>
-                    <p class="hub-desc-zh lang-zh" lang="zh-CN">含越中双语短片、历史渊源、三位圣神、祭礼流程及边疆文化“界碑”意义。</p>
-                  </div>
-                  <div class="hub-meta">
-                    <span>📅 <span class="lang-vi">29/01 – 01/02 ÂL</span><span class="lang-zh" lang="zh-CN"><span class="sep-slash"></span>农历正月廿九至二月初一</span></span>
-                    <span>🎬 1:25</span>
-                  </div>
-                  <span class="hub-cta">
-                    <span class="lang-vi">Xem video &amp; thông tin</span><span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>查看视频与详情</span> <span aria-hidden="true">→</span>
-                  </span>
                 </div>
               </a>
 
-              <!-- THẺ 2: ĐÌNH VẠN NINH -->
+              <!-- THẺ 2: LỄ HỘI ĐÌNH VẠN NINH -->
               <a class="hub-card gold-theme" href="#dinh-van-ninh" data-open-view="dinh-van-ninh">
                 <div class="hub-media">
-                  <img src="./dinh-van-ninh-cong.jpg" alt="Cổng nghi môn Đình Vạn Ninh" style="object-position: center 45%;" />
-                  <span class="hub-media-badge">
-                    ▶ <span class="lang-vi">Video 1:29 + 3 ảnh</span><span class="lang-zh" lang="zh-CN"><span class="sep-slash"></span>视频与3张实景图</span>
-                  </span>
+                  <img src="./dinh-van-ninh-cong.jpg" alt="Cổng nghi môn Lễ hội Đình Vạn Ninh" style="object-position: center 45%;" />
                 </div>
                 <div class="hub-card-body">
-                  <div class="hub-card-top">
-                    <span class="hub-num">02</span>
-                    <span class="hub-tag">
-                      <span class="lang-vi">Di tích cấp tỉnh (2011)</span><span class="lang-zh" lang="zh-CN"><span class="sep-slash"></span>省级遗迹</span>
-                    </span>
-                  </div>
                   <h3>
-                    <span class="lang-vi">Đình Vạn Ninh</span>
-                    <span class="hub-title-zh lang-zh" lang="zh-CN">万宁亭</span>
+                    <span class="lang-vi">Lễ hội Đình Vạn Ninh</span>
+                    <span class="hub-title-zh lang-zh" lang="zh-CN">万宁亭庙会</span>
                   </h3>
-                  <div class="hub-desc">
-                    <p class="lang-vi">Kiến trúc chữ Đinh (丁), 32 cột gỗ, hệ thống 8 vị thần thờ tự, sắc phong và lễ hội dân gian đầu xuân.</p>
-                    <p class="hub-desc-zh lang-zh" lang="zh-CN">传统“丁”字形建筑、32根木柱、八位圣神敕封文物及春季传统庙会。</p>
-                  </div>
-                  <div class="hub-meta">
-                    <span>📅 <span class="lang-vi">10 – 11 tháng Giêng ÂL</span><span class="lang-zh" lang="zh-CN"><span class="sep-slash"></span>农历正月初十至十一</span></span>
-                    <span>🎬 1:29 • 🏛 ~200 m²</span>
-                  </div>
-                  <span class="hub-cta">
-                    <span class="lang-vi">Xem video &amp; thông tin</span><span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>查看视频与详情</span> <span aria-hidden="true">→</span>
-                  </span>
                 </div>
               </a>
             </div>
@@ -1921,7 +1938,7 @@
                 ← <span class="lang-vi">Quay lại danh sách mục 2.1</span><span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>返回 2.1 列表</span>
               </a>
               <a class="view-nav-btn alt" href="#dinh-van-ninh" data-open-view="dinh-van-ninh">
-                <span class="lang-vi">Xem Đình Vạn Ninh</span><span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>查看万宁亭</span> →
+                <span class="lang-vi">Xem Lễ hội Đình Vạn Ninh</span><span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>查看万宁亭庙会</span> →
               </a>
             </div>
 
@@ -1931,13 +1948,6 @@
                   <span class="lang-vi" id="xt-title-vi"></span>
                   <span class="sub-zh-head lang-zh" lang="zh-CN"><span class="sep-both"></span><span id="xt-title-zh"></span></span>
                 </h2>
-                <span class="rank-pill crimson">
-                  <span class="lang-vi">Di tích Quốc gia (2020)</span><span class="lang-zh" lang="zh-CN"><span class="sep-slash"></span>国家级遗迹（2020年）</span>
-                </span>
-                <p class="poster-section-sub">
-                  <span class="lang-vi" id="xt-sub-vi"></span>
-                  <span class="lang-zh" lang="zh-CN"><span class="sep-both"></span><span id="xt-sub-zh"></span></span>
-                </p>
               </header>
 
               <div class="detail-body">
@@ -1945,31 +1955,24 @@
                 <div class="video-feature-box">
                   <div class="video-feature-head">
                     <span class="video-feature-title">
-                      <span class="video-dot" aria-hidden="true"></span>
                       <span class="lang-vi">Video Lễ hội Đền Xã Tắc</span>
                       <span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>社稷庙庙会视频</span>
                     </span>
-                    <div class="video-tags-row">
-                      <span class="video-lang-tag">
-                        <span class="lang-vi">Song ngữ Việt – Trung</span><span class="lang-zh" lang="zh-CN"><span class="sep-slash"></span>越中双语字幕</span>
-                      </span>
-                      <span class="video-dur-tag">⏱ 1:25 HD</span>
-                    </div>
                   </div>
                   <div class="video-stage">
                     <div class="video-player-box">
                       <video id="xt-video" controls preload="metadata" playsinline src="./le-hoi-den-xa-tac.mp4" poster="./den-xa-tac.jpg" aria-label="Video Lễ hội Đền Xã Tắc song ngữ Việt – Trung"></video>
                       <div class="video-err-msg" id="xt-vid-err">
                         <div>
-                          <span class="lang-vi">Không tải được video (<code>./le-hoi-den-xa-tac.mp4</code>). Có thể do trình duyệt lưu bản cũ hoặc mạng chậm.</span>
-                          <span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>无法加载视频（<code>./le-hoi-den-xa-tac.mp4</code>），可能是缓存或网络波动。</span>
+                          <span class="lang-vi">Không tải được video (<code>./le-hoi-den-xa-tac.mp4</code>).</span>
+                          <span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>无法加载视频（<code>./le-hoi-den-xa-tac.mp4</code>）。</span>
                         </div>
                         <div class="video-err-actions">
                           <button type="button" class="vid-action-btn primary" id="xt-vid-retry">
                             ↻ <span class="lang-vi">Thử tải lại</span><span class="lang-zh" lang="zh-CN"><span class="sep-slash"></span>重试</span>
                           </button>
                           <a class="vid-action-btn" href="./le-hoi-den-xa-tac.mp4" target="_blank" rel="noopener noreferrer">
-                            ↗ <span class="lang-vi">Mở video trực tiếp</span><span class="lang-zh" lang="zh-CN"><span class="sep-slash"></span>直接打开</span>
+                            ↗ <span class="lang-vi">Mở trực tiếp</span><span class="lang-zh" lang="zh-CN"><span class="sep-slash"></span>直接打开</span>
                           </a>
                         </div>
                       </div>
@@ -1979,9 +1982,6 @@
                     <span>
                       <span class="lang-vi">Nguồn ảnh trong video: Cổng TTĐT phường Móng Cái 1</span><span class="lang-zh" lang="zh-CN"><span class="sep-slash"></span>视频图源：芒街1坊电子门户网站</span>
                     </span>
-                    <a class="video-direct-link" href="./le-hoi-den-xa-tac.mp4" target="_blank" rel="noopener noreferrer">
-                      ↗ <span class="lang-vi">Mở trực tiếp</span><span class="lang-zh" lang="zh-CN"><span class="sep-slash"></span>直链观看</span>
-                    </a>
                   </div>
                 </div>
 
@@ -1990,27 +1990,10 @@
                   <figure class="photo-card">
                     <div class="photo-frame">
                       <img id="xt-img" src="./den-xa-tac.jpg" alt="Cổng tam quan Đền Xã Tắc, Móng Cái, Quảng Ninh" class="zoomable-img" tabindex="0" role="button" aria-label="Phóng to hình ảnh Đền Xã Tắc / 放大查看社稷庙图片" />
-                      <span class="zoom-hint" aria-hidden="true">
-                        🔍 <span class="lang-vi">Phóng to</span><span class="lang-zh" lang="zh-CN"><span class="sep-slash"></span>放大</span>
-                      </span>
                     </div>
                     <figcaption class="photo-cap">
                       <span class="lang-vi" id="xt-cap-vi"></span><span class="lang-zh" lang="zh-CN"><span class="sep-both"></span><span id="xt-cap-zh"></span></span>
                     </figcaption>
-                    <div class="mini-stats" aria-label="Mốc nổi bật Đền Xã Tắc">
-                      <div class="mini-stat">
-                        <strong>2005</strong>
-                        <span><span class="lang-vi">Cấp tỉnh</span><span class="lang-zh" lang="zh-CN"><span class="sep-slash"></span>省级遗迹</span></span>
-                      </div>
-                      <div class="mini-stat gold">
-                        <strong>2018</strong>
-                        <span><span class="lang-vi">Phục dựng lễ</span><span class="lang-zh" lang="zh-CN"><span class="sep-slash"></span>恢复庙会</span></span>
-                      </div>
-                      <div class="mini-stat crimson">
-                        <strong>2020</strong>
-                        <span><span class="lang-vi">Cấp Quốc gia</span><span class="lang-zh" lang="zh-CN"><span class="sep-slash"></span>国家级</span></span>
-                      </div>
-                    </div>
                   </figure>
 
                   <section class="fact-box crimson" aria-labelledby="xt-fact-heading">
@@ -2019,7 +2002,6 @@
                         <span class="lang-vi">Thông tin khái quát</span>
                         <span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>遗产基本信息</span>
                       </h3>
-                      <span class="fact-badge">10A11</span>
                     </div>
                     <div class="fact-list">
                       <div class="fact-item">
@@ -2098,9 +2080,6 @@
                         <span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>社稷庙年度传统庙会</span>
                       </h3>
                     </div>
-                    <span class="fest-date-pill">
-                      <span class="lang-vi">29/01 – 01/02 ÂL</span><span class="lang-zh" lang="zh-CN"><span class="sep-slash"></span>农历正月廿九至二月初一</span>
-                    </span>
                   </div>
                   <div class="fest-grid">
                     <div class="fest-panel">
@@ -2110,7 +2089,6 @@
                       </h4>
                       <p class="lang-vi" id="xt-ritual-vi"></p>
                       <p class="zh-sub lang-zh" id="xt-ritual-zh" lang="zh-CN"></p>
-                      <div class="festival-games" id="xt-ritual-chips"></div>
                     </div>
                     <div class="fest-panel play">
                       <h4>
@@ -2124,11 +2102,6 @@
 
                   <!-- Trích dẫn bài viết chính thống Cổng TTĐT TP Móng Cái (20/02/2023) -->
                   <div class="quote-feature">
-                    <div class="quote-head">
-                      <span class="quote-badge">
-                        <span class="lang-vi">Trích dẫn tư liệu (20/02/2023)</span><span class="lang-zh" lang="zh-CN"><span class="sep-slash"></span>官方报道摘录</span>
-                      </span>
-                    </div>
                     <blockquote class="quote-text-vi lang-vi" id="xt-quote-vi"></blockquote>
                     <p class="quote-text-zh lang-zh" id="xt-quote-zh" lang="zh-CN"></p>
                     <div class="quote-src-row" id="xt-quote-src"></div>
@@ -2145,9 +2118,6 @@
                         <span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>社稷庙庙会实景图集</span>
                       </h3>
                     </div>
-                    <span class="gallery-count-pill">
-                      <span class="lang-vi">3 ảnh • Chạm để phóng to</span><span class="lang-zh" lang="zh-CN"><span class="sep-slash"></span>3张 • 点击放大</span>
-                    </span>
                   </div>
                   <div class="xt-gallery-grid" id="xt-gallery"></div>
                 </section>
@@ -2165,10 +2135,6 @@
                 </section>
 
                 <section class="message-banner">
-                  <div class="msg-label">
-                    <span class="lang-vi">Thông điệp gìn giữ &amp; phát huy di sản</span>
-                    <span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>传承与保护寄语</span>
-                  </div>
                   <blockquote class="lang-vi" id="xt-msg-vi"></blockquote>
                   <div class="msg-zh lang-zh" id="xt-msg-zh" lang="zh-CN"></div>
                 </section>
@@ -2193,13 +2159,6 @@
                   <span class="lang-vi" id="poster-title-vi"></span>
                   <span class="sub-zh-head lang-zh" lang="zh-CN"><span class="sep-both"></span><span id="poster-title-zh"></span></span>
                 </h2>
-                <span class="rank-pill">
-                  <span class="lang-vi">Di tích cấp tỉnh (2011)</span><span class="lang-zh" lang="zh-CN"><span class="sep-slash"></span>省级遗迹（2011年）</span>
-                </span>
-                <p class="poster-section-sub">
-                  <span class="lang-vi" id="poster-sub-vi"></span>
-                  <span class="lang-zh" lang="zh-CN"><span class="sep-both"></span><span id="poster-sub-zh"></span></span>
-                </p>
               </header>
 
               <div class="detail-body">
@@ -2207,31 +2166,24 @@
                 <div class="video-feature-box gold-accent">
                   <div class="video-feature-head">
                     <span class="video-feature-title">
-                      <span class="video-dot" aria-hidden="true"></span>
                       <span class="lang-vi">Video Lễ hội Đình Vạn Ninh</span>
                       <span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>万宁亭庙会视频</span>
                     </span>
-                    <div class="video-tags-row">
-                      <span class="video-lang-tag">
-                        <span class="lang-vi">Song ngữ Việt – Trung</span><span class="lang-zh" lang="zh-CN"><span class="sep-slash"></span>越中双语字幕</span>
-                      </span>
-                      <span class="video-dur-tag">⏱ 1:29 HD</span>
-                    </div>
                   </div>
                   <div class="video-stage">
                     <div class="video-player-box">
                       <video id="dvn-video" controls preload="metadata" playsinline src="./le-hoi-dinh-van-ninh.mp4" poster="./dinh-van-ninh-cong.jpg" aria-label="Video Lễ hội Đình Vạn Ninh song ngữ Việt – Trung"></video>
                       <div class="video-err-msg" id="dvn-vid-err">
                         <div>
-                          <span class="lang-vi">Không tải được video (<code>./le-hoi-dinh-van-ninh.mp4</code>). Có thể do trình duyệt lưu bản cũ hoặc mạng chậm.</span>
-                          <span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>无法加载视频（<code>./le-hoi-dinh-van-ninh.mp4</code>），可能是缓存或网络波动。</span>
+                          <span class="lang-vi">Không tải được video (<code>./le-hoi-dinh-van-ninh.mp4</code>).</span>
+                          <span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>无法加载视频（<code>./le-hoi-dinh-van-ninh.mp4</code>）。</span>
                         </div>
                         <div class="video-err-actions">
                           <button type="button" class="vid-action-btn primary" id="dvn-vid-retry">
                             ↻ <span class="lang-vi">Thử tải lại</span><span class="lang-zh" lang="zh-CN"><span class="sep-slash"></span>重试</span>
                           </button>
                           <a class="vid-action-btn" href="./le-hoi-dinh-van-ninh.mp4" target="_blank" rel="noopener noreferrer">
-                            ↗ <span class="lang-vi">Mở video trực tiếp</span><span class="lang-zh" lang="zh-CN"><span class="sep-slash"></span>直接打开</span>
+                            ↗ <span class="lang-vi">Mở trực tiếp</span><span class="lang-zh" lang="zh-CN"><span class="sep-slash"></span>直接打开</span>
                           </a>
                         </div>
                       </div>
@@ -2239,11 +2191,8 @@
                   </div>
                   <div class="video-feature-foot">
                     <span>
-                      <span class="lang-vi">Video: 10A11 sưu tầm &amp; biên tập • Ảnh bìa: </span><span class="lang-zh" lang="zh-CN">视频：10A11班整理 • 封面图源：</span><a class="src-link" href="https://mongcai.gov.vn/vi-vn/tin/le-hoi-dinh-van-ninh--p0-c58053-n702042" target="_blank" rel="noopener noreferrer"><span class="lang-vi">Cổng TTĐT Móng Cái</span><span class="lang-zh" lang="zh-CN">芒街电子门户网</span> ↗</a>
+                      <span class="lang-vi">Video: Lớp 10A11 sưu tầm &amp; biên tập</span><span class="lang-zh" lang="zh-CN">视频：10A11班收集整理</span>
                     </span>
-                    <a class="video-direct-link" href="./le-hoi-dinh-van-ninh.mp4" target="_blank" rel="noopener noreferrer">
-                      ↗ <span class="lang-vi">Mở trực tiếp</span><span class="lang-zh" lang="zh-CN"><span class="sep-slash"></span>直链观看</span>
-                    </a>
                   </div>
                 </div>
 
@@ -2251,28 +2200,11 @@
                   <figure class="photo-card">
                     <div class="photo-frame">
                       <img id="h-img" src="./dinh-van-ninh-cong.jpg" alt="Cổng nghi môn Đình Vạn Ninh" class="zoomable-img" tabindex="0" role="button" aria-label="Phóng to hình ảnh Đình Vạn Ninh / 放大查看万宁亭图片" />
-                      <span class="zoom-hint" aria-hidden="true">
-                        🔍 <span class="lang-vi">Phóng to</span><span class="lang-zh" lang="zh-CN"><span class="sep-slash"></span>放大</span>
-                      </span>
                     </div>
                     <figcaption class="photo-cap">
                       <span class="lang-vi" id="h-cap-vi"></span><span class="lang-zh" lang="zh-CN"><span class="sep-both"></span><span id="h-cap-zh"></span></span>
                       <span class="photo-cap-src"><span class="lang-vi">Nguồn ảnh: </span><span class="lang-zh" lang="zh-CN">图源：</span><a class="src-link" href="https://mongcai.gov.vn/vi-vn/tin/le-hoi-dinh-van-ninh--p0-c58053-n702042" target="_blank" rel="noopener noreferrer"><span class="lang-vi">Cổng TTĐT Móng Cái (mongcai.gov.vn)</span><span class="lang-zh" lang="zh-CN">芒街电子门户网（mongcai.gov.vn）</span> ↗</a></span>
                     </figcaption>
-                    <div class="mini-stats" aria-label="Thông số nổi bật Đình Vạn Ninh">
-                      <div class="mini-stat">
-                        <strong>~200 m²</strong>
-                        <span><span class="lang-vi">Diện tích</span><span class="lang-zh" lang="zh-CN"><span class="sep-slash"></span>占地</span></span>
-                      </div>
-                      <div class="mini-stat gold">
-                        <strong>32</strong>
-                        <span><span class="lang-vi">Cột gỗ</span><span class="lang-zh" lang="zh-CN"><span class="sep-slash"></span>木柱</span></span>
-                      </div>
-                      <div class="mini-stat">
-                        <strong>8</strong>
-                        <span><span class="lang-vi">Vị thần</span><span class="lang-zh" lang="zh-CN"><span class="sep-slash"></span>圣神</span></span>
-                      </div>
-                    </div>
                   </figure>
 
                   <section class="fact-box" aria-labelledby="fact-heading">
@@ -2281,7 +2213,6 @@
                         <span class="lang-vi">Thông tin khái quát</span>
                         <span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>遗产基本信息</span>
                       </h3>
-                      <span class="fact-badge">10A11</span>
                     </div>
                     <div class="fact-list">
                       <div class="fact-item">
@@ -2332,7 +2263,7 @@
                     </div>
                     <p class="lang-vi" id="h-arch-vi"></p>
                     <p class="zh-sub lang-zh" id="h-arch-zh" lang="zh-CN"></p>
-                    <div class="specs-row" id="h-arch-specs"></div>
+                    
                   </section>
                 </div>
 
@@ -2345,16 +2276,13 @@
                         <span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>供奉神系（八位圣神）与敕封文物</span>
                       </h3>
                     </div>
-                    <div class="deities-legend">
-                      <span class="decree-tag temple">
-                        <span class="lang-vi">Sắc vua Tự Đức tại đình (4 vị)</span><span class="lang-zh" lang="zh-CN"><span class="sep-slash"></span>嗣德帝敕封藏于亭内（4位）</span>
-                      </span>
-                      <span class="decree-tag hannom">
-                        <span class="lang-vi">Lưu giữ tại Viện Hán Nôm (4 vị)</span><span class="lang-zh" lang="zh-CN"><span class="sep-slash"></span>藏于汉喃研究院（4位）</span>
-                      </span>
-                    </div>
+
                   </div>
                   <div class="deities-grid" id="h-deities"></div>
+                  <p class="deities-note">
+                    <span class="lang-vi">Sắc phong của vua Tự Đức cho Lý Thường Kiệt, Thiền sư Không Lộ, Thiền sư Giác Hải và Hưng Đạo Vương Trần Quốc Tuấn hiện lưu giữ tại đình; sắc phong các vị còn lại lưu giữ tại Viện Hán Nôm.</span>
+                    <span class="zh-sub lang-zh" lang="zh-CN">嗣德帝赐予李常杰、空路禅师、觉海禅师及兴道王陈国峻的敕封现存亭内；其余各位神明的敕封现存汉喃研究院。</span>
+                  </p>
                   <div class="altars-row" id="h-altars"></div>
                 </section>
 
@@ -2367,9 +2295,6 @@
                         <span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>万宁亭传统庙会</span>
                       </h3>
                     </div>
-                    <span class="fest-date-pill">
-                      <span class="lang-vi">10 – 11 tháng Giêng ÂL</span><span class="lang-zh" lang="zh-CN"><span class="sep-slash"></span>农历正月初十至十一</span>
-                    </span>
                   </div>
                   <div class="fest-grid">
                     <div class="fest-panel">
@@ -2387,7 +2312,6 @@
                       </h4>
                       <p class="lang-vi" id="h-fest-vi"></p>
                       <p class="zh-sub lang-zh" id="h-fest-zh" lang="zh-CN"></p>
-                      <div class="festival-games" id="h-games"></div>
                     </div>
                   </div>
                 </section>
@@ -2398,13 +2322,10 @@
                     <div class="sec-title-row">
                       <span class="sec-num gold">05</span>
                       <h3 id="dvn-gallery-heading">
-                        <span class="lang-vi">Hình ảnh Đình Vạn Ninh &amp; Lễ hội</span>
-                        <span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>万宁亭与庙会实景图集</span>
+                        <span class="lang-vi">Hình ảnh Lễ hội Đình Vạn Ninh</span>
+                        <span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>万宁亭庙会实景图集</span>
                       </h3>
                     </div>
-                    <span class="gallery-count-pill">
-                      <span class="lang-vi">3 ảnh • Chạm để phóng to</span><span class="lang-zh" lang="zh-CN"><span class="sep-slash"></span>3张 • 点击放大</span>
-                    </span>
                   </div>
                   <div class="xt-gallery-grid" id="dvn-gallery"></div>
                   <div class="gallery-src-foot" id="dvn-gallery-src"></div>
@@ -2422,10 +2343,6 @@
                 </section>
 
                 <section class="message-banner">
-                  <div class="msg-label">
-                    <span class="lang-vi">Thông điệp gìn giữ &amp; phát huy di sản</span>
-                    <span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>传承与保护寄语</span>
-                  </div>
                   <blockquote class="lang-vi" id="h-msg-vi"></blockquote>
                   <div class="msg-zh lang-zh" id="h-msg-zh" lang="zh-CN"></div>
                 </section>
@@ -2562,8 +2479,8 @@
           main: false
         }
       ],
-      ritualVi: "Tổ chức vào hai ngày 29/01 và 01/02 Âm lịch (năm 2023 diễn ra 19–20/02/2023). Nổi bật với lễ cấp thủy lấy nước tại ngã ba Soáy Nguồn rước về đền ngày 29/01 ÂL và đoàn rước nghênh thần du Xuân kéo dài hàng cây số ngày chính hội 01/02 ÂL.",
-      ritualZh: "每年农历正月廿九至二月初一举行（2023年为2月19日至20日）。正月廿九在 Soáy Nguồn 三岔河口取水迎回庙中，二月初一正会迎神游春队伍绵延数公里。",
+      ritualVi: "Tổ chức vào hai ngày 29/01 và 01/02 Âm lịch (năm 2023 diễn ra 19–20/02/2023) với các nghi thức truyền thống: lễ cấp thủy tại ngã ba Soáy Nguồn ngày 29/01 ÂL, lễ mộc dục, lễ nghênh thần du Xuân kéo dài hàng cây số ngày chính hội 01/02 ÂL, lễ an vị, lễ tế Xã Tắc và dâng lễ vật.",
+      ritualZh: "每年农历正月廿九至二月初一举行（2023年为2月19日至20日），依次举行取水礼（正月廿九于 Soáy Nguồn 三岔河口取水）、沐浴礼、迎神游春礼（二月初一正会队伍绵延数公里）、安位礼、社稷祭礼及各地献礼。",
       rituals: [
         { vi: "Lễ cấp thủy", zh: "取水礼" },
         { vi: "Lễ mộc dục", zh: "沐浴礼" },
@@ -2609,8 +2526,8 @@
     // =========================================================================
     const HERITAGE_DATA = {
       isFinalized: true,
-      titleVi: "Đình Vạn Ninh",
-      titleZh: "万宁亭",
+      titleVi: "Lễ hội Đình Vạn Ninh",
+      titleZh: "万宁亭庙会",
       subtitleVi: "Di tích Lịch sử – Văn hóa cấp tỉnh (2011) • Di sản văn hóa cộng đồng vùng biển đảo Móng Cái",
       subtitleZh: "省级历史文化遗迹（2011年）• 芒街传统村社信仰与民俗文化地标",
       photoSrc: "./dinh-van-ninh-cong.jpg",
@@ -2678,14 +2595,14 @@
         { vi: "20 cột quân Ø35 cm", zh: "20根檐柱 Ø35cm", gold: false }
       ],
       deities: [
-        { vi: "Lý Thường Kiệt", zh: "李常杰", roleVi: "Thành hoàng làng", roleZh: "村城隍（主神）", main: true, decree: "temple" },
-        { vi: "Thiền sư Không Lộ", zh: "空路禅师", roleVi: "Thần phối thờ", roleZh: "合祀圣神", main: false, decree: "temple" },
-        { vi: "Thiền sư Giác Hải", zh: "觉海禅师", roleVi: "Thần phối thờ", roleZh: "合祀圣神", main: false, decree: "temple" },
-        { vi: "Hưng Đạo Vương Trần Quốc Tuấn", zh: "兴道王陈国峻", roleVi: "Thần phối thờ", roleZh: "合祀圣神", main: false, decree: "temple" },
-        { vi: "Vua Trần Nhân Tông", zh: "陈仁宗", roleVi: "Thần phối thờ", roleZh: "合祀圣神", main: false, decree: "hannom" },
-        { vi: "Tướng quân Phạm Ngũ Lão", zh: "范五老将军", roleVi: "Thần phối thờ", roleZh: "合祀圣神", main: false, decree: "hannom" },
-        { vi: "Tướng quân Yết Kiêu", zh: "歇骄将军", roleVi: "Thần phối thờ", roleZh: "合祀圣神", main: false, decree: "hannom" },
-        { vi: "Vua Lê Thái Tổ", zh: "黎太祖", roleVi: "Thần phối thờ", roleZh: "合祀圣神", main: false, decree: "hannom" }
+        { vi: "Lý Thường Kiệt", zh: "李常杰", main: true },
+        { vi: "Thiền sư Không Lộ", zh: "空路禅师", main: false },
+        { vi: "Thiền sư Giác Hải", zh: "觉海禅师", main: false },
+        { vi: "Hưng Đạo Vương Trần Quốc Tuấn", zh: "兴道王陈国峻", main: false },
+        { vi: "Vua Trần Nhân Tông", zh: "陈仁宗", main: false },
+        { vi: "Tướng quân Phạm Ngũ Lão", zh: "范五老将军", main: false },
+        { vi: "Tướng quân Yết Kiêu", zh: "歇骄将军", main: false },
+        { vi: "Vua Lê Thái Tổ", zh: "黎太祖", main: false }
       ],
       altars: [
         {
@@ -2705,8 +2622,8 @@
       ],
       ritualVi: "Lễ hội diễn ra vào ngày mùng 10 và 11 tháng Giêng Âm lịch hằng năm. Điểm nhấn trang nghiêm nhất là nghi lễ rước thần từ khu vực Đồng Hà (còn gọi là gồ Nghênh thần) về đình theo đúng nghi lễ truyền thống, mang đậm nét văn hóa đặc trưng của cư dân Vạn Ninh.",
       ritualZh: "每年农历正月初十、十一举行传统庙会。其中最具代表性的庄严仪式，是依古礼自同河区“迎神坡”（gồ Nghênh thần）迎神回亭，展现万宁居民独特的海滨村社民俗文化。",
-      festVi: "Bên cạnh phần lễ thành kính, phần hội diễn ra sôi nổi với nhiều trò chơi dân gian gắn kết cộng đồng làng xã, thu hút đông đảo người dân địa phương và du khách tham quan dịp đầu xuân.",
-      festZh: "除庄重的祭典外，节庆活动同样丰富热闹，多项传统民俗游戏凝聚社区情感，吸引众多当地居民与新春游客前来参与。",
+      festVi: "Bên cạnh phần lễ thành kính, phần hội diễn ra sôi nổi với nhiều trò chơi dân gian như nhảy bao bố, bịt mắt bắt vịt, bịt mắt đập niêu, kéo co, đá bóng…, thu hút đông đảo người dân địa phương và du khách tham quan dịp đầu xuân.",
+      festZh: "除庄重的祭典外，节庆活动同样丰富热闹，设有跳麻袋、蒙眼抓鸭、蒙眼敲瓦罐、拔河、足球赛等传统民俗游戏，吸引众多当地居民与新春游客前来参与。",
       games: [
         { vi: "Nhảy bao bố", zh: "跳麻袋" },
         { vi: "Bịt mắt bắt vịt", zh: "蒙眼抓鸭" },
@@ -2734,8 +2651,8 @@
           zh: "获评省级历史文化遗迹，彰显深厚的历史与社区文化价值。"
         }
       ],
-      messageVi: "“Từ bến thủy quân thời Lý đến ngôi đình giữ hồn làng xã hôm nay — tuổi trẻ 10A11 trân trọng, gìn giữ và lan tỏa giá trị Đình Vạn Ninh cùng di sản quê hương Móng Cái.”",
-      messageZh: "“从李朝水军集结之地到今日守护乡情的古亭——10A11班青年珍视、传承并向世界弘扬万宁亭及芒街家乡文化遗产。”"
+      messageVi: "“Từ bến thủy quân thời Lý đến lễ hội giữ hồn làng xã hôm nay — tuổi trẻ 10A11 trân trọng, gìn giữ và lan tỏa giá trị Lễ hội Đình Vạn Ninh cùng di sản quê hương Móng Cái.”",
+      messageZh: "“从李朝水军集结之地到今日守护乡情的传统庙会——10A11班青年珍视、传承并向世界弘扬万宁亭庙会及芒街家乡文化遗产。”"
     };
 
     const PLACEHOLDER_SVG = "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(
@@ -2767,8 +2684,6 @@
     // ---- Đổ dữ liệu Đền Xã Tắc ----
     document.getElementById("xt-title-vi").textContent = XATAC_DATA.titleVi;
     document.getElementById("xt-title-zh").textContent = XATAC_DATA.titleZh;
-    document.getElementById("xt-sub-vi").textContent = XATAC_DATA.subtitleVi;
-    document.getElementById("xt-sub-zh").textContent = XATAC_DATA.subtitleZh;
 
     const xtImg = document.getElementById("xt-img");
     xtImg.src = XATAC_DATA.photoSrc;
@@ -2797,7 +2712,6 @@
       <div class="deity-card${d.main ? " main-deity" : ""}">
         <div>
           <div class="deity-name-vi"><span class="lang-vi">${escapeHtml(d.vi)}</span><span class="deity-name-zh lang-zh" lang="zh-CN">${escapeHtml(d.zh)}</span></div>
-          <div class="deity-role"><span class="lang-vi">${escapeHtml(d.roleVi)}</span><span class="lang-zh" lang="zh-CN"><span class="sep-slash"></span>${escapeHtml(d.roleZh)}</span></div>
           <div class="deity-note">
             <span class="lang-vi">${escapeHtml(d.noteVi)}</span>
             <span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>${escapeHtml(d.noteZh)}</span>
@@ -2810,12 +2724,6 @@
     document.getElementById("xt-ritual-zh").textContent = XATAC_DATA.ritualZh;
     document.getElementById("xt-fest-vi").textContent = XATAC_DATA.festVi;
     document.getElementById("xt-fest-zh").textContent = XATAC_DATA.festZh;
-    document.getElementById("xt-ritual-chips").innerHTML = XATAC_DATA.rituals.map((r) => `
-      <span class="ritual-chip">
-        <span class="lang-vi">${escapeHtml(r.vi)}</span><span class="lang-zh" lang="zh-CN"><span class="sep-slash"></span>${escapeHtml(r.zh)}</span>
-      </span>
-    `).join("");
-
     document.getElementById("xt-quote-vi").textContent = XATAC_DATA.quoteVi;
     document.getElementById("xt-quote-zh").textContent = XATAC_DATA.quoteZh;
     document.getElementById("xt-quote-src").innerHTML =
@@ -2829,9 +2737,6 @@
         <div class="xt-gal-frame">
           <img src="${escapeHtml(g.src)}" alt="${escapeHtml(g.titleVi)}" class="zoomable-img" tabindex="0" role="button" style="object-position: ${escapeHtml(g.pos || "center center")};"
             data-cap-vi="${escapeHtml(g.capVi)}" data-cap-zh="${escapeHtml(g.capZh)}" />
-          <span class="zoom-hint" aria-hidden="true">
-            🔍 <span class="lang-vi">Phóng to</span><span class="lang-zh" lang="zh-CN"><span class="sep-slash"></span>放大</span>
-          </span>
         </div>
         <figcaption class="xt-gal-cap">
           <div class="xt-gal-title">
@@ -2862,7 +2767,7 @@
     document.getElementById("xt-msg-vi").textContent = XATAC_DATA.messageVi;
     document.getElementById("xt-msg-zh").textContent = XATAC_DATA.messageZh;
 
-    // Xử lý trình phát video Đền Xã Tắc (nút thử lại bỏ cache, ẩn lỗi khi video tải xong)
+    // Trình phát video MP4 cục bộ (Đền Xã Tắc)
     const xtVideo = document.getElementById("xt-video");
     const xtVidErr = document.getElementById("xt-vid-err");
     const xtVidRetry = document.getElementById("xt-vid-retry");
@@ -2884,8 +2789,6 @@
     // ---- Đổ dữ liệu Đình Vạn Ninh ----
     document.getElementById("poster-title-vi").textContent = HERITAGE_DATA.titleVi;
     document.getElementById("poster-title-zh").textContent = HERITAGE_DATA.titleZh;
-    document.getElementById("poster-sub-vi").textContent = HERITAGE_DATA.subtitleVi;
-    document.getElementById("poster-sub-zh").textContent = HERITAGE_DATA.subtitleZh;
 
     const dvnImg = document.getElementById("h-img");
     dvnImg.src = HERITAGE_DATA.photoSrc;
@@ -2911,30 +2814,12 @@
     document.getElementById("h-history-zh").textContent = HERITAGE_DATA.historyZh;
     document.getElementById("h-arch-vi").textContent = HERITAGE_DATA.archVi;
     document.getElementById("h-arch-zh").textContent = HERITAGE_DATA.archZh;
-    document.getElementById("h-arch-specs").innerHTML = HERITAGE_DATA.archSpecs.map((s) => `
-      <span class="spec-pill${s.gold ? " gold" : ""}">
-        <span class="lang-vi">${escapeHtml(s.vi)}</span><span class="lang-zh" lang="zh-CN"><span class="sep-slash"></span>${escapeHtml(s.zh)}</span>
-      </span>
-    `).join("");
 
-    document.getElementById("h-deities").innerHTML = HERITAGE_DATA.deities.map((d) => {
-      const isTemple = d.decree === "temple";
-      const tagVi = isTemple ? "Sắc tại đình" : "Viện Hán Nôm";
-      const tagZh = isTemple ? "亭内藏敕" : "汉喃院藏敕";
-      return `
-        <div class="deity-card${d.main ? " main-deity" : ""}">
-          <div>
-            <div class="deity-name-vi"><span class="lang-vi">${escapeHtml(d.vi)}</span><span class="deity-name-zh lang-zh" lang="zh-CN">${escapeHtml(d.zh)}</span></div>
-            <div class="deity-role"><span class="lang-vi">${escapeHtml(d.roleVi)}</span><span class="lang-zh" lang="zh-CN"><span class="sep-slash"></span>${escapeHtml(d.roleZh)}</span></div>
-          </div>
-          <div class="deity-foot">
-            <span class="decree-tag ${isTemple ? "temple" : "hannom"}">
-              <span class="lang-vi">${tagVi}</span><span class="lang-zh" lang="zh-CN"><span class="sep-slash"></span>${tagZh}</span>
-            </span>
-          </div>
-        </div>
-      `;
-    }).join("");
+    document.getElementById("h-deities").innerHTML = HERITAGE_DATA.deities.map((d) => `
+      <div class="deity-card${d.main ? " main-deity" : ""}">
+        <div class="deity-name-vi"><span class="lang-vi">${escapeHtml(d.vi)}</span><span class="deity-name-zh lang-zh" lang="zh-CN">${escapeHtml(d.zh)}</span></div>
+      </div>
+    `).join("");
 
     document.getElementById("h-altars").innerHTML = HERITAGE_DATA.altars.map((a) => `
       <div class="altar-card${a.side === "west" ? " west" : ""}">
@@ -2948,12 +2833,6 @@
     document.getElementById("h-ritual-zh").textContent = HERITAGE_DATA.ritualZh;
     document.getElementById("h-fest-vi").textContent = HERITAGE_DATA.festVi;
     document.getElementById("h-fest-zh").textContent = HERITAGE_DATA.festZh;
-    document.getElementById("h-games").innerHTML = HERITAGE_DATA.games.map((g) => `
-      <span class="game-chip">
-        <span class="lang-vi">${escapeHtml(g.vi)}</span><span class="lang-zh" lang="zh-CN"><span class="sep-slash"></span>${escapeHtml(g.zh)}</span>
-      </span>
-    `).join("");
-
     document.getElementById("h-timeline").innerHTML = HERITAGE_DATA.timeline.map((item, idx) => `
       <div class="tl-item">
         <div class="tl-head">
@@ -2971,9 +2850,6 @@
           <img src="${escapeHtml(g.src)}" alt="${escapeHtml(g.titleVi)}" class="zoomable-img" tabindex="0" role="button" style="object-position: ${escapeHtml(g.pos || "center center")};"
             data-cap-vi="${escapeHtml(g.capVi)}" data-cap-zh="${escapeHtml(g.capZh)}"
             data-src-url="${escapeHtml(g.srcUrl || "")}" data-src-label-vi="${escapeHtml(g.srcLabelVi || "")}" data-src-label-zh="${escapeHtml(g.srcLabelZh || "")}" />
-          <span class="zoom-hint" aria-hidden="true">
-            🔍 <span class="lang-vi">Phóng to</span><span class="lang-zh" lang="zh-CN"><span class="sep-slash"></span>放大</span>
-          </span>
         </div>
         <figcaption class="xt-gal-cap">
           <div class="xt-gal-title">
@@ -2996,7 +2872,7 @@
       `<span class="lang-vi">Cổng TTĐT Móng Cái (mongcai.gov.vn) — Lễ hội Đình Vạn Ninh</span>` +
       `<span class="lang-zh" lang="zh-CN"><span class="sep-slash"></span>芒街电子门户网——万宁亭庙会</span> ↗</a>`;
 
-    // Xử lý trình phát video Đình Vạn Ninh
+    // Trình phát video MP4 cục bộ (Lễ hội Đình Vạn Ninh)
     const dvnVideo = document.getElementById("dvn-video");
     const dvnVidErr = document.getElementById("dvn-vid-err");
     const dvnVidRetry = document.getElementById("dvn-vid-retry");
@@ -3037,13 +2913,9 @@
 
     function showView(viewKey, shouldScroll) {
       const target = VIEW_MAP[viewKey] ? viewKey : "hub";
-      // Tạm dừng video khi rời màn hình tương ứng để không phát tiếng nền
-      if (target !== "den-xa-tac" && xtVideo && !xtVideo.paused) {
-        xtVideo.pause();
-      }
-      if (target !== "dinh-van-ninh" && dvnVideo && !dvnVideo.paused) {
-        dvnVideo.pause();
-      }
+      // Tạm dừng video khi rời màn hình tương ứng
+      if (target !== "den-xa-tac" && xtVideo && !xtVideo.paused) xtVideo.pause();
+      if (target !== "dinh-van-ninh" && dvnVideo && !dvnVideo.paused) dvnVideo.pause();
       Object.keys(VIEW_MAP).forEach((k) => {
         VIEW_MAP[k].classList.toggle("is-active", k === target);
       });
@@ -3053,8 +2925,8 @@
         printLabelVi.textContent = "In / Lưu PDF Đền Xã Tắc";
         printLabelZh.textContent = "打印 / 导出社稷庙 PDF";
       } else if (target === "dinh-van-ninh") {
-        printLabelVi.textContent = "In / Lưu PDF Đình Vạn Ninh";
-        printLabelZh.textContent = "打印 / 导出万宁亭 PDF";
+        printLabelVi.textContent = "In / Lưu PDF Lễ hội Đình Vạn Ninh";
+        printLabelZh.textContent = "打印 / 导出万宁亭庙会 PDF";
       } else {
         printLabelVi.textContent = "In / Lưu PDF trang này";
         printLabelZh.textContent = "打印 / 导出 PDF";

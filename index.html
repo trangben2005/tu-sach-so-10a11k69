@@ -64,14 +64,14 @@
     body[data-lang="both"] .sep-both::before { content: " • "; opacity: 0.65; }
     body[data-lang="both"] .sep-slash::before { content: " / "; opacity: 0.65; }
 
-    :where(a, button, video, [tabindex="0"]):focus-visible {
+    :where(a, button, video, iframe, [tabindex="0"]):focus-visible {
       outline: 2.5px solid var(--gold);
       outline-offset: 2px;
     }
     .panel :where(a, button, [tabindex="0"]):focus-visible {
       outline-color: var(--teal);
     }
-    .hero :where(a, button, video, [tabindex="0"]):focus-visible {
+    .hero :where(a, button, video, iframe, [tabindex="0"]):focus-visible {
       outline-color: var(--gold-soft);
     }
 
@@ -318,10 +318,36 @@
 
     .video-badge-bar {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 6px;
       padding: 0 4px;
+    }
+    .video-bar-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .video-open-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      font-size: 0.68rem;
+      font-weight: 800;
+      color: var(--teal-dark);
+      background: #e6f5f7;
+      border: 1px solid #b5dfe4;
+      padding: 2px 9px;
+      border-radius: 999px;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+    .video-open-link:hover {
+      background: #d0eef2;
+      border-color: var(--teal);
     }
 
     .video-badge {
@@ -362,27 +388,15 @@
       border: 1px solid #cfe2e5;
     }
 
-    .video-frame video {
+    .video-frame video,
+    .video-frame iframe {
       width: 100%;
       height: 100%;
+      border: 0;
       display: block;
       object-fit: contain;
       background: #0d2229;
     }
-
-    .video-fallback {
-      display: none;
-      position: absolute;
-      inset: 0;
-      padding: 16px;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      font-size: 0.8rem;
-      color: #e2e8f0;
-      background: #0f2f38;
-    }
-    .video-fallback.show { display: flex; }
 
     /* Nội dung chính thoáng gọn */
     .body-pad {
@@ -868,6 +882,20 @@
         font-size: 0.73rem;
       }
     }
+
+    .video-fallback {
+      display: none;
+      position: absolute;
+      inset: 0;
+      padding: 16px;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      font-size: 0.8rem;
+      color: #e2e8f0;
+      background: #0f2f38;
+    }
+    .video-fallback.show { display: flex; }
   </style>
 </head>
 <body data-lang="both">
@@ -920,11 +948,9 @@
           <div class="hero-video-card">
             <div class="video-badge-bar">
               <span class="video-badge">
-                <span class="video-dot" aria-hidden="true"></span>
                 <span class="lang-vi">Video giới thiệu</span>
                 <span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>宣传短片</span>
               </span>
-              <span class="video-tag">HD 16:9</span>
             </div>
             <div class="video-frame">
               <video id="hero-video" controls preload="metadata" playsinline aria-label="Video giới thiệu Tủ sách số Lớp 10A11">
@@ -962,19 +988,13 @@
               </div>
               <div class="card-body">
                 <div class="card-content">
-                  <div class="card-top">
-                    <span class="num-badge">2.1</span>
-                    <span class="status ready" id="status-21">
-                      <span class="lang-vi">2 Video + Ảnh tư liệu</span><span class="lang-zh" lang="zh-CN"><span class="sep-slash"></span>双视频与图集</span>
-                    </span>
-                  </div>
                   <h3>
                     <span class="lang-vi">Di sản Phường Móng Cái 2</span>
                     <span class="card-title-zh lang-zh" lang="zh-CN">芒街2坊本土文化遗产</span>
                   </h3>
                   <div class="card-desc">
-                    <p class="lang-vi">Video &amp; tư liệu song ngữ về <strong>Lễ hội Đền Xã Tắc</strong> và <strong>Đình Vạn Ninh</strong>.</p>
-                    <p class="card-desc-zh lang-zh" lang="zh-CN"><strong>社稷庙庙会</strong>与<strong>万宁亭</strong>双语视频及实景图文资料。</p>
+                    <p class="lang-vi">Lễ hội Đền Xã Tắc và Lễ hội Đình Vạn Ninh.</p>
+                    <p class="card-desc-zh lang-zh" lang="zh-CN">社稷庙庙会与万宁亭庙会。</p>
                   </div>
                   <p class="card-note">
                     <span class="lang-vi">Ảnh bìa</span><span class="lang-zh" lang="zh-CN"><span class="sep-slash"></span>图源</span>:
@@ -982,7 +1002,7 @@
                   </p>
                 </div>
                 <a class="action-btn amber" id="btn-21" href="./di-san-mong-cai-2.html">
-                  <span class="lang-vi">Xem mục 2.1</span><span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>查看 2.1</span> <span aria-hidden="true">→</span>
+                  <span class="lang-vi">Xem di sản</span><span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>查看遗产</span> <span aria-hidden="true">→</span>
                 </a>
               </div>
             </article>
@@ -996,19 +1016,13 @@
               </div>
               <div class="card-body">
                 <div class="card-content">
-                  <div class="card-top">
-                    <span class="num-badge">2.2</span>
-                    <span class="status ready" id="status-22">
-                      <span class="lang-vi">Đã hoàn thiện</span><span class="lang-zh" lang="zh-CN"><span class="sep-slash"></span>已完成</span>
-                    </span>
-                  </div>
                   <h3>
                     <span class="lang-vi">“Quảng Ninh trong mắt em”</span>
                     <span class="card-title-zh lang-zh" lang="zh-CN">《我眼中的广宁》双语学习卡</span>
                   </h3>
                   <div class="card-desc">
-                    <p class="lang-vi"><strong>5 Postcard</strong> song ngữ, <strong>20 từ vựng Pinyin</strong> + <strong>4 mẫu câu</strong> có phát âm và <strong>6 câu trắc nghiệm</strong>.</p>
-                    <p class="card-desc-zh lang-zh" lang="zh-CN"><strong>5张学习明信片</strong>、<strong>20个拼音词</strong> + <strong>4组朗读句型</strong>及<strong>6道互动测验</strong>。</p>
+                    <p class="lang-vi">Postcard song ngữ, từ vựng Pinyin và trắc nghiệm.</p>
+                    <p class="card-desc-zh lang-zh" lang="zh-CN">双语明信片、拼音词汇与互动测验。</p>
                   </div>
                   <p class="card-note">
                     <span class="lang-vi">Nguồn</span><span class="lang-zh" lang="zh-CN"><span class="sep-slash"></span>来源</span>:
@@ -1035,19 +1049,13 @@
               </div>
               <div class="card-body">
                 <div class="card-content">
-                  <div class="card-top">
-                    <span class="num-badge">2.3</span>
-                    <span class="status ready" id="status-23">
-                      <span class="lang-vi">Đã xuất bản</span><span class="lang-zh" lang="zh-CN"><span class="sep-slash"></span>已发布</span>
-                    </span>
-                  </div>
                   <h3>
                     <span class="lang-vi">Sách ảnh: “Quảng Ninh Vươn Mình”</span>
                     <span class="card-title-zh lang-zh" lang="zh-CN">电子画册：《广宁：迈向璀璨未来》</span>
                   </h3>
                   <div class="card-desc">
-                    <p class="lang-vi">Sách lật 9 trang song ngữ của <strong>Tổ 2</strong>: tranh vẽ tay, di sản Móng Cái và cảm nhận tiểu thuyết <em>Vùng mỏ</em>.</p>
-                    <p class="card-desc-zh lang-zh" lang="zh-CN"><strong>第二组</strong>9页双语翻页画册：原创手绘、芒街遗迹与《矿区》书评。</p>
+                    <p class="lang-vi">Sách lật 9 trang song ngữ của Tổ 2.</p>
+                    <p class="card-desc-zh lang-zh" lang="zh-CN">第二组9页双语翻页电子画册。</p>
                   </div>
                   <p class="card-note">
                     <span class="lang-vi">Thực hiện: Tổ 2 – Lớp 10A11 (12 thành viên).</span>
@@ -1055,7 +1063,7 @@
                   </p>
                 </div>
                 <a class="action-btn primary" id="btn-23" href="https://trangben2005.github.io/ebook-quang-ninh-10a11./" target="_blank" rel="noopener noreferrer">
-                  <span class="lang-vi">Đọc sách điện tử</span><span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>阅读画册</span> <span aria-hidden="true">↗</span>
+                  <span class="lang-vi">Đọc sách</span><span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>阅读画册</span> <span aria-hidden="true">↗</span>
                 </a>
               </div>
             </article>
@@ -1318,12 +1326,7 @@
       });
     });
 
-    const ITEM_21_FINALIZED = true;
-    if (ITEM_21_FINALIZED) {
-      const s21 = document.getElementById("status-21");
-      s21.classList.remove("draft");
-      s21.classList.add("ready");
-    }
+
 
     // Lightbox
     const lightbox = document.getElementById("lightbox");
