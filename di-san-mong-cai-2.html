@@ -1851,6 +1851,69 @@
     .hub-media {
       margin-top: 6px;
     }
+
+    /* Cập nhật 3 thẻ cân đối & tông xanh ngọc cho Hát nhà tơ – Hát, múa cửa đình */
+    .hub-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+    .hub-card.teal-theme::before {
+      background: linear-gradient(90deg, #16b5c4 0%, #0a7e8a 100%);
+    }
+    .hub-card.teal-theme:hover {
+      border-color: #8ccbd2;
+      box-shadow: 0 20px 42px rgba(11, 143, 156, 0.20);
+    }
+    .view-nav-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .detail-frame.teal-edge {
+      border-color: #b8dde1;
+    }
+    .detail-frame.teal-edge .detail-head-band {
+      background:
+        radial-gradient(circle at 90% 18%, rgba(20, 176, 190, 0.22) 0%, transparent 45%),
+        linear-gradient(125deg, #eef9fa 0%, #fffdf6 60%, #e7f6f7 100%);
+      border-bottom-color: var(--teal);
+    }
+    .detail-frame.teal-edge .sub-zh-head {
+      color: #07636e;
+    }
+    .festival-gallery-box.teal-accent {
+      border-top-color: var(--teal);
+    }
+    .festival-gallery-box.teal-accent .sec-title-row h3 {
+      color: var(--teal-dark);
+    }
+    .festival-gallery-box.teal-accent .xt-gal-item:hover {
+      border-color: #8ccbd2;
+      box-shadow: 0 12px 24px rgba(7, 89, 100, 0.12);
+    }
+    .fest-panel.teal-note {
+      border-color: #c5e3e6;
+      border-left-color: var(--teal);
+      background: #f5fbfc;
+    }
+    .fest-panel.teal-note h4 {
+      color: var(--teal-dark);
+    }
+    @media (max-width: 940px) {
+      .hub-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    }
+    @media (max-width: 640px) {
+      .hub-grid { grid-template-columns: 1fr; gap: 15px; }
+      .view-nav-group { width: 100%; }
+      .view-nav-group .view-nav-btn { flex: 1 1 100%; }
+    }
+    @media print {
+      .hub-grid { grid-template-columns: repeat(3, 1fr) !important; gap: 10px !important; }
+    }
+    body[data-view="hat-nha-to"] #print-btn {
+      display: none !important;
+    }
   </style>
 </head>
 <body data-lang="both" data-view="hub">
@@ -1927,8 +1990,21 @@
                   </h3>
                 </div>
               </a>
+
+              <!-- THẺ 3: HÁT NHÀ TƠ – HÁT, MÚA CỬA ĐÌNH -->
+              <a class="hub-card teal-theme" href="#hat-nha-to" data-open-view="hat-nha-to">
+                <div class="hub-media">
+                  <img src="./hat-nha-to-mua-nen.jpg" alt="Biểu diễn múa dâng nến hoa sen trong Hát nhà tơ – Hát, múa cửa đình" style="object-position: center 22%;" />
+                </div>
+                <div class="hub-card-body">
+                  <h3>
+                    <span class="lang-vi">Hát nhà tơ – Hát, múa cửa đình</span>
+                    <span class="hub-title-zh lang-zh" lang="zh-CN">家丝曲 – 亭门歌舞</span>
+                  </h3>
+                </div>
+              </a>
             </div>
-            <!-- Muốn thêm di sản thứ 3: sao chép 1 thẻ hub-card vào .hub-grid và thêm 1 khối sub-view tương ứng bên dưới -->
+            <!-- Muốn thêm di sản thứ 4: sao chép 1 thẻ hub-card vào .hub-grid và thêm 1 khối sub-view tương ứng bên dưới -->
           </section>
 
           <!-- ==================== MÀN HÌNH 2: CHI TIẾT LỄ HỘI ĐỀN XÃ TẮC ==================== -->
@@ -1937,9 +2013,14 @@
               <a class="view-nav-btn" href="#hub" data-open-view="hub">
                 ← <span class="lang-vi">Quay lại danh sách mục 2.1</span><span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>返回 2.1 列表</span>
               </a>
-              <a class="view-nav-btn alt" href="#dinh-van-ninh" data-open-view="dinh-van-ninh">
-                <span class="lang-vi">Xem Lễ hội Đình Vạn Ninh</span><span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>查看万宁亭庙会</span> →
-              </a>
+              <div class="view-nav-group">
+                <a class="view-nav-btn alt" href="#dinh-van-ninh" data-open-view="dinh-van-ninh">
+                  <span class="lang-vi">Xem Lễ hội Đình Vạn Ninh</span><span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>查看万宁亭庙会</span> →
+                </a>
+                <a class="view-nav-btn" href="#hat-nha-to" data-open-view="hat-nha-to">
+                  <span class="lang-vi">Xem Hát nhà tơ</span><span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>查看家丝曲</span> →
+                </a>
+              </div>
             </div>
 
             <section class="detail-frame crimson-edge">
@@ -2148,9 +2229,14 @@
               <a class="view-nav-btn" href="#hub" data-open-view="hub">
                 ← <span class="lang-vi">Quay lại danh sách mục 2.1</span><span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>返回 2.1 列表</span>
               </a>
-              <a class="view-nav-btn alt" href="#den-xa-tac" data-open-view="den-xa-tac">
-                ← <span class="lang-vi">Xem Lễ hội Đền Xã Tắc</span><span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>查看社稷庙庙会</span>
-              </a>
+              <div class="view-nav-group">
+                <a class="view-nav-btn alt" href="#den-xa-tac" data-open-view="den-xa-tac">
+                  ← <span class="lang-vi">Xem Lễ hội Đền Xã Tắc</span><span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>查看社稷庙庙会</span>
+                </a>
+                <a class="view-nav-btn" href="#hat-nha-to" data-open-view="hat-nha-to">
+                  <span class="lang-vi">Xem Hát nhà tơ</span><span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>查看家丝曲</span> →
+                </a>
+              </div>
             </div>
 
             <section class="detail-frame" id="dinh-van-ninh-section">
@@ -2345,6 +2431,157 @@
                 <section class="message-banner">
                   <blockquote class="lang-vi" id="h-msg-vi"></blockquote>
                   <div class="msg-zh lang-zh" id="h-msg-zh" lang="zh-CN"></div>
+                </section>
+              </div>
+            </section>
+          </section>
+
+          <!-- ==================== MÀN HÌNH 4: CHI TIẾT HÁT NHÀ TƠ – HÁT, MÚA CỬA ĐÌNH ==================== -->
+          <section class="sub-view" id="view-hat-nha-to" aria-labelledby="hnt-heading">
+            <div class="view-nav-bar">
+              <a class="view-nav-btn" href="#hub" data-open-view="hub">
+                ← <span class="lang-vi">Quay lại danh sách mục 2.1</span><span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>返回 2.1 列表</span>
+              </a>
+              <div class="view-nav-group">
+                <a class="view-nav-btn alt" href="#den-xa-tac" data-open-view="den-xa-tac">
+                  ← <span class="lang-vi">Xem Lễ hội Đền Xã Tắc</span><span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>查看社稷庙庙会</span>
+                </a>
+                <a class="view-nav-btn alt" href="#dinh-van-ninh" data-open-view="dinh-van-ninh">
+                  ← <span class="lang-vi">Xem Lễ hội Đình Vạn Ninh</span><span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>查看万宁亭庙会</span>
+                </a>
+              </div>
+            </div>
+
+            <section class="detail-frame teal-edge" id="hat-nha-to-section">
+              <header class="detail-head-band">
+                <h2 id="hnt-heading">
+                  <span class="lang-vi" id="hnt-title-vi"></span>
+                  <span class="sub-zh-head lang-zh" lang="zh-CN"><span class="sep-both"></span><span id="hnt-title-zh"></span></span>
+                </h2>
+              </header>
+
+              <div class="detail-body">
+                <div class="main-grid">
+                  <figure class="photo-card">
+                    <div class="photo-frame">
+                      <img id="hnt-img" src="./hat-nha-to-mua-nen.jpg" alt="Biểu diễn múa dâng nến hoa sen trong Hát nhà tơ – Hát, múa cửa đình" class="zoomable-img" tabindex="0" role="button" style="object-position: center 22%;" aria-label="Phóng to hình ảnh Hát nhà tơ / 放大查看家丝曲图片" />
+                    </div>
+                    <figcaption class="photo-cap">
+                      <span class="lang-vi" id="hnt-cap-vi"></span><span class="lang-zh" lang="zh-CN"><span class="sep-both"></span><span id="hnt-cap-zh"></span></span>
+                      <span class="photo-cap-src"><span class="lang-vi">Nguồn ảnh: </span><span class="lang-zh" lang="zh-CN">图源：</span><a class="src-link" href="https://mongcai.gov.vn/vi-vn/tin/hat-nha-to--hat-mua-cua-dinh--loai-hinh-nghe-thuat-doc-dao-tai-le-hoi-dinh-van-ninh-p0-c0-n672272" target="_blank" rel="noopener noreferrer"><span class="lang-vi">Cổng TTĐT Móng Cái (mongcai.gov.vn)</span><span class="lang-zh" lang="zh-CN">芒街电子门户网（mongcai.gov.vn）</span> ↗</a></span>
+                    </figcaption>
+                  </figure>
+
+                  <section class="fact-box" aria-labelledby="hnt-fact-heading">
+                    <div class="fact-head">
+                      <h3 id="hnt-fact-heading">
+                        <span class="lang-vi">Thông tin khái quát</span>
+                        <span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>遗产基本信息</span>
+                      </h3>
+                    </div>
+                    <div class="fact-list">
+                      <div class="fact-item">
+                        <span class="fact-label"><span class="lang-vi">Địa bàn</span><span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>所在地</span></span>
+                        <span id="hnt-location"></span>
+                      </div>
+                      <div class="fact-item">
+                        <span class="fact-label"><span class="lang-vi">Danh hiệu</span><span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>遗产级别</span></span>
+                        <span id="hnt-type"></span>
+                      </div>
+                      <div class="fact-item">
+                        <span class="fact-label"><span class="lang-vi">Nguồn gốc</span><span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>历史渊源</span></span>
+                        <span id="hnt-origin"></span>
+                      </div>
+                      <div class="fact-item">
+                        <span class="fact-label"><span class="lang-vi">Không gian biểu diễn</span><span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>表演空间</span></span>
+                        <span id="hnt-space"></span>
+                      </div>
+                      <div class="fact-item">
+                        <span class="fact-label"><span class="lang-vi">Đơn vị thực hiện</span><span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>创作单位</span></span>
+                        <span class="lang-vi">Chi đoàn Lớp 10A11 – Trường THPT Trần Phú</span>
+                        <span class="lang-zh sub-zh" lang="zh-CN">陈富高中 10A11班团支部</span>
+                      </div>
+                      <div class="fact-item">
+                        <span class="fact-label"><span class="lang-vi">Nguồn tư liệu &amp; ảnh</span><span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>参考来源</span></span>
+                        <span id="hnt-source"></span>
+                      </div>
+                    </div>
+                  </section>
+                </div>
+
+                <div class="section-grid">
+                  <section class="info-card">
+                    <div class="sec-title-row">
+                      <span class="sec-num">01</span>
+                      <h3>
+                        <span class="lang-vi">Lịch sử &amp; không gian diễn xướng</span>
+                        <span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>历史渊源与表演空间</span>
+                      </h3>
+                    </div>
+                    <p class="lang-vi" id="hnt-history-vi"></p>
+                    <p class="zh-sub lang-zh" id="hnt-history-zh" lang="zh-CN"></p>
+                  </section>
+
+                  <section class="info-card gold">
+                    <div class="sec-title-row">
+                      <span class="sec-num gold">02</span>
+                      <h3>
+                        <span class="lang-vi">Nghi thức &amp; tính kỷ luật biểu diễn</span>
+                        <span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>表演礼仪与艺术规范</span>
+                      </h3>
+                    </div>
+                    <p class="lang-vi" id="hnt-ritual-vi"></p>
+                    <p class="zh-sub lang-zh" id="hnt-ritual-zh" lang="zh-CN"></p>
+                  </section>
+                </div>
+
+                <section class="festival-box" aria-labelledby="hnt-content-heading">
+                  <div class="festival-head">
+                    <div class="sec-title-row">
+                      <span class="sec-num crimson">03</span>
+                      <h3 id="hnt-content-heading">
+                        <span class="lang-vi">Trình tự &amp; nội dung lời ca</span>
+                        <span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>演唱流程与唱词内涵</span>
+                      </h3>
+                    </div>
+                  </div>
+                  <div class="fest-grid">
+                    <div class="fest-panel">
+                      <h4>
+                        <span class="lang-vi">Mở đầu — Lời hát chúc thần</span>
+                        <span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>开场祝神歌</span>
+                      </h4>
+                      <p class="lang-vi" id="hnt-opening-vi"></p>
+                      <p class="zh-sub lang-zh" id="hnt-opening-zh" lang="zh-CN"></p>
+                    </div>
+                    <div class="fest-panel teal-note">
+                      <h4>
+                        <span class="lang-vi">Nội dung ca ngợi &amp; giáo dục đạo đức</span>
+                        <span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>颂扬与教化内涵</span>
+                      </h4>
+                      <p class="lang-vi" id="hnt-theme-vi"></p>
+                      <p class="zh-sub lang-zh" id="hnt-theme-zh" lang="zh-CN"></p>
+                    </div>
+                  </div>
+                </section>
+
+                <section class="festival-gallery-box teal-accent" aria-labelledby="hnt-gallery-heading">
+                  <div class="gallery-head">
+                    <div class="sec-title-row">
+                      <span class="sec-num">04</span>
+                      <h3 id="hnt-gallery-heading">
+                        <span class="lang-vi">Hình ảnh Hát nhà tơ – Hát, múa cửa đình</span>
+                        <span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>家丝曲 – 亭门歌舞实景图集</span>
+                      </h3>
+                    </div>
+                  </div>
+                  <div class="xt-gallery-grid" id="hnt-gallery"></div>
+                  <div class="gallery-src-foot" id="hnt-gallery-src"></div>
+                </section>
+
+                <section class="message-banner">
+                  <blockquote class="lang-vi" id="hnt-msg-vi"></blockquote>
+                  <div class="msg-zh lang-zh" id="hnt-msg-zh" lang="zh-CN"></div>
                 </section>
               </div>
             </section>
@@ -2902,12 +3139,153 @@
     document.getElementById("h-msg-vi").textContent = HERITAGE_DATA.messageVi;
     document.getElementById("h-msg-zh").textContent = HERITAGE_DATA.messageZh;
 
-    // ---- Điều hướng 3 màn hình trong Mục 2.1 (hỗ trợ nút Back trên điện thoại & URL hash) ----
+    // =========================================================================
+    // DỮ LIỆU MỤC 03: HÁT NHÀ TƠ – HÁT, MÚA CỬA ĐÌNH (HATNHATO_DATA)
+    // =========================================================================
+    const HATNHATO_DATA = {
+      titleVi: "Hát nhà tơ – Hát, múa cửa đình",
+      titleZh: "家丝曲 – 亭门歌舞",
+      photoSrc: "./hat-nha-to-mua-nen.jpg",
+      photoCapVi: "Các đào hát trong trang phục truyền thống thực hiện điệu múa dâng nến hoa sen trong không gian đình làng.",
+      photoCapZh: "身着传统服饰的歌女在村亭内表演莲花灯献舞。",
+      locationVi: "Phường Móng Cái 2, tỉnh Quảng Ninh (trước 01/07/2025 thuộc xã Vạn Ninh, TP Móng Cái)",
+      locationZh: "广宁省芒街2坊（2025年7月1日前属原芒街市万宁社）",
+      typeVi: "Di sản văn hóa phi vật thể cấp Quốc gia",
+      typeZh: "国家级非物质文化遗产",
+      originVi: "Khoảng thế kỷ XIII (thời nhà Lý), bắt nguồn từ ca trù Việt Nam",
+      originZh: "约始于13世纪（李朝时期），源自越南歌筹（Ca trù）",
+      spaceVi: "Đình làng trong ngày hội đầu Xuân (bảo tồn đặc sắc tại Lễ hội Đình Vạn Ninh)",
+      spaceZh: "新春庙会期间的村亭（在万宁亭庙会中完整保留）",
+      sourceLabel: "Cổng TTĐT Móng Cái — Hát nhà tơ – Hát, múa cửa đình (mongcai.gov.vn)",
+      sourceLabelZh: "芒街电子门户网——家丝曲 – 亭门歌舞（mongcai.gov.vn）",
+      sourceUrl: "https://mongcai.gov.vn/vi-vn/tin/hat-nha-to--hat-mua-cua-dinh--loai-hinh-nghe-thuat-doc-dao-tai-le-hoi-dinh-van-ninh-p0-c0-n672272",
+      historyVi: "Hát nhà tơ – Hát, múa cửa đình tồn tại từ khoảng thế kỷ XIII, thời nhà Lý, và Vạn Ninh là một trong những cái nôi của loại hình nghệ thuật này. Bắt nguồn từ ca trù Việt Nam, không gian biểu diễn chỉ diễn ra tại các đình làng trong ngày hội đầu Xuân. Ngày nay, nghệ thuật đã được công nhận là Di sản văn hóa phi vật thể cấp Quốc gia và vẫn được bảo tồn với những nét độc đáo riêng có tại Lễ hội Đình Vạn Ninh.",
+      historyZh: "家丝曲 – 亭门歌舞约存在自13世纪李朝时期，万宁是该艺术形式的重要发源地之一。它源自越南歌筹（Ca trù），仅在新春庙会期间于村亭内举行演出。如今，该艺术已获评国家级非物质文化遗产，并在万宁亭庙会中延续着独特风貌。",
+      ritualVi: "Hát nhà tơ – hát, múa cửa đình có các điệu múa dâng hương, dâng hoa, dâng nến lên các vị thần cùng những bài hát mang đậm yếu tố tâm linh. Vì là loại hình diễn xướng trước thần thánh và các vị anh hùng dân tộc nên việc biểu diễn mang tính kỷ luật cao: các đào hát không chỉ hát hay, múa dẻo mà còn phải kết hợp nhuần nhuyễn, ăn ý với các loại nhạc cụ.",
+      ritualZh: "家丝曲 – 亭门歌舞包括向神明献香、献花、献灯的舞蹈，配合富有庄严灵性色彩的唱腔。由于是在神灵与民族英雄面前演艺，表演具有高度纪律性：歌女不仅需唱腔优美、舞姿柔美，还须与各类乐器默契配合。",
+      openingVi: "Mở đầu buổi trình diễn là những câu hát chúc thần — như lời chào trang trọng của người hát gửi đến thần linh ngự tại đình.",
+      openingZh: "演出以“祝神歌”开场，宛如歌者向亭中神明致以庄重的问候。",
+      themeVi: "Tiếp đó, các đào hát trình bày những làn điệu ca ngợi các vị anh hùng dân tộc, những người có công với nước, với làng; đề cao lòng trung của bề tôi với vua, răn dạy về đạo đức, lòng thủy chung, khuyên bảo con cái về đạo hiếu và tình làng nghĩa xóm…",
+      themeZh: "随后，歌女吟唱赞颂民族英雄及护国安民先贤的曲目，弘扬忠君爱国精神，劝诫修德重义、矢志忠诚，教导子女孝顺父母、睦邻友善……",
+      gallery: [
+        {
+          src: "./hat-nha-to-mua-nen.jpg",
+          pos: "center 22%",
+          titleVi: "Múa dâng nến hoa sen",
+          titleZh: "莲花灯献舞",
+          descVi: "Các đào hát trong áo dài truyền thống cầm nến hoa sen hành lễ trước ban thờ đình.",
+          descZh: "身着五彩传统长衫的歌女手捧莲花烛灯于亭中虔诚献舞。",
+          capVi: "Điệu múa dâng nến hoa sen trong Hát nhà tơ – Hát, múa cửa đình (phường Móng Cái 2).",
+          capZh: "家丝曲 – 亭门歌舞中的莲花灯献舞（广宁省芒街2坊）。",
+          srcUrl: "https://mongcai.gov.vn/vi-vn/tin/hat-nha-to--hat-mua-cua-dinh--loai-hinh-nghe-thuat-doc-dao-tai-le-hoi-dinh-van-ninh-p0-c0-n672272",
+          srcLabelVi: "Cổng TTĐT Móng Cái",
+          srcLabelZh: "芒街电子门户网"
+        },
+        {
+          src: "./hat-nha-to-go-phach.jpg",
+          pos: "center 28%",
+          titleVi: "Gõ phách giữ nhịp",
+          titleZh: "击拍板伴奏",
+          descVi: "Nghệ nhân ngồi trên chiếu hoa cầm phách gỗ phối nhịp ăn ý cùng tiếng hát và nhạc cụ.",
+          descZh: "艺人席坐花席手持木拍板，与歌声和乐器严密契合。",
+          capVi: "Các đào hát gõ phách gỗ giữ nhịp trong buổi biểu diễn Hát nhà tơ – Hát, múa cửa đình.",
+          capZh: "家丝曲 – 亭门歌舞演出中的木拍板击节。",
+          srcUrl: "https://mongcai.gov.vn/vi-vn/tin/hat-nha-to--hat-mua-cua-dinh--loai-hinh-nghe-thuat-doc-dao-tai-le-hoi-dinh-van-ninh-p0-c0-n672272",
+          srcLabelVi: "Cổng TTĐT Móng Cái",
+          srcLabelZh: "芒街电子门户网"
+        },
+        {
+          src: "./hat-nha-to-trong-hat.jpg",
+          pos: "center 30%",
+          titleVi: "Đánh trống & hát cửa đình",
+          titleZh: "击鼓与亭门献唱",
+          descVi: "Tiếng trống trang nghiêm mở nhịp cho đội hát dâng những khúc chúc thần trước cửa đình.",
+          descZh: "庄重鼓点引吭，歌队整齐列队献唱祝神曲目。",
+          capVi: "Đánh trống và đội hát biểu diễn tại không gian đình làng trong lễ hội đầu Xuân.",
+          capZh: "新春庙会村亭内的击鼓与亭门献唱现场。",
+          srcUrl: "https://mongcai.gov.vn/vi-vn/tin/hat-nha-to--hat-mua-cua-dinh--loai-hinh-nghe-thuat-doc-dao-tai-le-hoi-dinh-van-ninh-p0-c0-n672272",
+          srcLabelVi: "Cổng TTĐT Móng Cái",
+          srcLabelZh: "芒街电子门户网"
+        }
+      ],
+      messageVi: "“Mặc dù trải qua bao biến động thăng trầm của lịch sử, xã hội nhưng Hát nhà tơ – Hát, múa cửa đình vẫn duy trì, phát triển trong dòng chảy lịch sử và văn hóa, góp phần giữ gìn Di sản văn hóa phi vật thể cấp Quốc gia cho thế hệ mai sau.”",
+      messageZh: "“虽历经历史与社会的风雨变迁，家丝曲 – 亭门歌舞依然在历史与文化长河中延续发展，为后世守护珍贵的国家级非物质文化遗产。”"
+    };
+
+    // ---- Đổ dữ liệu Hát nhà tơ – Hát, múa cửa đình ----
+    document.getElementById("hnt-title-vi").textContent = HATNHATO_DATA.titleVi;
+    document.getElementById("hnt-title-zh").textContent = HATNHATO_DATA.titleZh;
+
+    const hntImg = document.getElementById("hnt-img");
+    hntImg.src = HATNHATO_DATA.photoSrc;
+    hntImg.alt = HATNHATO_DATA.photoCapVi;
+    hntImg.dataset.capVi = HATNHATO_DATA.photoCapVi;
+    hntImg.dataset.capZh = HATNHATO_DATA.photoCapZh;
+    hntImg.dataset.srcUrl = HATNHATO_DATA.sourceUrl;
+    hntImg.dataset.srcLabelVi = "Cổng TTĐT Móng Cái";
+    hntImg.dataset.srcLabelZh = "芒街电子门户网";
+    hntImg.addEventListener("error", () => { hntImg.src = PLACEHOLDER_SVG; });
+
+    document.getElementById("hnt-cap-vi").textContent = HATNHATO_DATA.photoCapVi;
+    document.getElementById("hnt-cap-zh").textContent = HATNHATO_DATA.photoCapZh;
+    document.getElementById("hnt-location").innerHTML =
+      `<span class="lang-vi">${escapeHtml(HATNHATO_DATA.locationVi)}</span><span class="lang-zh sub-zh" lang="zh-CN">${escapeHtml(HATNHATO_DATA.locationZh)}</span>`;
+    document.getElementById("hnt-type").innerHTML =
+      `<span class="lang-vi">${escapeHtml(HATNHATO_DATA.typeVi)}</span><span class="lang-zh sub-zh" lang="zh-CN">${escapeHtml(HATNHATO_DATA.typeZh)}</span>`;
+    document.getElementById("hnt-origin").innerHTML =
+      `<span class="lang-vi">${escapeHtml(HATNHATO_DATA.originVi)}</span><span class="lang-zh sub-zh" lang="zh-CN">${escapeHtml(HATNHATO_DATA.originZh)}</span>`;
+    document.getElementById("hnt-space").innerHTML =
+      `<span class="lang-vi">${escapeHtml(HATNHATO_DATA.spaceVi)}</span><span class="lang-zh sub-zh" lang="zh-CN">${escapeHtml(HATNHATO_DATA.spaceZh)}</span>`;
+    setSourceHtml(document.getElementById("hnt-source"), HATNHATO_DATA.sourceLabel, HATNHATO_DATA.sourceLabelZh, HATNHATO_DATA.sourceUrl);
+
+    document.getElementById("hnt-history-vi").textContent = HATNHATO_DATA.historyVi;
+    document.getElementById("hnt-history-zh").textContent = HATNHATO_DATA.historyZh;
+    document.getElementById("hnt-ritual-vi").textContent = HATNHATO_DATA.ritualVi;
+    document.getElementById("hnt-ritual-zh").textContent = HATNHATO_DATA.ritualZh;
+    document.getElementById("hnt-opening-vi").textContent = HATNHATO_DATA.openingVi;
+    document.getElementById("hnt-opening-zh").textContent = HATNHATO_DATA.openingZh;
+    document.getElementById("hnt-theme-vi").textContent = HATNHATO_DATA.themeVi;
+    document.getElementById("hnt-theme-zh").textContent = HATNHATO_DATA.themeZh;
+
+    document.getElementById("hnt-gallery").innerHTML = HATNHATO_DATA.gallery.map((g) => `
+      <figure class="xt-gal-item">
+        <div class="xt-gal-frame">
+          <img src="${escapeHtml(g.src)}" alt="${escapeHtml(g.titleVi)}" class="zoomable-img" tabindex="0" role="button" style="object-position: ${escapeHtml(g.pos || "center center")};"
+            data-cap-vi="${escapeHtml(g.capVi)}" data-cap-zh="${escapeHtml(g.capZh)}"
+            data-src-url="${escapeHtml(g.srcUrl || "")}" data-src-label-vi="${escapeHtml(g.srcLabelVi || "")}" data-src-label-zh="${escapeHtml(g.srcLabelZh || "")}" />
+        </div>
+        <figcaption class="xt-gal-cap">
+          <div class="xt-gal-title">
+            <span class="lang-vi">${escapeHtml(g.titleVi)}</span>
+            <span class="xt-gal-title-zh lang-zh" lang="zh-CN">${escapeHtml(g.titleZh)}</span>
+          </div>
+          <p class="xt-gal-desc lang-vi">${escapeHtml(g.descVi)}</p>
+          <p class="xt-gal-desc lang-zh" lang="zh-CN">${escapeHtml(g.descZh)}</p>
+        </figcaption>
+      </figure>
+    `).join("");
+
+    document.querySelectorAll("#hnt-gallery img").forEach((img) => {
+      img.addEventListener("error", () => { img.src = PLACEHOLDER_SVG; });
+    });
+
+    document.getElementById("hnt-gallery-src").innerHTML =
+      `<span class="lang-vi">Nguồn ảnh:</span><span class="lang-zh" lang="zh-CN"><span class="sep-slash"></span>图源：</span>` +
+      `<a class="src-link" href="${escapeHtml(HATNHATO_DATA.sourceUrl)}" target="_blank" rel="noopener noreferrer">` +
+      `<span class="lang-vi">Cổng TTĐT Móng Cái (mongcai.gov.vn) — Hát nhà tơ – Hát, múa cửa đình</span>` +
+      `<span class="lang-zh" lang="zh-CN"><span class="sep-slash"></span>芒街电子门户网——家丝曲 – 亭门歌舞</span> ↗</a>`;
+
+    document.getElementById("hnt-msg-vi").textContent = HATNHATO_DATA.messageVi;
+    document.getElementById("hnt-msg-zh").textContent = HATNHATO_DATA.messageZh;
+
+    // ---- Điều hướng 4 màn hình trong Mục 2.1 (hỗ trợ nút Back trên điện thoại & URL hash) ----
     const VIEW_MAP = {
       "hub": document.getElementById("view-hub"),
       "den-xa-tac": document.getElementById("view-xa-tac"),
-      "dinh-van-ninh": document.getElementById("view-van-ninh")
+      "dinh-van-ninh": document.getElementById("view-van-ninh"),
+      "hat-nha-to": document.getElementById("view-hat-nha-to")
     };
+    const printBtn = document.getElementById("print-btn");
     const printLabelVi = document.getElementById("print-label-vi");
     const printLabelZh = document.getElementById("print-label-zh");
 
@@ -2921,6 +3299,11 @@
       });
       document.body.dataset.view = target;
 
+      if (printBtn) {
+        const hidePrint = target === "hat-nha-to";
+        printBtn.hidden = hidePrint;
+        printBtn.style.display = hidePrint ? "none" : "";
+      }
       if (target === "den-xa-tac") {
         printLabelVi.textContent = "In / Lưu PDF Đền Xã Tắc";
         printLabelZh.textContent = "打印 / 导出社稷庙 PDF";
@@ -2940,7 +3323,7 @@
 
     function viewFromHash() {
       const h = (location.hash || "").replace(/^#/, "").trim();
-      if (h === "den-xa-tac" || h === "dinh-van-ninh") return h;
+      if (h === "den-xa-tac" || h === "dinh-van-ninh" || h === "hat-nha-to") return h;
       return "hub";
     }
 
@@ -2960,7 +3343,7 @@
     window.addEventListener("popstate", () => showView(viewFromHash(), true));
     showView(viewFromHash(), false);
 
-    document.getElementById("print-btn").addEventListener("click", () => window.print());
+    if (printBtn) printBtn.addEventListener("click", () => window.print());
 
     // ---- Lightbox phóng to ảnh ----
     const lightbox = document.getElementById("lightbox");
