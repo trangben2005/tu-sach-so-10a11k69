@@ -1712,7 +1712,7 @@
       .actions-row .btn { width: 100%; }
     }
 
-    /* Tối ưu In / Lưu PDF đúng mục đang mở */
+    /* Tối ưu bố cục khi in trang */
     @media print {
       @page { size: A4; margin: 10mm; }
       * {
@@ -1852,10 +1852,33 @@
       margin-top: 6px;
     }
 
-    /* Cập nhật 3 thẻ cân đối & tông xanh ngọc cho Hát nhà tơ – Hát, múa cửa đình */
+    /* Lưới 4 thẻ cân đối 2×2 trên máy tính & máy tính bảng, 1 cột trên điện thoại */
     .hub-grid {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 20px;
+    }
+    .hub-card.amber-theme::before {
+      background: linear-gradient(90deg, #e86f42 0%, #c84b28 100%);
+    }
+    .hub-card.amber-theme:hover {
+      border-color: #f0b097;
+      box-shadow: 0 20px 42px rgba(200, 75, 40, 0.18);
+    }
+    .timeline.no-line::before {
+      display: none;
+    }
+    .xt-gallery-grid.cols-2 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .xt-gallery-grid.cols-2 .xt-gal-frame img {
+      aspect-ratio: 11 / 6;
+    }
+    @media (max-width: 940px) {
+      .xt-gallery-grid.cols-2 { grid-template-columns: 1fr; }
+    }
+    @media print {
+      .xt-gallery-grid.cols-2 { grid-template-columns: repeat(2, 1fr) !important; gap: 10px !important; }
     }
     .hub-card.teal-theme::before {
       background: linear-gradient(90deg, #16b5c4 0%, #0a7e8a 100%);
@@ -1909,10 +1932,7 @@
       .view-nav-group .view-nav-btn { flex: 1 1 100%; }
     }
     @media print {
-      .hub-grid { grid-template-columns: repeat(3, 1fr) !important; gap: 10px !important; }
-    }
-    body[data-view="hat-nha-to"] #print-btn {
-      display: none !important;
+      .hub-grid { grid-template-columns: repeat(2, 1fr) !important; gap: 10px !important; }
     }
   </style>
 </head>
@@ -1965,10 +1985,23 @@
             </div>
 
             <div class="hub-grid">
-              <!-- THẺ 1: LỄ HỘI ĐỀN XÃ TẮC -->
-              <a class="hub-card" href="#den-xa-tac" data-open-view="den-xa-tac">
+              <!-- THẺ 1: ĐỀN XÃ TẮC -->
+              <a class="hub-card" href="#di-tich-den-xa-tac" data-open-view="di-tich-den-xa-tac">
                 <div class="hub-media">
                   <img src="./den-xa-tac.jpg" alt="Cổng tam quan Đền Xã Tắc" />
+                </div>
+                <div class="hub-card-body">
+                  <h3>
+                    <span class="lang-vi">Đền Xã Tắc</span>
+                    <span class="hub-title-zh lang-zh" lang="zh-CN">社稷庙</span>
+                  </h3>
+                </div>
+              </a>
+
+              <!-- THẺ 2: LỄ HỘI ĐỀN XÃ TẮC -->
+              <a class="hub-card amber-theme" href="#den-xa-tac" data-open-view="den-xa-tac">
+                <div class="hub-media">
+                  <img src="./xa-tac-ruoc-co-hoi.jpg" alt="Đoàn rước cờ trong Lễ hội Đền Xã Tắc" style="object-position: center 28%;" />
                 </div>
                 <div class="hub-card-body">
                   <h3>
@@ -1978,7 +2011,7 @@
                 </div>
               </a>
 
-              <!-- THẺ 2: LỄ HỘI ĐÌNH VẠN NINH -->
+              <!-- THẺ 3: LỄ HỘI ĐÌNH VẠN NINH -->
               <a class="hub-card gold-theme" href="#dinh-van-ninh" data-open-view="dinh-van-ninh">
                 <div class="hub-media">
                   <img src="./dinh-van-ninh-cong.jpg" alt="Cổng nghi môn Lễ hội Đình Vạn Ninh" style="object-position: center 45%;" />
@@ -1991,7 +2024,7 @@
                 </div>
               </a>
 
-              <!-- THẺ 3: HÁT NHÀ TƠ – HÁT, MÚA CỬA ĐÌNH -->
+              <!-- THẺ 4: HÁT NHÀ TƠ – HÁT, MÚA CỬA ĐÌNH -->
               <a class="hub-card teal-theme" href="#hat-nha-to" data-open-view="hat-nha-to">
                 <div class="hub-media">
                   <img src="./hat-nha-to-mua-nen.jpg" alt="Biểu diễn múa dâng nến hoa sen trong Hát nhà tơ – Hát, múa cửa đình" style="object-position: center 22%;" />
@@ -2004,7 +2037,186 @@
                 </div>
               </a>
             </div>
-            <!-- Muốn thêm di sản thứ 4: sao chép 1 thẻ hub-card vào .hub-grid và thêm 1 khối sub-view tương ứng bên dưới -->
+            <!-- Muốn thêm di sản thứ 5: sao chép 1 thẻ hub-card vào .hub-grid và thêm 1 khối sub-view tương ứng bên dưới -->
+          </section>
+
+          <!-- ==================== MÀN HÌNH MỚI: CHI TIẾT DI TÍCH ĐỀN XÃ TẮC ==================== -->
+          <section class="sub-view" id="view-di-tich-xa-tac" aria-labelledby="dxt-heading">
+            <div class="view-nav-bar">
+              <a class="view-nav-btn" href="#hub" data-open-view="hub">
+                ← <span class="lang-vi">Quay lại danh sách mục 2.1</span><span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>返回 2.1 列表</span>
+              </a>
+              <div class="view-nav-group">
+                <a class="view-nav-btn alt" href="#den-xa-tac" data-open-view="den-xa-tac">
+                  <span class="lang-vi">Lễ hội Đền Xã Tắc</span><span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>社稷庙庙会</span>
+                </a>
+                <a class="view-nav-btn alt" href="#dinh-van-ninh" data-open-view="dinh-van-ninh">
+                  <span class="lang-vi">Lễ hội Đình Vạn Ninh</span><span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>万宁亭庙会</span>
+                </a>
+                <a class="view-nav-btn" href="#hat-nha-to" data-open-view="hat-nha-to">
+                  <span class="lang-vi">Hát nhà tơ</span><span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>家丝曲</span>
+                </a>
+              </div>
+            </div>
+
+            <section class="detail-frame crimson-edge" id="di-tich-den-xa-tac-section">
+              <header class="detail-head-band">
+                <h2 id="dxt-heading">
+                  <span class="lang-vi" id="dxt-title-vi"></span>
+                  <span class="sub-zh-head lang-zh" lang="zh-CN"><span class="sep-both"></span><span id="dxt-title-zh"></span></span>
+                </h2>
+              </header>
+
+              <div class="detail-body">
+                <div class="main-grid">
+                  <figure class="photo-card">
+                    <div class="photo-frame">
+                      <img id="dxt-img" src="./den-xa-tac.jpg" alt="Cổng tam quan Đền Xã Tắc, phường Móng Cái 2, tỉnh Quảng Ninh" class="zoomable-img" tabindex="0" role="button" aria-label="Phóng to hình ảnh Đền Xã Tắc / 放大查看社稷庙图片" />
+                    </div>
+                    <figcaption class="photo-cap">
+                      <span class="lang-vi" id="dxt-cap-vi"></span><span class="lang-zh" lang="zh-CN"><span class="sep-both"></span><span id="dxt-cap-zh"></span></span>
+                      <span class="photo-cap-src"><span class="lang-vi">Nguồn ảnh: </span><span class="lang-zh" lang="zh-CN">图源：</span><a class="src-link" href="https://mongcai.gov.vn/vi-VN/tin/den-xa-tac--di-san-quoc-gia-noi-dia-dau-to-quoc-p0-c58053-n136942" target="_blank" rel="noopener noreferrer"><span class="lang-vi">Cổng TTĐT Móng Cái (mongcai.gov.vn)</span><span class="lang-zh" lang="zh-CN">芒街电子门户网（mongcai.gov.vn）</span> ↗</a></span>
+                    </figcaption>
+                  </figure>
+
+                  <section class="fact-box crimson" aria-labelledby="dxt-fact-heading">
+                    <div class="fact-head">
+                      <h3 id="dxt-fact-heading">
+                        <span class="lang-vi">Thông tin khái quát</span>
+                        <span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>遗产基本信息</span>
+                      </h3>
+                    </div>
+                    <div class="fact-list">
+                      <div class="fact-item">
+                        <span class="fact-label"><span class="lang-vi">Địa bàn</span><span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>所在地</span></span>
+                        <span id="dxt-location"></span>
+                      </div>
+                      <div class="fact-item">
+                        <span class="fact-label"><span class="lang-vi">Danh hiệu / Xếp hạng</span><span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>遗迹级别</span></span>
+                        <span id="dxt-type"></span>
+                      </div>
+                      <div class="fact-item">
+                        <span class="fact-label"><span class="lang-vi">Hướng &amp; quy mô</span><span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>朝向与规模</span></span>
+                        <span id="dxt-scale"></span>
+                      </div>
+                      <div class="fact-item">
+                        <span class="fact-label"><span class="lang-vi">Đơn vị thực hiện</span><span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>创作单位</span></span>
+                        <span class="lang-vi">Chi đoàn Lớp 10A11 – Trường THPT Trần Phú</span>
+                        <span class="lang-zh sub-zh" lang="zh-CN">陈富高中 10A11班团支部</span>
+                      </div>
+                      <div class="fact-item">
+                        <span class="fact-label"><span class="lang-vi">Nguồn tư liệu &amp; ảnh</span><span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>参考来源</span></span>
+                        <span id="dxt-source"></span>
+                      </div>
+                    </div>
+                  </section>
+                </div>
+
+                <div class="section-grid">
+                  <section class="info-card">
+                    <div class="sec-title-row">
+                      <span class="sec-num">01</span>
+                      <h3>
+                        <span class="lang-vi">Lịch sử hình thành &amp; các lần trùng tu</span>
+                        <span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>历史沿革与重修历程</span>
+                      </h3>
+                    </div>
+                    <p class="lang-vi" id="dxt-history-vi"></p>
+                    <p class="zh-sub lang-zh" id="dxt-history-zh" lang="zh-CN"></p>
+                  </section>
+
+                  <section class="info-card gold">
+                    <div class="sec-title-row">
+                      <span class="sec-num gold">02</span>
+                      <h3>
+                        <span class="lang-vi">Kiến trúc, khuôn viên &amp; hiện vật</span>
+                        <span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>建筑布局、院落与文物</span>
+                      </h3>
+                    </div>
+                    <p class="lang-vi" id="dxt-arch-vi"></p>
+                    <p class="zh-sub lang-zh" id="dxt-arch-zh" lang="zh-CN"></p>
+                  </section>
+                </div>
+
+                <section class="deities-box" aria-labelledby="dxt-deities-heading">
+                  <div class="deities-head">
+                    <div class="sec-title-row">
+                      <span class="sec-num crimson">03</span>
+                      <h3 id="dxt-deities-heading">
+                        <span class="lang-vi">Tam vị Thánh được phụng thờ &amp; công trình phụ trợ</span>
+                        <span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>供奉三位圣神铜像与附属建筑</span>
+                      </h3>
+                    </div>
+                  </div>
+                  <div class="deities-grid cols-3" id="dxt-deities"></div>
+                  <p class="deities-note">
+                    <span class="lang-vi" id="dxt-aux-vi"></span>
+                    <span class="zh-sub lang-zh" id="dxt-aux-zh" lang="zh-CN"></span>
+                  </p>
+                </section>
+
+                <section class="festival-box" aria-labelledby="dxt-ritual-heading">
+                  <div class="festival-head">
+                    <div class="sec-title-row">
+                      <span class="sec-num gold">04</span>
+                      <h3 id="dxt-ritual-heading">
+                        <span class="lang-vi">Sinh hoạt tín ngưỡng &amp; ý nghĩa chủ quyền</span>
+                        <span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>信仰活动与主权意义</span>
+                      </h3>
+                    </div>
+                  </div>
+                  <div class="fest-grid">
+                    <div class="fest-panel">
+                      <h4>
+                        <span class="lang-vi">5 ngày lễ chính hằng năm</span>
+                        <span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>年度五大主要祭礼日</span>
+                      </h4>
+                      <p class="lang-vi" id="dxt-ritual-vi"></p>
+                      <p class="zh-sub lang-zh" id="dxt-ritual-zh" lang="zh-CN"></p>
+                    </div>
+                    <div class="fest-panel play">
+                      <h4>
+                        <span class="lang-vi">Giá trị lịch sử &amp; văn hóa biên cương</span>
+                        <span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>历史与边疆文化价值</span>
+                      </h4>
+                      <p class="lang-vi" id="dxt-meaning-vi"></p>
+                      <p class="zh-sub lang-zh" id="dxt-meaning-zh" lang="zh-CN"></p>
+                    </div>
+                  </div>
+                </section>
+
+                <!-- 05: Thư viện ảnh thực tế Di tích Đền Xã Tắc -->
+                <section class="festival-gallery-box" aria-labelledby="dxt-gallery-heading">
+                  <div class="gallery-head">
+                    <div class="sec-title-row">
+                      <span class="sec-num crimson">05</span>
+                      <h3 id="dxt-gallery-heading">
+                        <span class="lang-vi">Hình ảnh Đền Xã Tắc</span>
+                        <span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>社稷庙实景图集</span>
+                      </h3>
+                    </div>
+                  </div>
+                  <div class="xt-gallery-grid cols-2" id="dxt-gallery"></div>
+                  <div class="gallery-src-foot" id="dxt-gallery-src"></div>
+                </section>
+
+                <section class="timeline-box" aria-labelledby="dxt-timeline-heading">
+                  <div class="sec-title-row">
+                    <span class="sec-num">06</span>
+                    <h3 id="dxt-timeline-heading">
+                      <span class="lang-vi">Dòng thời gian dấu mốc lịch sử</span>
+                      <span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>历史发展脉络</span>
+                    </h3>
+                  </div>
+                  <div class="timeline no-line" id="dxt-timeline"></div>
+                </section>
+
+                <section class="message-banner">
+                  <blockquote class="lang-vi" id="dxt-msg-vi"></blockquote>
+                  <div class="msg-zh lang-zh" id="dxt-msg-zh" lang="zh-CN"></div>
+                </section>
+              </div>
+            </section>
           </section>
 
           <!-- ==================== MÀN HÌNH 2: CHI TIẾT LỄ HỘI ĐỀN XÃ TẮC ==================== -->
@@ -2014,11 +2226,14 @@
                 ← <span class="lang-vi">Quay lại danh sách mục 2.1</span><span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>返回 2.1 列表</span>
               </a>
               <div class="view-nav-group">
+                <a class="view-nav-btn alt" href="#di-tich-den-xa-tac" data-open-view="di-tich-den-xa-tac">
+                  <span class="lang-vi">Đền Xã Tắc</span><span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>社稷庙</span>
+                </a>
                 <a class="view-nav-btn alt" href="#dinh-van-ninh" data-open-view="dinh-van-ninh">
-                  <span class="lang-vi">Xem Lễ hội Đình Vạn Ninh</span><span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>查看万宁亭庙会</span> →
+                  <span class="lang-vi">Lễ hội Đình Vạn Ninh</span><span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>万宁亭庙会</span>
                 </a>
                 <a class="view-nav-btn" href="#hat-nha-to" data-open-view="hat-nha-to">
-                  <span class="lang-vi">Xem Hát nhà tơ</span><span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>查看家丝曲</span> →
+                  <span class="lang-vi">Hát nhà tơ</span><span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>家丝曲</span>
                 </a>
               </div>
             </div>
@@ -2230,11 +2445,14 @@
                 ← <span class="lang-vi">Quay lại danh sách mục 2.1</span><span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>返回 2.1 列表</span>
               </a>
               <div class="view-nav-group">
+                <a class="view-nav-btn alt" href="#di-tich-den-xa-tac" data-open-view="di-tich-den-xa-tac">
+                  <span class="lang-vi">Đền Xã Tắc</span><span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>社稷庙</span>
+                </a>
                 <a class="view-nav-btn alt" href="#den-xa-tac" data-open-view="den-xa-tac">
-                  ← <span class="lang-vi">Xem Lễ hội Đền Xã Tắc</span><span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>查看社稷庙庙会</span>
+                  <span class="lang-vi">Lễ hội Đền Xã Tắc</span><span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>社稷庙庙会</span>
                 </a>
                 <a class="view-nav-btn" href="#hat-nha-to" data-open-view="hat-nha-to">
-                  <span class="lang-vi">Xem Hát nhà tơ</span><span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>查看家丝曲</span> →
+                  <span class="lang-vi">Hát nhà tơ</span><span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>家丝曲</span>
                 </a>
               </div>
             </div>
@@ -2443,11 +2661,14 @@
                 ← <span class="lang-vi">Quay lại danh sách mục 2.1</span><span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>返回 2.1 列表</span>
               </a>
               <div class="view-nav-group">
+                <a class="view-nav-btn alt" href="#di-tich-den-xa-tac" data-open-view="di-tich-den-xa-tac">
+                  <span class="lang-vi">Đền Xã Tắc</span><span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>社稷庙</span>
+                </a>
                 <a class="view-nav-btn alt" href="#den-xa-tac" data-open-view="den-xa-tac">
-                  ← <span class="lang-vi">Xem Lễ hội Đền Xã Tắc</span><span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>查看社稷庙庙会</span>
+                  <span class="lang-vi">Lễ hội Đền Xã Tắc</span><span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>社稷庙庙会</span>
                 </a>
                 <a class="view-nav-btn alt" href="#dinh-van-ninh" data-open-view="dinh-van-ninh">
-                  ← <span class="lang-vi">Xem Lễ hội Đình Vạn Ninh</span><span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>查看万宁亭庙会</span>
+                  <span class="lang-vi">Lễ hội Đình Vạn Ninh</span><span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>万宁亭庙会</span>
                 </a>
               </div>
             </div>
@@ -2601,10 +2822,6 @@
     </main>
 
     <div class="actions-row">
-      <button type="button" class="btn primary" id="print-btn">
-        🖨️ <span class="lang-vi" id="print-label-vi">In / Lưu PDF trang này</span>
-        <span class="lang-zh" lang="zh-CN"><span class="sep-both"></span><span id="print-label-zh">打印 / 导出 PDF</span></span>
-      </button>
       <a class="btn secondary" href="./index.html">
         ← <span class="lang-vi">Quay lại Tủ sách số</span>
         <span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>返回数字书架</span>
@@ -3278,16 +3495,224 @@
     document.getElementById("hnt-msg-vi").textContent = HATNHATO_DATA.messageVi;
     document.getElementById("hnt-msg-zh").textContent = HATNHATO_DATA.messageZh;
 
-    // ---- Điều hướng 4 màn hình trong Mục 2.1 (hỗ trợ nút Back trên điện thoại & URL hash) ----
+    // =========================================================================
+    // DỮ LIỆU MỤC 00: DI TÍCH ĐỀN XÃ TẮC (XATAC_RELIC_DATA)
+    // =========================================================================
+    const XATAC_RELIC_DATA = {
+      titleVi: "Đền Xã Tắc",
+      titleZh: "社稷庙",
+      photoSrc: "./den-xa-tac.jpg",
+      photoCapVi: "Cổng tam quan Đền Xã Tắc — Di tích lịch sử cấp Quốc gia (QĐ 3238/QĐ-BVHTTDL, 04/11/2020).",
+      photoCapZh: "社稷庙三门——国家级历史遗迹（2020年11月4日第3238/QĐ-BVHTTDL号决定）。",
+      locationVi: "Phường Móng Cái 2, tỉnh Quảng Ninh (trước 01/07/2025 thuộc phường Ka Long, TP Móng Cái)",
+      locationZh: "广宁省芒街2坊（2025年7月1日前属原芒街市卡龙坊）",
+      typeVi: "Di tích lịch sử cấp tỉnh (2005) • Di tích lịch sử cấp Quốc gia (04/11/2020, QĐ số 3238/QĐ-BVHTTDL)",
+      typeZh: "省级历史遗迹（2005年）• 国家级历史遗迹（2020年11月4日，第3238/QĐ-BVHTTDL号决定）",
+      scaleVi: "Hướng Nam • Khuôn viên khoảng 20.000 m² (đền chính 308 m², kiểu chữ “Công” 工)",
+      scaleZh: "坐北朝南 • 院落占地约20,000平方米（主殿308平方米，呈“工”字形）",
+      sourceLabel: "Cổng TTĐT Móng Cái — Đền Xã Tắc di sản quốc gia nơi địa đầu Tổ quốc (mongcai.gov.vn)",
+      sourceLabelZh: "芒街电子门户网——祖国边疆国家级遗产社稷庙（mongcai.gov.vn）",
+      sourceUrl: "https://mongcai.gov.vn/vi-VN/tin/den-xa-tac--di-san-quoc-gia-noi-dia-dau-to-quoc-p0-c58053-n136942",
+      historyVi: "Đền Xã Tắc được xây dựng vào cuối thế kỷ XIII – đầu thế kỷ XIV để thờ thần Xã Tắc Sơn Hà (vị thần đất nước), khẳng định chủ quyền nơi biên cương. Tương truyền ban đầu ngôi đền chỉ là một am cỏ nhỏ ở sát mép Thác Mang trên dòng sông Ka Long. Khoảng đầu thế kỷ XX, trong một trận bão lớn, ngôi đền bị sạt lở; bát nhang, ban thờ trôi dạt vào một gò đất cao gọi là Xoáy Nguồn, và tại đây người dân dựng lại đền bằng gạch đất nung, mái lợp ngói âm dương — loại vật liệu phổ biến vùng Đông Bắc thời đó. Trải qua nhiều thăng trầm, đền được trùng tu nhiều lần, lớn nhất là năm Kỷ Mão (1879). Năm 1979 đền bị phá hủy, chỉ còn lại vài tấm bia và nền móng cũ; sau năm 1989 được phục hồi với quy mô nhỏ hơn. Đợt trùng tu gần đây nhất vào năm 2009 trên diện tích khoảng 20.000 m² gồm đền chính và các khu phụ cận.",
+      historyZh: "社稷庙始建于13世纪末至14世纪初，供奉山河社稷之神，宣示边疆主权。相传最初只是卡龙河曼瀑（Thác Mang）畔的一座小草庵。约20世纪初一场大风暴引起塌方，香炉与神案漂至名为 Xoáy Nguồn 的高地土丘，当地民众遂以烧制砖块和阴阳瓦（当时东北地区常用建材）重建庙宇。历经沧桑，庙宇多次重修，以己卯年（1879年）规模最大。1979年庙宇被毁，仅存数块古碑与旧基；1989年后以较小规模恢复。最近一次重修于2009年完成，涵盖主殿及周边附属区域，总面积约20,000平方米。",
+      archVi: "Đền Xã Tắc ngày nay xây theo hướng Nam trên khu đất cao, thoáng mát rộng khoảng 20.000 m², phía Đông giáp sông Ka Long, ba mặt còn lại giáp khu vực đất thuê của công ty liên doanh khách sạn Hồng Vận. Ngôi đền chính có diện tích 308 m², kiến trúc kiểu chữ “Công” (工): tòa tiền đường 3 gian 2 chái, 2 gian trung đường và 3 gian hậu cung. Đền dựng chủ yếu bằng gỗ lim, tường xây gạch, mái lợp ngói vảy rồng; thiết kế 2 tầng 8 mái với họa tiết hoa văn chạm trổ truyền thống tinh xảo, mái lợp ngói mũi hài. Hiện đền còn lưu giữ 3 tấm bia cổ niên đại từ năm 1879 ghi danh những người góp công, góp của trùng tu, xây dựng lại đền cùng nhiều bức hoành phi, câu đối và bia đá giá trị.",
+      archZh: "现今社稷庙坐北朝南，矗立于高爽开阔之地，总占地约20,000平方米，东临卡龙河，其余三面毗邻鸿运合资酒店用地。主殿面积308平方米，呈传统“工”字形布局：前殿三间两厦、中堂两间、后宫三间。主要采用铁木构筑，砖砌墙体，覆龙鳞瓦；建有双层八檐结构，饰以精美传统雕花与鞋尖瓦。庙内现存三块建于1879年的古石碑，铭刻捐资出力重修庙宇的善信芳名，并珍藏多幅匾额、楹联与古碑。",
+      deities: [
+        {
+          vi: "Xã Tắc Đại Vương",
+          zh: "社稷大王",
+          noteVi: "Thần chủ của đất đai quốc gia xã tắc. Tượng đúc bằng đồng nguyên khối đặt ở chính điện, cao 2,2 m.",
+          noteZh: "国土社稷之神。整铸铜像，安奉于正殿，高2.2米。",
+          main: true
+        },
+        {
+          vi: "Cao Sơn Đại Vương",
+          zh: "高山大王",
+          noteVi: "Thần chủ về văn hóa nước Đại Việt. Tượng đúc bằng đồng nguyên khối đặt một bên, cao 1,8 m.",
+          noteZh: "主管大越文化之神。整铸铜像，配祀于侧，高1.8米。",
+          main: false
+        },
+        {
+          vi: "Hưng Nhượng Đại Vương Trần Quốc Tảng",
+          zh: "兴让大王陈国颡",
+          noteVi: "Anh hùng dân tộc thời nhà Trần. Tượng đúc bằng đồng nguyên khối đặt một bên, cao 1,8 m.",
+          noteZh: "陈朝民族英雄。整铸铜像，配祀于侧，高1.8米。",
+          main: false
+        }
+      ],
+      auxVi: "Các công trình phụ trợ quanh đền gồm: cổng nghi môn ngoại, cổng nghi môn nội, nhà Tả vu – Hữu vu, lầu chuông, lầu trống, bình phong bằng đá, miếu thờ thần linh…",
+      auxZh: "庙周附属建筑包括：外仪门、内仪门、左右廊庑、钟楼、鼓楼、石雕照壁及神灵小庙等。",
+      ritualVi: "Ngoài những ngày cúng rằm và mồng một hằng tháng, hằng năm tại đền còn diễn ra 5 ngày lễ chính theo Âm lịch: ngày 16/1 (ngày lễ cầu an), 2/5, 16/8, 16/12 và 18/12. Người dân trong khu vực được chia thành 5 tổ; trong một năm, mỗi tổ được phân công lo một lễ chính.",
+      ritualZh: "除每月初一、十五常规祭祀外，庙内每年还举行五大农历正祭日：正月十六（祈安礼）、五月初二、八月十六、腊月十六及腊月十八。当地居民分为五个小组，每年每组轮值负责一场正祭。",
+      meaningVi: "Với vị trí và lịch sử đặc biệt, đền Xã Tắc là di tích lịch sử – văn hóa có quy mô lớn, khắc ghi dấu ấn lịch sử nơi ông cha ta trấn yên bờ cõi, khẳng định nền độc lập chủ quyền dân tộc và nét đặc trưng trong sinh hoạt văn hóa, tín ngưỡng của nhân dân Việt Nam nơi địa đầu Đông Bắc Tổ quốc.",
+      meaningZh: "凭借独特的地理位置与历史渊源，社稷庙成为规模宏大的历史文化遗迹，铭刻先辈镇守边疆的足迹，彰显民族独立与领土主权，并保存着祖国东北边疆民众独具特色的文化信仰生活。",
+      timeline: [
+        {
+          year: "Cuối TK XIII – đầu TK XIV",
+          yearZh: "13世纪末–14世纪初",
+          vi: "Khởi dựng am cỏ nhỏ sát mép Thác Mang trên dòng sông Ka Long thờ thần Xã Tắc Sơn Hà.",
+          zh: "在卡龙河曼瀑畔建起小草庵，供奉山河社稷之神。"
+        },
+        {
+          year: "Năm Kỷ Mão (1879)",
+          yearZh: "己卯年（1879年）",
+          vi: "Lần trùng tu lớn nhất; hiện còn lưu giữ 3 tấm bia cổ ghi danh những người góp công, góp của.",
+          zh: "历史上最大规模重修；现存三块铭刻捐资芳名的古碑。"
+        },
+        {
+          year: "Đầu thế kỷ XX",
+          yearZh: "20世纪初",
+          vi: "Sau trận bão gây sạt lở, bát nhang và ban thờ trôi vào gò cao Xoáy Nguồn; dân dựng lại đền bằng gạch đất nung, ngói âm dương.",
+          zh: "大风暴塌方后香炉漂至 Xoáy Nguồn 高地，村民以砖块和阴阳瓦重建。"
+        },
+        {
+          year: "1979 – sau 1989",
+          yearZh: "1979–1989年后",
+          vi: "Năm 1979 đền bị phá hủy, chỉ còn vài tấm bia và nền móng cũ; sau năm 1989 được phục hồi quy mô nhỏ hơn.",
+          zh: "1979年庙宇被毁，仅存古碑与旧基；1989年后以较小规模恢复。"
+        },
+        {
+          year: "2005 – 2009",
+          yearZh: "2005–2009年",
+          vi: "UBND tỉnh Quảng Ninh xếp hạng Di tích lịch sử cấp tỉnh (2005); trùng tu khuôn viên khoảng 20.000 m² (2009).",
+          zh: "2005年获评省级历史遗迹；2009年重修完成约20,000平方米院落。"
+        },
+        {
+          year: "04/11/2020",
+          yearZh: "2020年11月4日",
+          vi: "Bộ VHTTDL ban hành Quyết định số 3238/QĐ-BVHTTDL xếp hạng Di tích lịch sử cấp Quốc gia.",
+          zh: "文化体育旅游部颁布第3238/QĐ-BVHTTDL号决定，晋升国家级历史遗迹。"
+        }
+      ],
+      gallery: [
+        {
+          src: "./den-xa-tac-tien-duong.jpg",
+          pos: "center center",
+          titleVi: "Tòa tiền đường hai tầng tám mái",
+          titleZh: "双层八檐前殿建筑",
+          descVi: "Kiến trúc gỗ lim, tường gạch, mái ngói mũi hài tinh xảo; cô trò mặc áo dài truyền thống dâng hương tham quan trước chính điện.",
+          descZh: "铁木砖墙与双层八檐鞋尖瓦前殿，身着传统长衫的师生正在殿前参观献香。",
+          capVi: "Tòa tiền đường hai tầng tám mái của Đền Xã Tắc cùng đoàn cô trò tham quan, dâng hương (phường Móng Cái 2).",
+          capZh: "广宁省芒街2坊社稷庙双层八檐前殿与师生参观献香实景。",
+          srcUrl: "https://mongcai.gov.vn/vi-VN/tin/den-xa-tac--di-san-quoc-gia-noi-dia-dau-to-quoc-p0-c58053-n136942",
+          srcLabelVi: "Cổng TTĐT Móng Cái",
+          srcLabelZh: "芒街电子门户网"
+        },
+        {
+          src: "./den-xa-tac-cong-tam-quan-2024.jpg",
+          pos: "center center",
+          titleVi: "Cổng tam quan dịp Xuân Giáp Thìn 2024",
+          titleZh: "2024年甲辰新春三门实景",
+          descVi: "Cổng gạch ba vòm với câu đối chữ Hán, cờ Tổ quốc và cờ ngũ sắc rực rỡ cùng cô trò chụp ảnh lưu niệm tại bậc thềm.",
+          descZh: "三孔砖拱仪门镌刻汉文楹联，国旗与五色彩旗飘扬，师生于台阶前合影留念。",
+          capVi: "Cổng tam quan Đền Xã Tắc dịp Xuân Giáp Thìn 2024 (phường Móng Cái 2, Quảng Ninh).",
+          capZh: "2024年甲辰新春期间社稷庙三门实景（广宁省芒街2坊）。",
+          srcUrl: "https://mongcai.gov.vn/vi-VN/tin/den-xa-tac--di-san-quoc-gia-noi-dia-dau-to-quoc-p0-c58053-n136942",
+          srcLabelVi: "Cổng TTĐT Móng Cái",
+          srcLabelZh: "芒街电子门户网"
+        }
+      ],
+      messageVi: "“Đền Xã Tắc không chỉ là một điểm đến thu hút khách du lịch mà còn là địa điểm văn hóa tâm linh, trở thành ‘cột mốc’ vững bền khẳng định chủ quyền lãnh thổ Quốc gia nơi địa đầu biên cương Tổ quốc.”",
+      messageZh: "“社稷庙不仅是吸引八方游客的参访胜地，更是神圣的文化信仰空间，成为矗立在祖国边疆前沿、坚定捍卫国家领土主权的坚实‘界碑’。”"
+    };
+
+    // ---- Đổ dữ liệu Di tích Đền Xã Tắc ----
+    document.getElementById("dxt-title-vi").textContent = XATAC_RELIC_DATA.titleVi;
+    document.getElementById("dxt-title-zh").textContent = XATAC_RELIC_DATA.titleZh;
+
+    const dxtImg = document.getElementById("dxt-img");
+    dxtImg.src = XATAC_RELIC_DATA.photoSrc;
+    dxtImg.dataset.capVi = XATAC_RELIC_DATA.photoCapVi;
+    dxtImg.dataset.capZh = XATAC_RELIC_DATA.photoCapZh;
+    dxtImg.dataset.srcUrl = XATAC_RELIC_DATA.sourceUrl;
+    dxtImg.dataset.srcLabelVi = "Cổng TTĐT Móng Cái";
+    dxtImg.dataset.srcLabelZh = "芒街电子门户网";
+    dxtImg.addEventListener("error", () => { dxtImg.src = PLACEHOLDER_SVG; });
+
+    document.getElementById("dxt-cap-vi").textContent = XATAC_RELIC_DATA.photoCapVi;
+    document.getElementById("dxt-cap-zh").textContent = XATAC_RELIC_DATA.photoCapZh;
+    document.getElementById("dxt-location").innerHTML =
+      `<span class="lang-vi">${escapeHtml(XATAC_RELIC_DATA.locationVi)}</span><span class="lang-zh sub-zh" lang="zh-CN">${escapeHtml(XATAC_RELIC_DATA.locationZh)}</span>`;
+    document.getElementById("dxt-type").innerHTML =
+      `<span class="lang-vi">${escapeHtml(XATAC_RELIC_DATA.typeVi)}</span><span class="lang-zh sub-zh" lang="zh-CN">${escapeHtml(XATAC_RELIC_DATA.typeZh)}</span>`;
+    document.getElementById("dxt-scale").innerHTML =
+      `<span class="lang-vi">${escapeHtml(XATAC_RELIC_DATA.scaleVi)}</span><span class="lang-zh sub-zh" lang="zh-CN">${escapeHtml(XATAC_RELIC_DATA.scaleZh)}</span>`;
+    setSourceHtml(document.getElementById("dxt-source"), XATAC_RELIC_DATA.sourceLabel, XATAC_RELIC_DATA.sourceLabelZh, XATAC_RELIC_DATA.sourceUrl);
+
+    document.getElementById("dxt-history-vi").textContent = XATAC_RELIC_DATA.historyVi;
+    document.getElementById("dxt-history-zh").textContent = XATAC_RELIC_DATA.historyZh;
+    document.getElementById("dxt-arch-vi").textContent = XATAC_RELIC_DATA.archVi;
+    document.getElementById("dxt-arch-zh").textContent = XATAC_RELIC_DATA.archZh;
+
+    document.getElementById("dxt-deities").innerHTML = XATAC_RELIC_DATA.deities.map((d) => `
+      <div class="deity-card${d.main ? " main-deity" : ""}">
+        <div>
+          <div class="deity-name-vi"><span class="lang-vi">${escapeHtml(d.vi)}</span><span class="deity-name-zh lang-zh" lang="zh-CN">${escapeHtml(d.zh)}</span></div>
+          <div class="deity-note">
+            <span class="lang-vi">${escapeHtml(d.noteVi)}</span>
+            <span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>${escapeHtml(d.noteZh)}</span>
+          </div>
+        </div>
+      </div>
+    `).join("");
+
+    document.getElementById("dxt-aux-vi").textContent = XATAC_RELIC_DATA.auxVi;
+    document.getElementById("dxt-aux-zh").textContent = XATAC_RELIC_DATA.auxZh;
+    document.getElementById("dxt-ritual-vi").textContent = XATAC_RELIC_DATA.ritualVi;
+    document.getElementById("dxt-ritual-zh").textContent = XATAC_RELIC_DATA.ritualZh;
+    document.getElementById("dxt-meaning-vi").textContent = XATAC_RELIC_DATA.meaningVi;
+    document.getElementById("dxt-meaning-zh").textContent = XATAC_RELIC_DATA.meaningZh;
+
+    document.getElementById("dxt-timeline").innerHTML = XATAC_RELIC_DATA.timeline.map((item, idx) => `
+      <div class="tl-item">
+        <div class="tl-head">
+          <span class="tl-step">0${idx + 1}</span>
+          <div class="tl-year"><span class="lang-vi">${escapeHtml(item.year)}</span><span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>${escapeHtml(item.yearZh)}</span></div>
+        </div>
+        <p class="lang-vi">${escapeHtml(item.vi)}</p>
+        <p class="zh-sub lang-zh" lang="zh-CN">${escapeHtml(item.zh)}</p>
+      </div>
+    `).join("");
+
+    document.getElementById("dxt-gallery").innerHTML = XATAC_RELIC_DATA.gallery.map((g) => `
+      <figure class="xt-gal-item">
+        <div class="xt-gal-frame">
+          <img src="${escapeHtml(g.src)}" alt="${escapeHtml(g.titleVi)}" class="zoomable-img" tabindex="0" role="button" style="object-position: ${escapeHtml(g.pos || "center center")};"
+            data-cap-vi="${escapeHtml(g.capVi)}" data-cap-zh="${escapeHtml(g.capZh)}"
+            data-src-url="${escapeHtml(g.srcUrl || "")}" data-src-label-vi="${escapeHtml(g.srcLabelVi || "")}" data-src-label-zh="${escapeHtml(g.srcLabelZh || "")}" />
+        </div>
+        <figcaption class="xt-gal-cap">
+          <div class="xt-gal-title">
+            <span class="lang-vi">${escapeHtml(g.titleVi)}</span>
+            <span class="xt-gal-title-zh lang-zh" lang="zh-CN">${escapeHtml(g.titleZh)}</span>
+          </div>
+          <p class="xt-gal-desc lang-vi">${escapeHtml(g.descVi)}</p>
+          <p class="xt-gal-desc lang-zh" lang="zh-CN">${escapeHtml(g.descZh)}</p>
+        </figcaption>
+      </figure>
+    `).join("");
+
+    document.querySelectorAll("#dxt-gallery img").forEach((img) => {
+      img.addEventListener("error", () => { img.src = PLACEHOLDER_SVG; });
+    });
+
+    document.getElementById("dxt-gallery-src").innerHTML =
+      `<span class="lang-vi">Nguồn ảnh:</span><span class="lang-zh" lang="zh-CN"><span class="sep-slash"></span>图源：</span>` +
+      `<a class="src-link" href="${escapeHtml(XATAC_RELIC_DATA.sourceUrl)}" target="_blank" rel="noopener noreferrer">` +
+      `<span class="lang-vi">Cổng TTĐT Móng Cái (mongcai.gov.vn) — Đền Xã Tắc</span>` +
+      `<span class="lang-zh" lang="zh-CN"><span class="sep-slash"></span>芒街电子门户网——社稷庙</span> ↗</a>`;
+
+    document.getElementById("dxt-msg-vi").textContent = XATAC_RELIC_DATA.messageVi;
+    document.getElementById("dxt-msg-zh").textContent = XATAC_RELIC_DATA.messageZh;
+
+    // ---- Điều hướng 5 màn hình trong Mục 2.1 (hỗ trợ nút Back trên điện thoại & URL hash) ----
     const VIEW_MAP = {
       "hub": document.getElementById("view-hub"),
+      "di-tich-den-xa-tac": document.getElementById("view-di-tich-xa-tac"),
       "den-xa-tac": document.getElementById("view-xa-tac"),
       "dinh-van-ninh": document.getElementById("view-van-ninh"),
       "hat-nha-to": document.getElementById("view-hat-nha-to")
     };
-    const printBtn = document.getElementById("print-btn");
-    const printLabelVi = document.getElementById("print-label-vi");
-    const printLabelZh = document.getElementById("print-label-zh");
 
     function showView(viewKey, shouldScroll) {
       const target = VIEW_MAP[viewKey] ? viewKey : "hub";
@@ -3299,22 +3724,6 @@
       });
       document.body.dataset.view = target;
 
-      if (printBtn) {
-        const hidePrint = target === "hat-nha-to";
-        printBtn.hidden = hidePrint;
-        printBtn.style.display = hidePrint ? "none" : "";
-      }
-      if (target === "den-xa-tac") {
-        printLabelVi.textContent = "In / Lưu PDF Đền Xã Tắc";
-        printLabelZh.textContent = "打印 / 导出社稷庙 PDF";
-      } else if (target === "dinh-van-ninh") {
-        printLabelVi.textContent = "In / Lưu PDF Lễ hội Đình Vạn Ninh";
-        printLabelZh.textContent = "打印 / 导出万宁亭庙会 PDF";
-      } else {
-        printLabelVi.textContent = "In / Lưu PDF trang này";
-        printLabelZh.textContent = "打印 / 导出 PDF";
-      }
-
       if (shouldScroll) {
         const topEl = document.getElementById("page-top");
         if (topEl) topEl.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -3323,7 +3732,7 @@
 
     function viewFromHash() {
       const h = (location.hash || "").replace(/^#/, "").trim();
-      if (h === "den-xa-tac" || h === "dinh-van-ninh" || h === "hat-nha-to") return h;
+      if (h === "di-tich-den-xa-tac" || h === "den-xa-tac" || h === "dinh-van-ninh" || h === "hat-nha-to") return h;
       return "hub";
     }
 
@@ -3342,8 +3751,6 @@
     window.addEventListener("hashchange", () => showView(viewFromHash(), true));
     window.addEventListener("popstate", () => showView(viewFromHash(), true));
     showView(viewFromHash(), false);
-
-    if (printBtn) printBtn.addEventListener("click", () => window.print());
 
     // ---- Lightbox phóng to ảnh ----
     const lightbox = document.getElementById("lightbox");

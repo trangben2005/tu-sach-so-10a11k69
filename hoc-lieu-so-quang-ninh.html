@@ -838,7 +838,7 @@
       color: var(--muted);
     }
 
-    /* Hàng nút In / PDF & Quay lại */
+    /* Nút Quay lại Tủ sách số */
     .actions-row {
       display: flex;
       flex-wrap: wrap;
@@ -1025,7 +1025,7 @@
       .actions-row .btn { width: 100%; }
     }
 
-    /* Tối ưu In / Xuất PDF học liệu dán góc văn hóa lớp học không bị cắt thẻ giữa trang */
+    /* Tối ưu bố cục khi in trang */
     @media print {
       @page { size: A4; margin: 10mm; }
       * {
@@ -1513,10 +1513,6 @@
     </main>
 
     <div class="actions-row">
-      <button type="button" class="btn primary" onclick="window.print()">
-        🖨️ <span class="lang-vi">In / Lưu PDF học liệu</span>
-        <span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>打印 / 导出 PDF</span>
-      </button>
       <a class="btn secondary" href="./index.html">
         ← <span class="lang-vi">Quay lại Tủ sách số</span>
         <span class="lang-zh" lang="zh-CN"><span class="sep-both"></span>返回数字书架</span>
